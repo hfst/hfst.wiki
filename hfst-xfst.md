@@ -6,38 +6,40 @@ Parse weighted Xerox XFST scripts or execute XFST commands in interactive mode. 
 
 The help message:
 
-    `Usage: hfst-xfst [OPTIONS...]`
-    `Compile XFST scripts or execute XFST commands interactively`
-    ` `
-    `Common options:`
-    `  -h, --help             Print help message`
-    `  -V, --version          Print version info`
-    `  -v, --verbose          Print verbosely while processing`
-    `  -q, --quiet            Only print fatal erros and requested output`
-    `  -s, --silent           Alias of --quiet`
-    ` `
-    `Xfst-specific options:`
-    `  -e, --execute=CMD        Execute command CMD on startup`
-    `  -f, --format=FMT         Write result using FMT as backend format`
-    `  -F, --scriptfile=FILE    Read commands from FILE, and quit`
-    `  -l, --startupfile=FILE   Read commands from FILE on startup`
-    `  -p, --pipe-mode[=STREAM] Control input and output streams`
-    `  -r, --no-readline        Do not use readline library for input`
-    `  -w, --print-weight       Print weights for each operation`
-    ` `
-    `Option --execute can be invoked many times.`
-    `If FMT is not given, OpenFst's tropical format will be used.`
-    `The possible values for FMT are { foma, openfst-tropical, openfst-log, sfst }.`
-    `Readline library, if enabled when configuring, is used for input by default.`
-    `Input files are always treated as UTF-8.`
-    ` `
-    `STREAM can be { input, output, both }. If not given, defaults to {both}.`
-    `If input file is not specified with -F, input is read interactively line by`
-    `line from the user. If you redirect input from a file, use --pipe-mode=input.`
-    `--pipe-mode=output is ignored on non-windows platforms.`
-    ` `
-    `Report bugs to <hfst-bugs@helsinki.fi> or directly to our bug tracker at:`
-    `<https://sourceforge.net/tracker/?atid=1061990&group_id=224521&func=browse>`
+ <nowiki>
+    Usage: hfst-xfst [OPTIONS...]
+    Compile XFST scripts or execute XFST commands interactively
+    
+    Common options:
+      -h, --help             Print help message
+      -V, --version          Print version info
+      -v, --verbose          Print verbosely while processing
+      -q, --quiet            Only print fatal erros and requested output
+      -s, --silent           Alias of --quiet
+    
+    Xfst-specific options:
+      -e, --execute=CMD        Execute command CMD on startup
+      -f, --format=FMT         Write result using FMT as backend format
+      -F, --scriptfile=FILE    Read commands from FILE, and quit
+      -l, --startupfile=FILE   Read commands from FILE on startup
+      -p, --pipe-mode[=STREAM] Control input and output streams
+      -r, --no-readline        Do not use readline library for input
+      -w, --print-weight       Print weights for each operation
+    
+    Option --execute can be invoked many times.
+    If FMT is not given, OpenFst's tropical format will be used.
+    The possible values for FMT are { foma, openfst-tropical, openfst-log, sfst }.
+    Readline library, if enabled when configuring, is used for input by default.
+    Input files are always treated as UTF-8.
+    
+    STREAM can be { input, output, both }. If not given, defaults to {both}.
+    If input file is not specified with -F, input is read interactively line by
+    line from the user. If you redirect input from a file, use --pipe-mode=input.
+    --pipe-mode=output is ignored on non-windows platforms.
+    
+    Report bugs to <hfst-bugs@helsinki.fi> or directly to our bug tracker at:
+    <https://sourceforge.net/tracker/?atid=1061990&group_id=224521&func=browse>
+</nowiki>
 
 
 ## The XFST formalism
@@ -63,59 +65,64 @@ HFST adheres to the current Xerox formalism, so omitting the question mark is no
 
 Here is an example of an interactive session with hfst-xfst. We first set variable print-weight ON, so that weights will be shown. We can achieve the same with option --print-weight. We can even specify the precision at which the weights are shown.
 
-    `hfst[0]: set print-weight ON
-     hfst[0]: set precision 6`
+ <nowiki>
+    hfst[0]: set print-weight ON
+    hfst[0]: set precision 6
+</nowiki>
 
 We create a transducer that recognizes "cat", "dog" and "mouse" with respective weights 1, 2 and 3. It becomes the topmost transducer in the stack.
 
-
-    `hfst[0]: regex {cat}::1|{dog}::2|{mouse}::3;
-     10 states, 11 arcs`
+ <nowiki>
+    hfst[0]: regex {cat}::1|{dog}::2|{mouse}::3;
+    10 states, 11 arcs`
+</nowiki>
 
 We then print all strings recognized by the transducer.
 
-    `hfst[1]: print words
+ <nowiki>
+    hfst[1]: print words
     cat     1.000000
     dog     2.000000
     mouse   3.000000`
+</nowiki>
 
 Next we save the stack (in this case, only one transducer) to file animals.hfst and clear it.
 
-    `
-     hfst[1]: save stack animals.hfst
-     hfst[1]: clear stack
-    `
+ <nowiki>
+    hfst[1]: save stack animals.hfst
+    hfst[1]: clear stack
+</nowiki>
 
 We load the saved stack.
 
-    `
+ <nowiki>
      hfst[0]: load stack < animals.hfst
      10 states, 11 arcs
-    `
+</nowiki>
 
 We then create another transducer which recognizes "elephant" with weight 4. It becomes the topmost transducer in the stack.
 
-    `
+ <nowiki>
      hfst[1]: regex {elephant}::4;
      9 states, 8 arcs
-    `
+</nowiki>
 
 We disjunct the two topmost transducers. As a result, they are popped from the stack and the resulting disjunction is pushed to the stack.
 
-    `
+ <nowiki>
      hfst[2]: disjunct
      16 states, 18 arcs
-    `
+</nowiki>
 
 Finally, we print again all the words recognized by the topmost transducer.
 
-     `
+ <nowiki>
     hfst[1]: print words
     cat     1.000000
     dog     2.000000
     mouse   3.000000
     elephant 4.000000
-    `
+</nowiki>
 
 ## Weights
 
@@ -123,22 +130,22 @@ Weights can be defined in [[HfstUsingWeights#Using_weights_in_hfst_regexp2fst][r
 
 Weights are not shown in =print net= as the XFST net formalism does not support them, use =write att= or =write prolog= instead.
 
----+++ Weights in regular expressions
+### Weights in regular expressions
 
 The original unweighted format for regular expression for describing two-level automata is detailed in the  book "Finite-State  Morphology" by Kenneth R. Beesley and Lauri Karttunen. Hfst-xfst basically uses the same regexp syntax with added support for [[HfstUsingWeights#Using_weights_in_hfst_regexp2fst][weights]].
 
----+++ Weights in rules
+### Weights in rules
 
 At least the following rules support weights: =->=, =->=, =@->=, and =@>=. Weights can be defined on left, right or both sides of the rule. Weights in contexts are ignored. Note: weighted cyclic rules often result in transducers that are [[HfstUsingWeights#Determinization_and_minimization][not determinizable]]. In that case, you must specify that weights are encoded when performing determinization/minimization: 
 
-<verbatim>
+ <nowiki>
 set encode-weights ON
-</verbatim>
+</nowiki>
 
 The example below maps one or more =a=:s into a single =A= between two =c=:s
 so that each =a= adds a weight =1= and the resulting =A= a weight =2=.
 
-<verbatim>
+ <nowiki>
 hfst[0]: regex [a::1]+ -> [A::2] || c __ c ;
 4 states, 14 arcs
 hfst[1]: apply up
@@ -148,11 +155,11 @@ apply up> caac
 cAc     4.00000
 apply up> caaac
 cAc     5.00000
-</verbatim>
+</nowiki>
 
 And the same with an optional mapping:
 
-<verbatim>
+ <nowiki>
 hfst[0]: regex [a::1]+ (->) [A::2] || c __ c ;
 3 states, 11 arcs
 hfst[1]: apply up
@@ -165,13 +172,13 @@ cAc     4.00000
 apply up> caaac
 caaac   0.00000
 cAc     5.00000
-</verbatim>
+</nowiki>
 
 This example performs shortest match mapping of any number of =a=:s into a single =A=
 between =c [a*]= and =[a*] c=: Note how shortest mapping picks the longest contexts so that
 a maximum number of possible mappings gets done and, as a result, the weight is biggest.
 
-<verbatim>
+ <nowiki>
 hfst[0]: regex [a::1]+ @> [A::2] || c [a*] __ [a*] c ;
 4 states, 14 arcs
 hfst[1]: apply up
@@ -181,20 +188,20 @@ apply up> caac
 cAAc    6.00000
 apply up> caaac
 cAAAc   9.00000
-</verbatim>
+</nowiki>
 
 The example below shows how to use parallel rules with weights. Let's assume that there is
 a language where a most likely gets mapped into b between two c:s. There is also another
 mapping, a goes into B, which is not as likely. It is also possible that a stays as a, but this is
 the least probable case. This feature of the language could be described as follows:
 
-<verbatim>
+ <nowiki>
 regex a -> b::1 || c _ c ,, a -> B::2 || c _ c ,, a -> a::3 || c _ c ;
-</verbatim>
+</nowiki>
 
 If we perform lookup for string =acacaca=, we get the results
 
-<verbatim>
+ <nowiki>
 acbcbca 2.00000
 acBcbca 3.00000
 acbcBca 3.00000
@@ -204,17 +211,18 @@ acbcaca 4.00000
 acBcaca 5.00000
 acacBca 5.00000
 acacaca 6.00000
-</verbatim>
+</nowiki>
 
 Note that the initial and final a:s are not changed since their context does not match
 to the rules. The most probable output is the one where all the a:s are transformed into
 b:s and the least probable the one where no transformation has happened.
 
----++ Optimized lookup
+## Optimized lookup
 
 While the transducer format (defined with =--format FORMAT=) cannot be other than ={openfst-tropical, openfst-log, sfst, foma}=, =hfst-xfst= offers a limited support for HFST's [[HfstOptimizedLookupFormat][optimized lookup format]] (OL). Three basic operations also work for OL transducers:
 
 | *operation* | *explanation* |
+| ----------- | ------------- |
 | load stack < filename | read transducers from file and place them to the stack |
 | save stack filename | save stack to a file |
 | apply up (foo) | look up word(s) in the topmost transducer in the stack |
@@ -222,18 +230,20 @@ While the transducer format (defined with =--format FORMAT=) cannot be other tha
 In addition, two functions not present in the original XFST formalism are added:
 
 | *operation* | *explanation* |
+| ----------- | ------------- |
 | lookup-optimize | convert all transducers in stack to optimized lookup format |
 | remove-optimization | convert all transducers in stack to the common format (defined with =--format FORMAT=) |
 
 If the transducers in stack are in OL format, all other operations will just give a warning message instructing the user to call =remove-optimization=.
 
----++ Commands and variables
+## Commands and variables
 
----+++ Commands and variables in hfst-xfst
+### Commands and variables in hfst-xfst
 
 Below is a list of XFST/foma commands implemented in hfst-xfst with short explanations.
 
 | *command* | *explanation* | *note* |
+| --------- | ------------- | ------ |
 | apply down | enter apply down mode (Ctrl-D exits) |
 | apply up | enter apply up mode (Ctrl-D exits) |
 | apply down <string>| apply <string> down to the top network on stack |
@@ -329,6 +339,7 @@ Below is a list of XFST/foma commands implemented in hfst-xfst with short explan
 
 
 | *variable* | *explanation* | *note* |
+| ---------- | ------------- | ------ |
 | =assert= | quit if a test fails and quit-on-fail is ON | not in foma |
 | =char-encoding= | character encoding used | always UTF-8, cannot be changed |
 | =copyright-owner= | copyright owner | Copyleft (c) University of Helsinki |
@@ -357,7 +368,7 @@ Below is a list of XFST/foma commands implemented in hfst-xfst with short explan
 | =xerox-composition= | treat flag diacritics as ordinary symbols in composition | In Xerox, this is always the case. |
 
 
----+++ Commands and variables not implemented in hfst-xfst
+### Commands and variables not implemented in hfst-xfst
 
 Commands and variables implemented in XFST (and possibly in foma) but missing from hfst-xfst:
 

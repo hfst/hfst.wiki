@@ -12,5 +12,5 @@
 
 ## Downloads
 
-[HFST download page](https://hfst.github.io/downloads/index.html)
+[[Download and install HFST|Download-And-Install]]
 

@@ -77,7 +77,7 @@ We create a transducer that recognizes "cat", "dog" and "mouse" with respective 
  <nowiki>
 
     hfst[0]: regex {cat}::1|{dog}::2|{mouse}::3;
-    10 states, 11 arcs`
+    10 states, 11 arcs
 </nowiki>
 
 We then print all strings recognized by the transducer.
@@ -87,7 +87,7 @@ We then print all strings recognized by the transducer.
     hfst[1]: print words
     cat     1.000000
     dog     2.000000
-    mouse   3.000000`
+    mouse   3.000000
 </nowiki>
 
 Next we save the stack (in this case, only one transducer) to file animals.hfst and clear it.
@@ -127,80 +127,80 @@ Finally, we print again all the words recognized by the topmost transducer.
  <nowiki>
 
     hfst[1]: print words
-    cat     1.000000
-    dog     2.000000
-    mouse   3.000000
+    cat      1.000000
+    dog      2.000000
+    mouse    3.000000
     elephant 4.000000
 </nowiki>
 
 ## Weights
 
-Weights can be defined in [[HfstUsingWeights#Using_weights_in_hfst_regexp2fst][regular expressions]] and they are also supported by all relevant XFST operations. Weights are not shown by default, set them on with command =set print-weight ON= or option =--print-weight= or =-w=. Note that all weights will be zero if =FORMAT= is other that =openfst-tropical= (the default format).
+Weights can be defined in [[regular expressions|Weights]] and they are also supported by all relevant XFST operations. Weights are not shown by default, set them on with command `set print-weight ON` or option `--print-weight` or `-w`. Note that all weights will be zero if `FORMAT` is other that `openfst-tropical` (the default format).
 
-Weights are not shown in =print net= as the XFST net formalism does not support them, use =write att= or =write prolog= instead.
+Weights are not shown in `print net` as the XFST net formalism does not support them, use `write att` or `write prolog` instead.
 
 ### Weights in regular expressions
 
-The original unweighted format for regular expression for describing two-level automata is detailed in the  book "Finite-State  Morphology" by Kenneth R. Beesley and Lauri Karttunen. Hfst-xfst basically uses the same regexp syntax with added support for [[HfstUsingWeights#Using_weights_in_hfst_regexp2fst][weights]].
+The original unweighted format for regular expression for describing two-level automata is detailed in the  book "Finite-State  Morphology" by Kenneth R. Beesley and Lauri Karttunen. Hfst-xfst basically uses the same regexp syntax with added support for [[weights|Weights]].
 
 ### Weights in rules
 
-At least the following rules support weights: =->=, =->=, =@->=, and =@>=. Weights can be defined on left, right or both sides of the rule. Weights in contexts are ignored. Note: weighted cyclic rules often result in transducers that are [[HfstUsingWeights#Determinization_and_minimization][not determinizable]]. In that case, you must specify that weights are encoded when performing determinization/minimization: 
+At least the following rules support weights: `->`, `->`, `@->`, and `@>`. Weights can be defined on left, right or both sides of the rule. Weights in contexts are ignored. Note: weighted cyclic rules often result in transducers that are not determinizable. In that case, you must specify that weights are encoded when performing determinization/minimization: 
 
  <nowiki>
 
-set encode-weights ON
+    set encode-weights ON
 </nowiki>
 
-The example below maps one or more =a=:s into a single =A= between two =c=:s
-so that each =a= adds a weight =1= and the resulting =A= a weight =2=.
+The example below maps one or more a:s into a single A between two c:s
+so that each a adds a weight 1 and the resulting A a weight 2.
 
  <nowiki>
 
-hfst[0]: regex [a::1]+ -> [A::2] || c __ c ;
-4 states, 14 arcs
-hfst[1]: apply up
-apply up> cac
-cAc     3.00000
-apply up> caac
-cAc     4.00000
-apply up> caaac
-cAc     5.00000
+    hfst[0]: regex [a::1]+ -> [A::2] || c __ c ;
+    4 states, 14 arcs
+    hfst[1]: apply up
+    apply up> cac
+    cAc     3.00000
+    apply up> caac
+    cAc     4.00000
+    apply up> caaac
+    cAc     5.00000
 </nowiki>
 
 And the same with an optional mapping:
 
  <nowiki>
 
-hfst[0]: regex [a::1]+ (->) [A::2] || c __ c ;
-3 states, 11 arcs
-hfst[1]: apply up
-apply up> cac
-cac     0.00000
-cAc     3.00000
-apply up> caac
-caac    0.00000
-cAc     4.00000
-apply up> caaac
-caaac   0.00000
-cAc     5.00000
+    hfst[0]: regex [a::1]+ (->) [A::2] || c __ c ;
+    3 states, 11 arcs
+    hfst[1]: apply up
+    apply up> cac
+    cac     0.00000
+    cAc     3.00000
+    apply up> caac
+    caac    0.00000
+    cAc     4.00000
+    apply up> caaac
+    caaac   0.00000
+    cAc     5.00000
 </nowiki>
 
-This example performs shortest match mapping of any number of =a=:s into a single =A=
-between =c [a*]= and =[a*] c=: Note how shortest mapping picks the longest contexts so that
+This example performs shortest match mapping of any number of a:s into a single A
+between `c [a*]` and `[a*] c`. Note how shortest mapping picks the longest contexts so that
 a maximum number of possible mappings gets done and, as a result, the weight is biggest.
 
  <nowiki>
 
-hfst[0]: regex [a::1]+ @> [A::2] || c [a*] __ [a*] c ;
-4 states, 14 arcs
-hfst[1]: apply up
-apply up> cac
-cAc     3.00000
-apply up> caac
-cAAc    6.00000
-apply up> caaac
-cAAAc   9.00000
+    hfst[0]: regex [a::1]+ @> [A::2] || c [a*] __ [a*] c ;
+    4 states, 14 arcs
+    hfst[1]: apply up
+    apply up> cac
+    cAc     3.00000
+    apply up> caac
+    cAAc    6.00000
+    apply up> caaac
+    cAAAc   9.00000
 </nowiki>
 
 The example below shows how to use parallel rules with weights. Let's assume that there is
@@ -210,22 +210,22 @@ the least probable case. This feature of the language could be described as foll
 
  <nowiki>
 
-regex a -> b::1 || c _ c ,, a -> B::2 || c _ c ,, a -> a::3 || c _ c ;
+    regex a -> b::1 || c _ c ,, a -> B::2 || c _ c ,, a -> a::3 || c _ c ;
 </nowiki>
 
-If we perform lookup for string =acacaca=, we get the results
+If we perform lookup for string acacaca, we get the results
 
  <nowiki>
 
-acbcbca 2.00000
-acBcbca 3.00000
-acbcBca 3.00000
-acBcBca 4.00000
-acacbca 4.00000
-acbcaca 4.00000
-acBcaca 5.00000
-acacBca 5.00000
-acacaca 6.00000
+    acbcbca 2.00000
+    acBcbca 3.00000
+    acbcBca 3.00000
+    acBcBca 4.00000
+    acacbca 4.00000
+    acbcaca 4.00000
+    acBcaca 5.00000
+    acacBca 5.00000
+    acacaca 6.00000
 </nowiki>
 
 Note that the initial and final a:s are not changed since their context does not match
@@ -234,7 +234,7 @@ b:s and the least probable the one where no transformation has happened.
 
 ## Optimized lookup
 
-While the transducer format (defined with =--format FORMAT=) cannot be other than ={openfst-tropical, openfst-log, sfst, foma}=, =hfst-xfst= offers a limited support for HFST's [[HfstOptimizedLookupFormat][optimized lookup format]] (OL). Three basic operations also work for OL transducers:
+While the transducer format (defined with `--format FORMAT`) cannot be other than `{openfst-tropical, openfst-log, sfst, foma}`, hfst-xfst offers a limited support for HFST's optimized lookup format (OL). Three basic operations also work for OL transducers:
 
 | *operation* | *explanation* |
 | ----------- | ------------- |
@@ -247,9 +247,9 @@ In addition, two functions not present in the original XFST formalism are added:
 | *operation* | *explanation* |
 | ----------- | ------------- |
 | lookup-optimize | convert all transducers in stack to optimized lookup format |
-| remove-optimization | convert all transducers in stack to the common format (defined with =--format FORMAT=) |
+| remove-optimization | convert all transducers in stack to the common format (defined with `--format FORMAT`) |
 
-If the transducers in stack are in OL format, all other operations will just give a warning message instructing the user to call =remove-optimization=.
+If the transducers in stack are in OL format, all other operations will just give a warning message instructing the user to call `remove-optimization`.
 
 ## Commands and variables
 
@@ -320,7 +320,7 @@ Below is a list of XFST/foma commands implemented in hfst-xfst with short explan
 | (read) regex <r.e> | compile regular expression and place it on the stack |
 | read spaced-text <filename> | compile space-separated words/word-pairs separated by newlines into an FST |
 | read text <filename> | compile a list of words separated by newlines into an automaton |
-| remove-optimization | convert all transducers in stack to the common format (defined with =--format FORMAT=) |
+| remove-optimization | convert all transducers in stack to the common format (defined with `--format FORMAT`) |
 | reverse net | reverses top FSM |
 | rotate stack | rotates stack |
 | save defined <filename> | save all defined networks to binary file |
@@ -355,32 +355,32 @@ Below is a list of XFST/foma commands implemented in hfst-xfst with short explan
 
 | *variable* | *explanation* | *note* |
 | ---------- | ------------- | ------ |
-| =assert= | quit if a test fails and quit-on-fail is ON | not in foma |
-| =char-encoding= | character encoding used | always UTF-8, cannot be changed |
-| =copyright-owner= | copyright owner | Copyleft (c) University of Helsinki |
-| =encode-weights= | encode weights when minimizing |
-| =flag-is-epsilon= | treat flag diacritics as epsilons in composition | The default is OFF. |
-| =harmonize-flags= | harmonize flag diacritics before composition |
-| =hopcroft-min= | ON = Hopcroft minimization, OFF = Brzozowski minimization | The default is ON. Not in Xerox's XFST |
-| =lexc-minimize-flags= | if 'lexc-with-flags' == ON, minimize number of flags | The default is OFF. |
-| =lexc-with-flags= | use flags to hyperminimize result from lexc files | The default is OFF. |
-| =lookup-cycle-cutoff= |  
-| =obey-flags= | obey flag diacritics in `apply' |
-| =maximum-weight= | maximum weight allowed for paths printed in 'apply' |
-| =minimal= | minimize resulting FSMs |
-| =name-nets= | stores the name of the network when using 'define' |
-| =precision= | number of decimals printed for weights |
-| =print-foma-sigma= | print identities as '@' |
-| =print-pairs= | always print both sides when applying |
-| =print-space= | print spaces between symbols |
-| =print-sigma= | print the alphabet when printing network |
-| =print-weight= | show weights when printing words or networks |
-| =print-words-cycle-cutoff= | maximum number of times to follow loops when printing words |
-| =quit-on-fail= | Abort operations when encountering errors |
-| =quote-special= | Print special characters in double quotes |
-| =show-flags= | show flag diacritics in `apply' |
-| =verbose= | Verbosity of interface |
-| =xerox-composition= | treat flag diacritics as ordinary symbols in composition | In Xerox, this is always the case. |
+| assert | quit if a test fails and quit-on-fail is ON | not in foma |
+| char-encoding | character encoding used | always UTF-8, cannot be changed |
+| copyright-owner | copyright owner | Copyleft (c) University of Helsinki |
+| encode-weights | encode weights when minimizing |
+| flag-is-epsilon | treat flag diacritics as epsilons in composition | The default is OFF. |
+| harmonize-flags | harmonize flag diacritics before composition |
+| hopcroft-min | ON = Hopcroft minimization, OFF = Brzozowski minimization | The default is ON. Not in Xerox's XFST |
+| lexc-minimize-flags | if 'lexc-with-flags' == ON, minimize number of flags | The default is OFF. |
+| lexc-with-flags | use flags to hyperminimize result from lexc files | The default is OFF. |
+| lookup-cycle-cutoff |  
+| obey-flags | obey flag diacritics in 'apply' |
+| maximum-weight | maximum weight allowed for paths printed in 'apply' |
+| minimal | minimize resulting FSMs |
+| name-nets | stores the name of the network when using 'define' |
+| precision | number of decimals printed for weights |
+| print-foma-sigma | print identities as '@' |
+| print-pairs | always print both sides when applying |
+| print-space | print spaces between symbols |
+| print-sigma | print the alphabet when printing network |
+| print-weight | show weights when printing words or networks |
+| print-words-cycle-cutoff | maximum number of times to follow loops when printing words |
+| quit-on-fail | Abort operations when encountering errors |
+| quote-special | Print special characters in double quotes |
+| show-flags | show flag diacritics in 'apply' |
+| verbose | Verbosity of interface |
+| xerox-composition= | treat flag diacritics as ordinary symbols in composition | In Xerox, this is always the case. |
 
 
 ### Commands and variables not implemented in hfst-xfst

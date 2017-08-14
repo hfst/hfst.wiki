@@ -7,6 +7,7 @@ Parse weighted Xerox XFST scripts or execute XFST commands in interactive mode. 
 The help message:
 
  <nowiki>
+
     Usage: hfst-xfst [OPTIONS...]
     Compile XFST scripts or execute XFST commands interactively
     
@@ -66,6 +67,7 @@ HFST adheres to the current Xerox formalism, so omitting the question mark is no
 Here is an example of an interactive session with hfst-xfst. We first set variable print-weight ON, so that weights will be shown. We can achieve the same with option --print-weight. We can even specify the precision at which the weights are shown.
 
  <nowiki>
+
     hfst[0]: set print-weight ON
     hfst[0]: set precision 6
 </nowiki>
@@ -73,6 +75,7 @@ Here is an example of an interactive session with hfst-xfst. We first set variab
 We create a transducer that recognizes "cat", "dog" and "mouse" with respective weights 1, 2 and 3. It becomes the topmost transducer in the stack.
 
  <nowiki>
+
     hfst[0]: regex {cat}::1|{dog}::2|{mouse}::3;
     10 states, 11 arcs`
 </nowiki>
@@ -80,6 +83,7 @@ We create a transducer that recognizes "cat", "dog" and "mouse" with respective 
 We then print all strings recognized by the transducer.
 
  <nowiki>
+
     hfst[1]: print words
     cat     1.000000
     dog     2.000000
@@ -89,6 +93,7 @@ We then print all strings recognized by the transducer.
 Next we save the stack (in this case, only one transducer) to file animals.hfst and clear it.
 
  <nowiki>
+
     hfst[1]: save stack animals.hfst
     hfst[1]: clear stack
 </nowiki>
@@ -96,6 +101,7 @@ Next we save the stack (in this case, only one transducer) to file animals.hfst 
 We load the saved stack.
 
  <nowiki>
+
      hfst[0]: load stack < animals.hfst
      10 states, 11 arcs
 </nowiki>
@@ -103,6 +109,7 @@ We load the saved stack.
 We then create another transducer which recognizes "elephant" with weight 4. It becomes the topmost transducer in the stack.
 
  <nowiki>
+
      hfst[1]: regex {elephant}::4;
      9 states, 8 arcs
 </nowiki>
@@ -110,6 +117,7 @@ We then create another transducer which recognizes "elephant" with weight 4. It 
 We disjunct the two topmost transducers. As a result, they are popped from the stack and the resulting disjunction is pushed to the stack.
 
  <nowiki>
+
      hfst[2]: disjunct
      16 states, 18 arcs
 </nowiki>
@@ -117,6 +125,7 @@ We disjunct the two topmost transducers. As a result, they are popped from the s
 Finally, we print again all the words recognized by the topmost transducer.
 
  <nowiki>
+
     hfst[1]: print words
     cat     1.000000
     dog     2.000000
@@ -139,6 +148,7 @@ The original unweighted format for regular expression for describing two-level a
 At least the following rules support weights: =->=, =->=, =@->=, and =@>=. Weights can be defined on left, right or both sides of the rule. Weights in contexts are ignored. Note: weighted cyclic rules often result in transducers that are [[HfstUsingWeights#Determinization_and_minimization][not determinizable]]. In that case, you must specify that weights are encoded when performing determinization/minimization: 
 
  <nowiki>
+
 set encode-weights ON
 </nowiki>
 
@@ -146,6 +156,7 @@ The example below maps one or more =a=:s into a single =A= between two =c=:s
 so that each =a= adds a weight =1= and the resulting =A= a weight =2=.
 
  <nowiki>
+
 hfst[0]: regex [a::1]+ -> [A::2] || c __ c ;
 4 states, 14 arcs
 hfst[1]: apply up
@@ -160,6 +171,7 @@ cAc     5.00000
 And the same with an optional mapping:
 
  <nowiki>
+
 hfst[0]: regex [a::1]+ (->) [A::2] || c __ c ;
 3 states, 11 arcs
 hfst[1]: apply up
@@ -179,6 +191,7 @@ between =c [a*]= and =[a*] c=: Note how shortest mapping picks the longest conte
 a maximum number of possible mappings gets done and, as a result, the weight is biggest.
 
  <nowiki>
+
 hfst[0]: regex [a::1]+ @> [A::2] || c [a*] __ [a*] c ;
 4 states, 14 arcs
 hfst[1]: apply up
@@ -196,12 +209,14 @@ mapping, a goes into B, which is not as likely. It is also possible that a stays
 the least probable case. This feature of the language could be described as follows:
 
  <nowiki>
+
 regex a -> b::1 || c _ c ,, a -> B::2 || c _ c ,, a -> a::3 || c _ c ;
 </nowiki>
 
 If we perform lookup for string =acacaca=, we get the results
 
  <nowiki>
+
 acbcbca 2.00000
 acBcbca 3.00000
 acbcBca 3.00000

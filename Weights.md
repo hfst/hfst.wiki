@@ -34,3 +34,7 @@ Note that using weights is possible only when using the implementation openfst-t
 | [[hfst-twolc|HfstTwolc]] | It may become possible to add weights to rules, which determine the relative importance of a rule in a conflict-situation. At this time it is only possible to compile weighted rules with zero weights. |
 | [[hfst-strings2fst|HfstStrings2Fst]] | The weight of a string can be given after the string separated by a tabulator. |
 | [[hfst-txt2fst|HfstTxt2Fst]] | In AT&T format, weights for transitions and final states can be given after the transition or final state line separated by a tabulator. In prolog format, weights can be given as last argument of compounds arc and final. |
+
+## Shortcomings and caveats
+
+There are some issues with weights that must be considered when specifying them or applying certain operations on weighted transducers. See our [kitwiki pages](https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstUsingWeights#Shortcomings_and_caveats) for more information.

@@ -42,7 +42,7 @@ The help message:
 
 ## The XFST formalism
 
-The formalism used is the same as described in the book [Finite State Morphology](http://www.stanford.edu/~laurik/fsmbook/home.html) (Beesley & Karttunen 2003) with added support for [weights|Weights]. The book's web page includes code examples, answers to frequently asked questions and errata. For more information about the commands and regular expression syntax, see [chapter 3](http://udel.edu/~heinz/classes/2011/607/materials/FSM/FSM-3.pdf) of the book.
+The formalism used is the same as described in the book [Finite State Morphology](http://www.stanford.edu/~laurik/fsmbook/home.html) (Beesley & Karttunen 2003) with added support for [[weights|Weights]]. The book's web page includes code examples, answers to frequently asked questions and errata. For more information about the commands and regular expression syntax, see [chapter 3](http://udel.edu/~heinz/classes/2011/607/materials/FSM/FSM-3.pdf) of the book.
 
 ---+++ Operator precedence
 
@@ -61,67 +61,63 @@ HFST adheres to the current Xerox formalism, so omitting the question mark is no
 
 ---++ Examples
 
-Here is an example of an interactive session with =hfst-xfst=. We first set variable =print-weight= =ON=, so that weights will be shown. We can achieve the same with option =--print-weight=. We can even specify the precision at which the weights are shown.
-<verbatim>
-hfst[0]: set print-weight ON
-hfst[0]: set precision 6
-</verbatim>
+Here is an example of an interactive session with hfst-xfst. We first set variable print-weight ON, so that weights will be shown. We can achieve the same with option --print-weight. We can even specify the precision at which the weights are shown.
+
+    `hfst[0]: set print-weight ON
+     hfst[0]: set precision 6`
 
 We create a transducer that recognizes "cat", "dog" and "mouse" with respective weights 1, 2 and 3. It becomes the topmost transducer in the stack.
 
-<verbatim>
-hfst[0]: regex {cat}::1|{dog}::2|{mouse}::3;
-10 states, 11 arcs
-</verbatim>
+
+    `hfst[0]: regex {cat}::1|{dog}::2|{mouse}::3;
+     10 states, 11 arcs`
 
 We then print all strings recognized by the transducer.
 
-<verbatim>
-hfst[1]: print words
-cat     1.000000
-dog     2.000000
-mouse   3.000000
-</verbatim>
+    `hfst[1]: print words
+    cat     1.000000
+    dog     2.000000
+    mouse   3.000000`
 
-Next we save the stack (in this case, only one transducer) to file =animals.hfst= and clear it.
+Next we save the stack (in this case, only one transducer) to file animals.hfst and clear it.
 
-<verbatim>
-hfst[1]: save stack animals.hfst
-hfst[1]: clear stack
-</verbatim>
+    `
+     hfst[1]: save stack animals.hfst
+     hfst[1]: clear stack
+    `
 
 We load the saved stack.
 
-<verbatim>
-hfst[0]: load stack < animals.hfst
-10 states, 11 arcs
-</verbatim>
+    `
+     hfst[0]: load stack < animals.hfst
+     10 states, 11 arcs
+    `
 
 We then create another transducer which recognizes "elephant" with weight 4. It becomes the topmost transducer in the stack.
 
-<verbatim>
-hfst[1]: regex {elephant}::4;
-9 states, 8 arcs
-</verbatim>
+    `
+     hfst[1]: regex {elephant}::4;
+     9 states, 8 arcs
+    `
 
 We disjunct the two topmost transducers. As a result, they are popped from the stack and the resulting disjunction is pushed to the stack.
 
-<verbatim>
-hfst[2]: disjunct
-16 states, 18 arcs
-</verbatim>
+    `
+     hfst[2]: disjunct
+     16 states, 18 arcs
+    `
 
 Finally, we print again all the words recognized by the topmost transducer.
 
-<verbatim>
-hfst[1]: print words
-cat     1.000000
-dog     2.000000
-mouse   3.000000
-elephant 4.000000
-</verbatim>
+     `
+    hfst[1]: print words
+    cat     1.000000
+    dog     2.000000
+    mouse   3.000000
+    elephant 4.000000
+    `
 
----++ Weights
+## Weights
 
 Weights can be defined in [[HfstUsingWeights#Using_weights_in_hfst_regexp2fst][regular expressions]] and they are also supported by all relevant XFST operations. Weights are not shown by default, set them on with command =set print-weight ON= or option =--print-weight= or =-w=. Note that all weights will be zero if =FORMAT= is other that =openfst-tropical= (the default format).
 

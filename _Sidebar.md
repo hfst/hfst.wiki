@@ -1,1 +1,7 @@
-This is a sidebar
+# Pages
+
+[[Home|Home]]
+
+## Tools
+
+[[Command Line Tools|Command-Line-Tools]]

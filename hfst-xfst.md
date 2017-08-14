@@ -47,7 +47,7 @@ The help message:
 
 The formalism used is the same as described in the book [Finite State Morphology](http://www.stanford.edu/~laurik/fsmbook/home.html) (Beesley & Karttunen 2003) with added support for [[weights|Weights]]. The book's web page includes code examples, answers to frequently asked questions and errata. For more information about the commands and regular expression syntax, see [chapter 3](http://udel.edu/~heinz/classes/2011/607/materials/FSM/FSM-3.pdf) of the book.
 
----+++ Operator precedence
+### Operator precedence
 
 There have been some [changes](http://web.stanford.edu/~laurik/fsmbook/errata/precedence.html) in operator precedence in different releases of Xerox's finite-state tools. Note that the current version of Xerox tools (released in 2011) does not support expressions such as `\a:b` any more, as does not HFST either. (The crossproduct operator outranks the term complement, so brackets are needed for correct interpretation: `[\a]:b`.)
 
@@ -62,7 +62,7 @@ However, they redefined the colon as a high-precedence cross-product operator, s
 
 HFST adheres to the current Xerox formalism, so omitting the question mark is not supported.
 
----++ Examples
+## Examples
 
 Here is an example of an interactive session with hfst-xfst. We first set variable print-weight ON, so that weights will be shown. We can achieve the same with option --print-weight. We can even specify the precision at which the weights are shown.
 

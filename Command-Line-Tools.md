@@ -13,7 +13,6 @@ We offer a collection of command line tools that can create, operate and print t
 | [[hfst-disjunct|HfstDisjunct]] | Disjoin (calculate the union of) two transducer inputs pairwise. |
 | [[hfst-duplicate|HfstMultiply]] | Use first transducer of an archive repeatedly. |
 | [[hfst-edit-metadata|HfstEditMetadata]] | Set values of properties in transducer headers. |
-| [[hfst-foma|HfstFoma]] | Wrapper around foma. Native HFST tool is [[hfst-xfst|HfstXfst]]. |
 | [[hfst-format|HfstFormat]] | Give the implementation format of transducer input. |
 | [[hfst-fst2fst|HfstFst2Fst]] | Convert between HFST, !OpenFst, SFST and foma transducers. |
 | [[hfst-fst2strings|HfstFst2Strings]] | Display the strings recognized by a transducer. |
@@ -24,7 +23,6 @@ We offer a collection of command line tools that can create, operate and print t
 | [[hfst-head|HfstHead]] | Take N first transducers in transducer input. |
 | [[hfst-info|HfstInfo]] | Print known data of HFST library. |
 | [[hfst-invert|HfstInvert]] | Invert each transducer in input. |
-| [[hfst-lexc-wrapper|HfstLexcWrapper]] | A wrapper for foma's lexc, the native tool is [[hfst-lexc|HfstLexc]]. |
 | [[hfst-lexc|HfstLexc]] | Compile lexicon files in Xerox Lexc formalism into an HFST transducer. |
 | [[hfst-lookup|HfstLookUp]] | Fast look-up of strings in a transducer. |
 | [[hfst-minimize|HfstMinimize]] | Minimize transducer input. |
@@ -52,6 +50,7 @@ We offer a collection of command line tools that can create, operate and print t
 | [[hfst-summarize|HfstSummarize]] | Print general information of a transducer. |
 | [[hfst-tag|HfstTag]] | Tag a text file using an hfst tagger. |
 | [[hfst-tail|HfstTail]] | Take N last transducers in the input. |
+| [[hfst-tokenize|HfstTokenize]] | Tokenize text input. |
 | [[hfst-train-tagger|HfstTrainTagger]] | Compile training data file into an hfst part-of-speech tagger. |
 | [[hfst-traverse|HfstTraverse]] | Walk through the transducer arc by arc. |
 | [[hfst-twolc|HfstTwolC]] | Compile a two-level grammar in Xerox Twolc formalism into an HFST transducer. |

@@ -1,0 +1,59 @@
+We offer a collection of command line tools that can create, operate and print transducers using the HFST interface. Tools can be fetched from our [download page](http://hfst.github.io/downloads/index.html).
+
+| *Tool* | *Purpose* |
+| ------ | --------- |
+| [[hfst-affix-guessify|HfstAffixGuessify]] | Create weighted affix guesser from automaton. |
+| [[hfst-calculate|HfstSfstPl2Fst]] | An alias for [[hfst-sfstpl2fst|HfstSfstpl2Fst]]. |
+| [[hfst-compare|HfstCompare]] | Compare two transducer inputs for equivalence. |
+| [[hfst-compose|HfstCompose]] | Compose two transducer inputs pairwise. |
+| [[hfst-compose-intersect|HfstComposeIntersect]] | Compute the intersecting composition of a lexicon transducer and rule transducers. |
+| [[hfst-concatenate|HfstConcatenate]] | Concatenate two transducer inputs pairwise. |
+| [[hfst-conjunct|HfstConjunct]] | Conjunct (intersect) two transducer inputs pairwise. |
+| [[hfst-determinize|HfstDeterminize]] | Determinize transducer input. |
+| [[hfst-disjunct|HfstDisjunct]] | Disjoin (calculate the union of) two transducer inputs pairwise. |
+| [[hfst-duplicate|HfstMultiply]] | Use first transducer of an archive repeatedly. |
+| [[hfst-edit-metadata|HfstEditMetadata]] | Set values of properties in transducer headers. |
+| [[hfst-foma|HfstFoma]] | Wrapper around foma. Native HFST tool is [[hfst-xfst|HfstXfst]]. |
+| [[hfst-format|HfstFormat]] | Give the implementation format of transducer input. |
+| [[hfst-fst2fst|HfstFst2Fst]] | Convert between HFST, !OpenFst, SFST and foma transducers. |
+| [[hfst-fst2strings|HfstFst2Strings]] | Display the strings recognized by a transducer. |
+| [[hfst-fst2txt|HfstFst2Txt]] | Print transducer in AT&T tabular format. |
+| [[hfst-grep|HfstGrep]] | Search for PATTERN in each FILE or standard input. |
+| [[hfst-guess|HfstGuess]] | Use a guesser (and generator) to guess analyses or inflectional paradigms of unknown words. |
+| [[hfst-guessify|HfstGuessify]] | Compile a morphological analyzer into a guesser and generator. |
+| [[hfst-head|HfstHead]] | Take N first transducers in transducer input. |
+| [[hfst-info|HfstInfo]] | Print known data of HFST library. |
+| [[hfst-invert|HfstInvert]] | Invert each transducer in input. |
+| [[hfst-lexc-wrapper|HfstLexcWrapper]] | A wrapper for foma's lexc, the native tool is [[hfst-lexc|HfstLexc]]. |
+| [[hfst-lexc|HfstLexc]] | Compile lexicon files in Xerox Lexc formalism into an HFST transducer. |
+| [[hfst-lookup|HfstLookUp]] | Fast look-up of strings in a transducer. |
+| [[hfst-minimize|HfstMinimize]] | Minimize transducer input. |
+| [[hfst-name|HfstName]] | Name or print the name of each transducer in input. |
+| [[hfst-optimized-lookup|HfstOptimizedLookupCPlusPlus]] | Run a transducer on standard input (one word per line) and print analyses. More efficient version of hfst-lookup. |
+| [[hfst-ospell|HfstOspell]] | Spell check using HFST finite-state automata. |
+| [[hfst-pair-test|HfstPairTest]] | Test a Twol rule file using correspondences of strings. |
+| [[hfst-pmatch|HfstPmatch]] | Perform matching/transformation on text streams with a RTN system. |
+| [[hfst-pmatch2fst|HfstPmatch2Fst]] | Compile regular expressions into transducer(s) for use with [[hfst-pmatch|HfstPmatch]]. |
+| [[hfst-proc|HfstProc]] | Perform morphological analysis and generation with finite state transducers. |
+| [[hfst-project|HfstProject]] | Project a transducer towards input or output level. |
+| [[hfst-prune-alphabet|HfstPruneAlphabet]] | Remove symbols from the alphabet of a transducer that do not occur in any of the transitions. |
+| [[hfst-push-weights|HfstPushWeights]] | Push weights of a transducer towards initial or final state(s). |
+| [[hfst-regexp2fst|HfstRegexp2Fst]] | Convert regular expression(s) into transducer output. |
+| [[hfst-remove-epsilons|HfstRemoveEpsilons]] | Remove epsilons from transducer input. |
+| [[hfst-repeat|HfstRepeat]] | Repeat a transducer from N to M times. |
+| [[hfst-reverse|HfstReverse]] | Reverse each transducer in input. |
+| [[hfst-reweight|HfstReweight]] | Reweight transducer weights simply. |
+| [[hfst-sfstpl2fst|HfstSfstPl2Fst]] | Compile files in SFST programming language into HFST transducers. |
+| [[hfst-shuffle|HfstShuffle]] | Shuffle two transducers. |
+| [[hfst-split|HfstSplit]] | Write each transducer in the input into a separate file. |
+| [[hfst-strings2fst|HfstStrings2Fst]] | Compile string pairs and pair-strings into transducers. |
+| [[hfst-subtract|HfstSubtract]] | Subtract pairwise two transducer inputs. |
+| [[hfst-substitute|HfstSubstitute]] | Substitute transition(s) in each input transducer with another transition(s) or a transducer. |
+| [[hfst-summarize|HfstSummarize]] | Print general information of a transducer. |
+| [[hfst-tag|HfstTag]] | Tag a text file using an hfst tagger. |
+| [[hfst-tail|HfstTail]] | Take N last transducers in the input. |
+| [[hfst-train-tagger|HfstTrainTagger]] | Compile training data file into an hfst part-of-speech tagger. |
+| [[hfst-traverse|HfstTraverse]] | Walk through the transducer arc by arc. |
+| [[hfst-twolc|HfstTwolC]] | Compile a two-level grammar in Xerox Twolc formalism into an HFST transducer. |
+| [[hfst-txt2fst|HfstTxt2Fst]] | Convert AT&T tabular format into a binary transducer. |
+| [[hfst-xfst|HfstXfst]] | Compile XFST scripts or use XFST commands in interactive mode. |

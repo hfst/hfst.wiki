@@ -9,3 +9,7 @@
 [[Python interface|Python-API]]
 
 [[Using weights|Weights]]
+
+## Downloads
+
+[HFST download page](https://hfst.github.io/downloads/index.html)

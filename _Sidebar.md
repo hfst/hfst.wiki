@@ -4,5 +4,6 @@
 
 ## Tools
 
-[[Command line tools|Command-Line-Tools]] <br />
+[[Command line tools|Command-Line-Tools]]
+
 [[Python interface|Python-API]]

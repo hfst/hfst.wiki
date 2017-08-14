@@ -1,5 +1,74 @@
 We offer a collection of command line tools that can create, operate and print transducers using the HFST interface. Tools can be fetched from our [download page](http://hfst.github.io/downloads/index.html).
 
+## Tools grouped by their purpose
+
+### Compile and Test Transducers 
+ * [[hfst-xfst|HfstXfst]]: Compile files in xfst language into HFST transducers.
+
+### Compile Lexicon to Transducer 
+ * hfst-lexc: Compile lexicon files in Xerox Lexc formalism into an HFST transducer.
+
+### Compile Rules to Transducers 
+ * hfst-twolc: Compile a two-level grammar in Xerox Twolc formalism into an HFST transducer.
+
+### Compose Lexicon with Rules 
+ * hfst-compose-intersect: Compute the intersecting composition of a lexicon transducer and rule transducers.
+
+### Use Finite-State Calculus to Create Transducers 
+ * hfst-regexp2fst: Compile regular expressions into HFST transducers.
+ * hfst-sfstpl2fst: Compile files in SFST programming language into HFST transducers.
+
+### Perform Spell Checking 
+ * hfst-ospell: Spell check using HFST finite-state automata. Currently this is a separate tool not included in HFST command line tool set.
+
+### Testing Functions 
+ * hfst-lookup: Fast look-up of strings in a transducer.
+ * hfst-compare: Compare two transducers for equivalence.
+ * hfst-summarize: Calculate the properties of a transducer.
+
+### Convert between Pair Strings and Transducers 
+ * hfst-strings2fst: Compile string pairs and pair-strings into transducers.
+ * hfst-fst2strings: Display the strings recognized by a transducer.
+
+### Convert between Binary and Text Format 
+
+The text format is an easy solution for carrying information to another set of tools or for debugging.
+
+ * hfst-fst2txt: Print transducer in AT&T tabular format.
+ * hfst-txt2fst: Convert AT&T tabular format into a binary transducer
+
+### Convert between Binary Formats 
+Some functionalities may assume that they always get weighted or unweighted input transducers, and unweighted transducers may speed up the processing when weights are not needed.
+
+ * hfst-fst2fst: Convert between HFST, OpenFst, SFST and foma transducers.
+
+### Basic Algebraic Operations 
+
+ * hfst-compose: Compose two transducers.
+ * hfst-concatenate: Concatenate two transducers.
+ * hfst-conjunct: Conjunct two transducers.
+ * hfst-disjunct: Disjunct two transducers.
+ * hfst-invert: Invert a transducer.
+ * hfst-project: Project a transducer towards input or output level.
+ * hfst-repeat: Repeat a transducer.
+ * hfst-reverse: Reverse a transducer.
+ * hfst-subtract: Subtract two transducers.
+
+### Optimizing Functions 
+
+ * hfst-determinize: Determinize a transducer.
+ * hfst-minimize: Minimize a transducer.
+ * hfst-remove-epsilons: Remove epsilon transitions from a transducer.
+ * hfst-push-weights: Push weights of a transducer towards initial or final state(s).
+
+### Operate on Transducer Archives 
+
+ * hfst-head: Read n first transducers from input.
+ * hfst-tail: Read n last transducers from input.
+ * hfst-split: Split many transducers in separate files.
+
+## Alphabetical list of all tools
+
 | *Tool* | *Purpose* |
 | ------ | --------- |
 | [[hfst-affix-guessify|HfstAffixGuessify]] | Create weighted affix guesser from automaton. |

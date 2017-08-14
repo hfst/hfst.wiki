@@ -26,3 +26,11 @@ will yield a transducer that maps foobaz to barbaz with weight -1.15 + 0.15 + 0.
 
 Note that using weights is possible only when using the implementation openfst-tropical (and basically openfst-log which is not very well supported). Inserting weights with unweighted implementations, i.e. sfst or foma, has no effect.
 
+## Using weights in other tools
+
+| *Tool* | *Usage* |
+| ------ | ------- |
+| [[hfst-lexc|HfstLexc]] | Weights can be defined for individual entries and they can also used in regular expressions. |
+| [[hfst-twolc|HfstTwolc]] | It may become possible to add weights to rules, which determine the relative importance of a rule in a conflict-situation. At this time it is only possible to compile weighted rules with zero weights. |
+| [[hfst-strings2fst|HfstStrings2Fst]] | The weight of a string can be given after the string separated by a tabulator. |
+| [[hfst-txt2fst|HfstTxt2Fst]] | In AT&T format, weights for transitions and final states can be given after the transition or final state line separated by a tabulator. In prolog format, weights can be given as last argument of compounds arc and final. |

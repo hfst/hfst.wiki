@@ -10,8 +10,7 @@
 
 [[Using weights|Weights]]
 
-## External links
+## Downloads
 
 [HFST download page](https://hfst.github.io/downloads/index.html)
 
-[HFST-related papers](https://hfst.github.io/papers/index.html)

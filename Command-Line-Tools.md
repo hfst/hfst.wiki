@@ -3,10 +3,10 @@ We offer a collection of command line tools that can create, operate and print t
 ## Tools grouped by their purpose
 
 ### Compile and Test Transducers 
- * [[hfst-xfst|HfstXfst]]: Compile files in xfst language into HFST transducers.
+ * [[hfst-xfst|hfst-xfst]]: Compile files in xfst language into HFST transducers.
 
 ### Compile Lexicon to Transducer 
- * [[hfst-lexc|HfstLexc]]: Compile lexicon files in Xerox Lexc formalism into an HFST transducer.
+ * [[hfst-lexc|hfst-lexc]]: Compile lexicon files in Xerox Lexc formalism into an HFST transducer.
 
 ### Compile Rules to Transducers 
  * [[hfst-twolc|HfstTwolc]]: Compile a two-level grammar in Xerox Twolc formalism into an HFST transducer.

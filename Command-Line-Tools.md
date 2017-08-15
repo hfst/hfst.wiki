@@ -12,7 +12,7 @@ We offer a collection of command line tools that can create, operate and print t
  * [[hfst-twolc|HfstTwolc]]: Compile a two-level grammar in Xerox Twolc formalism into an HFST transducer.
 
 ### Compose Lexicon with Rules 
- * [[hfst-compose-intersect|HfstComposeIntersect]]: Compute the intersecting composition of a lexicon transducer and rule transducers.
+ * [[hfst-compose-intersect|hfst-compose-intersect]]: Compute the intersecting composition of a lexicon transducer and rule transducers.
 
 ### Use Finite-State Calculus to Create Transducers 
  * [[hfst-regexp2fst|HfstRegexp2Fst]]: Compile regular expressions into HFST transducers.

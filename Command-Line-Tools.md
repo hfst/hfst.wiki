@@ -15,7 +15,7 @@ We offer a collection of command line tools that can create, operate and print t
  * [[hfst-compose-intersect|hfst-compose-intersect]]: Compute the intersecting composition of a lexicon transducer and rule transducers.
 
 ### Use Finite-State Calculus to Create Transducers 
- * [[hfst-regexp2fst|HfstRegexp2Fst]]: Compile regular expressions into HFST transducers.
+ * [[hfst-regexp2fst|hfst-regexp2fst]]: Compile regular expressions into HFST transducers.
  * [[hfst-sfstpl2fst|HfstSfstpl2Fst]]: Compile files in SFST programming language into HFST transducers.
 
 ### Perform Spell Checking 

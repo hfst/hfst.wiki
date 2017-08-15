@@ -57,5 +57,5 @@ The help message:
 
 ### Input formatting
 
-The format for regular expressions supported by hfst-regexp2fst is the same as regular expression format in [[hfst-xfst|hfst-xfst]] with added support for [[weights|Weights]].
+The format for regular expressions supported by hfst-regexp2fst is the same as regular expression format in [[hfst-xfst|HfstXfst]] with added support for [[weights|Weights]].
 The original unweighted format for regular expression for describing two-level automata is detailed in the  book 'Finite-State  Morphology' by Kenneth R. Beesley and Lauri Karttunen. The regexp operators are also listed [[here|Regular-Expression-Operators]].

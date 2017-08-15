@@ -3,19 +3,19 @@ We offer a collection of command line tools that can create, operate and print t
 ## Tools grouped by their purpose
 
 ### Compile and Test Transducers 
- * [[hfst-xfst|hfst-xfst]]: Compile files in xfst language into HFST transducers.
+ * [[hfst-xfst|HfstXfst]]: Compile files in xfst language into HFST transducers.
 
 ### Compile Lexicon to Transducer 
- * [[hfst-lexc|hfst-lexc]]: Compile lexicon files in Xerox Lexc formalism into an HFST transducer.
+ * [[hfst-lexc|HfstLexc]]: Compile lexicon files in Xerox Lexc formalism into an HFST transducer.
 
 ### Compile Rules to Transducers 
  * [[hfst-twolc|HfstTwolc]]: Compile a two-level grammar in Xerox Twolc formalism into an HFST transducer.
 
 ### Compose Lexicon with Rules 
- * [[hfst-compose-intersect|hfst-compose-intersect]]: Compute the intersecting composition of a lexicon transducer and rule transducers.
+ * [[hfst-compose-intersect|HfstComposeIntersect]]: Compute the intersecting composition of a lexicon transducer and rule transducers.
 
 ### Use Finite-State Calculus to Create Transducers 
- * [[hfst-regexp2fst|hfst-regexp2fst]]: Compile regular expressions into HFST transducers.
+ * [[hfst-regexp2fst|HfstRegexp2Fst]]: Compile regular expressions into HFST transducers.
  * [[hfst-sfstpl2fst|HfstSfstpl2Fst]]: Compile files in SFST programming language into HFST transducers.
 
 ### Perform Spell Checking 

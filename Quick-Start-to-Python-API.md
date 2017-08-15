@@ -12,9 +12,11 @@ start python and execute:
 
  <nowiki>
 
-    hfst-lexc -v -f foma finntreebank.lexc -o finntreebank.inverted.hfst
-    hfst-invert -v finntreebank.inverted.hfst -o finntreebank.debug.hfst
-    hfst-fst2fst -v finntreebank.debug.hfst -f olw -o finntreebank.hfst
+    import hfst
+    hfst.set_default_fst_type(hfst.ImplementationType.FOMA_TYPE)
+    tr = hfst.compile_lexc_file('finntreebank.lexc')
+    tr.invert()
+    tr.convert(hfst.ImplementationType.HFST_OL_TYPE)
 
 </nowiki>
 
@@ -24,15 +26,17 @@ https://sourceforge.net/projects/hfst/files/resources/morphological-transducers/
 
 ## Use the lexicon
 
-You can try out the Finnish lexicon with some word, e.g. "testi":
+You can try out the Finnish lexicon with some words:
 
  <nowiki>
 
-    echo "testi" | hfst-lookup finntreebank.hfst
+    import sys
+    for line in sys.stdin:
+        print(tr.lookup(line.replace('\n',''), output='text'))
 
 </nowiki>
 
-and you should get the line:
+Try the word "testi" and you should get something like:
 
  <nowiki>
 
@@ -40,15 +44,7 @@ and you should get the line:
 
 </nowiki>
 
-Try a non-word
-
- <nowiki>
-
-    echo "xtesti" | hfst-lookup finntreebank.hfst
-
-</nowiki>
-
-and you should get:
+Try a non-word "xtesti" and you get something like:
 
  <nowiki>
 
@@ -56,18 +52,3 @@ and you should get:
 
 </nowiki>
 
-## Other lookup tools
-
-On the other hand, if you need speed, e.g. when you have millions of words to analyze, you may wish to feed your list of words to the lookup command:
-
- <nowiki>
-
-    cat your-list | hfst-lookup finntreebank.hfst
-
-</nowiki>
-
- <nowiki>
-
-    help()
-
-</nowiki>

@@ -1,8 +1,10 @@
-# Purpose
+# hfst-xfst
+
+## Purpose
 
 Parse weighted Xerox XFST scripts or execute XFST commands in interactive mode. Input files are always treated as UTF-8.
 
-# Usage
+## Usage
 
 The help message:
 

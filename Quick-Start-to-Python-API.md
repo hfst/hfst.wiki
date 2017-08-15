@@ -40,7 +40,7 @@ Try the word "testi" and you should get something like:
 
  <nowiki>
 
-    testi testi<N><sg><nom> 0.000000
+    testi<N><sg><nom> 0.000000
 
 </nowiki>
 
@@ -48,7 +48,7 @@ Try a non-word "xtesti" and you get something like:
 
  <nowiki>
 
-    xtesti xtesti+? inf
+    0
 
 </nowiki>
 

@@ -1,4 +1,4 @@
-We offer a collection of command line tools that can create, operate and print transducers using the HFST interface. Tools can be downloaded and installed as told on our [[download page|Download-And-Install]].
+We offer a collection of command line tools that can create, operate and print transducers using the HFST interface. Tools can be downloaded and installed as told on our [[download page|Download-And-Install]]. After you have installed the tools, you may want to try a [[quick start|Quick-Start-to-Tools]].
 
 ## Tools grouped by their purpose
 

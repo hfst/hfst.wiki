@@ -47,7 +47,7 @@ The help message:
 
 ## The XFST formalism
 
-The formalism used is the same as described in the book [Finite State Morphology](http://www.stanford.edu/~laurik/fsmbook/home.html) (Beesley & Karttunen 2003) with added support for [[weights|Weights]]. The book's web page includes code examples, answers to frequently asked questions and errata. For more information about the commands and regular expression syntax, see [chapter 3](http://udel.edu/~heinz/classes/2011/607/materials/FSM/FSM-3.pdf) of the book.
+The formalism used is the same as described in the book [Finite State Morphology](http://www.stanford.edu/~laurik/fsmbook/home.html) (Beesley & Karttunen 2003) with added support for [[weights|Weights]]. The book's web page includes code examples, answers to frequently asked questions and errata. For more information about the commands and regular expression syntax, see chapter 3 of the book. The regexp operators are also listed [[here|Regular-Expression-Syntax]].
 
 ### Operator precedence
 

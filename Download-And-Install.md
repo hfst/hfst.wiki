@@ -69,4 +69,4 @@ For information on installation, see HFST [README](https://github.com/hfst/hfst#
 
 ## Morphologies, hyphenators and spellers
 
-The ready-compiled morphological, hyphenation and spell transducers and scripts are still available on our old [Sourceforge download pages](https://sourceforge.net/projects/hfst/files/).
+The ready-compiled morphological, hyphenation and spell transducers and scripts are still available on our old [Sourceforge download pages](https://sourceforge.net/projects/hfst/files/resources).

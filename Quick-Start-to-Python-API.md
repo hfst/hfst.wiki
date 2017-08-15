@@ -52,3 +52,18 @@ Try a non-word "xtesti" and you get something like:
 
 </nowiki>
 
+## More information
+
+The `help` command of python is probably useful when finding information on the package, a class in it or a given function in a class:
+
+ <nowiki>
+
+    help(hfst)
+    help(hfst.HfstTransducer)
+    help(hfst.HfstTransducer.lookup)
+
+</nowiki>
+
+See also the Python API [documentation](https://hfst.github.io/python/index.html).
+
+

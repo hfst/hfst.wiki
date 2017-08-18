@@ -69,6 +69,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
  * [[hfst-head|HfstHead]]: Read n first transducers from input.
  * [[hfst-tail|HfstTail]]: Read n last transducers from input.
  * [[hfst-split|HfstSplit]]: Split many transducers in separate files.
+ * [[hfst-duplicate|HfstDuplicate]]: Use first transducer repeatedly.
 
 ## Alphabetical list of all tools
 

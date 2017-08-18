@@ -24,6 +24,8 @@ We offer a collection of command line tools that can create, operate and print t
 ### Process Text Input
   * [[hfst-proc|HfstProc]]: Perform morphological analysis and generation with finite state transducers.
   * [[hfst-tokenize|HfstTokenize]]: Tokenize text input.
+  * [[hfst-pmatch|HfstPmatch]]: Perform matching/transformation on text streams with a RTN system.
+  * [[hfst-pmatch2fst|HfstPmatch2Fst]]: Compile regular expressions into transducer(s) for use with [[hfst-pmatch|HfstPmatch]].
   * [[hfst-tag|HfstTag]]: Tag a text file using an hfst tagger.
   * [[hfst-train-tagger|HfstTrainTagger]]: Compile training data file into an hfst part-of-speech tagger.
 

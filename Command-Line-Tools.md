@@ -25,6 +25,7 @@ We offer a collection of command line tools that can create, operate and print t
  * [[hfst-lookup|HfstLookup]]: Fast look-up of strings in a transducer.
  * [[hfst-compare|HfstCompare]]: Compare two transducers for equivalence.
  * [[hfst-summarize|HfstSummarize]]: Calculate the properties of a transducer.
+ * [[hfst-traverse|HfstTraverse]]: Inspect states and transitions of a transducer.
 
 ### Convert between Pair Strings and Transducers 
  * [[hfst-strings2fst|HfstStrings2Fst]]: Compile string pairs and pair-strings into transducers.

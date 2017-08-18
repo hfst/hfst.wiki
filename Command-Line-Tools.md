@@ -72,6 +72,24 @@ Some functionalities may assume that they always get weighted or unweighted inpu
  * [[hfst-split|HfstSplit]]: Split many transducers in separate files.
  * [[hfst-duplicate|HfstDuplicate]]: Use first transducer repeatedly.
 
+### Miscellaneous tools
+
+  * [[hfst-affix-guessify|HfstAffixGuessify]]:
+  * [[hfst-edit-metadata|HfstEditMetadata]]:
+  * [[hfst-format|HfstFormat]]:
+  * [[hfst-grep|HfstGrep]]:
+  * [[hfst-guess|HfstGuess]]:
+  * [[hfst-guessify|HfstGuessify]]:
+  * [[hfst-info|HfstInfo]]:
+  * [[hfst-name|HfstName]]:
+  * [[hfst-optimized-lookup|HfstOptimizedLookup]]:
+  * [[hfst-proc|HfstProc]]:
+  * [[hfst-reweight|HfstReweight]]:
+  * [[hfst-shuffle|HfstShuffle]]:
+  * [[hfst-tag|HfstTag]]:
+  * [[hfst-tokenize|HfstTokenize]]:
+  * [[hfst-train-tagger|HfstTrainTagger]]:
+
 ## Alphabetical list of all tools
 
 | *Tool* | *Purpose* |

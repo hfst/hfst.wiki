@@ -52,6 +52,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
  * [[hfst-project|HfstProject]]: Project a transducer towards input or output level.
  * [[hfst-repeat|HfstRepeat]]: Repeat a transducer.
  * [[hfst-reverse|HfstReverse]]: Reverse a transducer.
+ * [[hfst-substitute|HfstSubstitute]]: Replace symbols with symbols or transitions with a transducer.
  * [[hfst-subtract|HfstSubtract]]: Subtract two transducers.
 
 ### Optimizing Functions 

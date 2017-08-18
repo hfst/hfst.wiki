@@ -77,7 +77,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
  * [[hfst-head|HfstHead]]: Read n first transducers from input.
  * [[hfst-tail|HfstTail]]: Read n last transducers from input.
  * [[hfst-split|HfstSplit]]: Split many transducers in separate files.
- * [[hfst-duplicate|HfstDuplicate]]: Use first transducer repeatedly.
+ * [[hfst-multiply|HfstMultiply]]: Use first transducer repeatedly.
 
 ### Miscellaneous tools
 
@@ -106,7 +106,6 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 | [[hfst-conjunct|HfstConjunct]] | Conjunct (intersect) two transducer inputs pairwise. |
 | [[hfst-determinize|HfstDeterminize]] | Determinize transducer input. |
 | [[hfst-disjunct|HfstDisjunct]] | Disjoin (calculate the union of) two transducer inputs pairwise. |
-| [[hfst-duplicate|HfstMultiply]] | Use first transducer of an archive repeatedly. |
 | [[hfst-edit-metadata|HfstEditMetadata]] | Set values of properties in transducer headers. |
 | [[hfst-format|HfstFormat]] | Give the implementation format of transducer input. |
 | [[hfst-fst2fst|HfstFst2Fst]] | Convert between HFST, !OpenFst, SFST and foma transducers. |
@@ -121,6 +120,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 | [[hfst-lexc|HfstLexc]] | Compile lexicon files in Xerox Lexc formalism into an HFST transducer. |
 | [[hfst-lookup|HfstLookUp]] | Fast look-up of strings in a transducer. |
 | [[hfst-minimize|HfstMinimize]] | Minimize transducer input. |
+| [[hfst-multiply|HfstMultiply]] | Use first transducer of an archive repeatedly. |
 | [[hfst-name|HfstName]] | Name or print the name of each transducer in input. |
 | [[hfst-optimized-lookup|HfstOptimizedLookupCPlusPlus]] | Run a transducer on standard input (one word per line) and print analyses. More efficient version of hfst-lookup. |
 | [[hfst-ospell|HfstOspell]] | Spell check using HFST finite-state automata. |

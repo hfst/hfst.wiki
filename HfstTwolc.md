@@ -12,37 +12,36 @@ Compile a two-level grammar in Xerox Twolc formalism into a weighted or unweight
 
 </nowiki>
 
-Note: currently =hfst-twolc= is =hfst-twolc.bat= on Windows.
-
 ## Parameters
 
-| Parameter name | Meaning |
-| =-i, --input=      | the rule file. |
-| =-o, --output= | If omitted, the resulting transducer is written to =STDOUT=. |
-| =-s, --silent= | Don&#39;t print any diagnostics messages. |
-| =-q, --quiet= | Don&#39;t print any diagnostics messages. |
-| =-R, --resolve= | Attempt to resolve left-arrow conflicts between rules. If omitted, left arrow conflicts aren&#39;t resolved. |
-| =-D, --dont-resolve-right= | Don&#39;t resolve right arrow conflicts. If omitted, right arrow conflicts are resolved. | 
-| =-w, --weighted= | Compile the rules into weighted transducers with zero weights. |
-| =-f, --format= =FORMAT= | Store result in format FORMAT. |
-| =-v, --verbose= | Display detailed information concerning the compilation process. |
-| =-h, --help= | Display a help-message. |
-| =-u, --usage= | Display usage. |
+| *Parameter name* | *Meaning* |
+| ---------------- | --------- |
+| -i, --input      | the rule file. |
+| -o, --output | If omitted, the resulting transducer is written to STDOUT. |
+| -s, --silent | Don't print any diagnostics messages. |
+| -q, --quiet | Don't print any diagnostics messages. |
+| -R, --resolve | Attempt to resolve left-arrow conflicts between rules. If omitted, left arrow conflicts aren't resolved. |
+| -D, --dont-resolve-right | Don't resolve right arrow conflicts. If omitted, right arrow conflicts are resolved. | 
+| -w, --weighted | Compile the rules into weighted transducers with zero weights. |
+| -f, --format FORMAT | Store result in format FORMAT. |
+| -v, --verbose | Display detailed information concerning the compilation process. |
+| -h, --help | Display a help-message. |
+| -u, --usage | Display usage. |
 
-=FORMAT= may be one of openfst-log, openfst-tropical, foma or sfst. By default format is openfst-tropical.
+`FORMAT` may be one of openfst-log, openfst-tropical, foma or sfst. By default format is openfst-tropical.
 
 ## Outline
 
 Terms and concepts:
-   $ *input string*: the string to be transformed by a FST (in Xerox terminology _upper string_; in SFST terminology _analysis string_, sometimes the _deep string_)
-   $ *output string*: the string into which the FST transforms the input string (in Xerox terminology _lower string_; in SFST terminology _surface string_)
-   $ *set of characters*: a set of characters (in SFST terminology _range_ but the word 'range' would imply the inclusion of all members between the two extremes)
-   $ *set of pairs*: a subset of feasible character pairs (corresponds to the disjunction of the pairs listed in the definition).
-   $ *input symbol*: a token to be input to a FST; the left-hand side of a pair, i.e. =a= in a pair =a:b=
+  * **input string**: the string to be transformed by a FST (in Xerox terminology _upper string_; in SFST terminology _analysis string_, sometimes the _deep string_)
+  * **output string**: the string into which the FST transforms the input string (in Xerox terminology _lower string_; in SFST terminology _surface string_)
+  * **set of characters**: a set of characters (in SFST terminology _range_ but the word 'range' would imply the inclusion of all members between the two extremes)
+  * **set of pairs**: a subset of feasible character pairs (corresponds to the disjunction of the pairs listed in the definition).
+  * **input symbol**: a token to be input to a FST; the left-hand side of a pair, i.e. `a` in a pair `a:b`
 
 ## Syntax
 
-A twol-grammar consists of five parts: =Alphabet=, =Diacritics=, =Sets=, =Definitions= and =Rules=. Each part contains statements, that end in a =;= character and comments, that begin with a =!= character and span to the end of the line. There is a fifth optional part =Rule-variables=, which declares variables used in the rules.
+A twol-grammar consists of five parts: `Alphabet`, `Diacritics`, `Sets`, `Definitions` and `Rules`. Each part contains statements, that end in a `;` character and comments, that begin with a `!` character and span to the end of the line. There is a fifth optional part `Rule-variables`, which declares variables used in the rules.
 
  <nowiki>
 
@@ -51,11 +50,11 @@ A twol-grammar consists of five parts: =Alphabet=, =Diacritics=, =Sets=, =Defini
     ! The alphabet should contain all symbols which are used in the grammar.
     ! Symbols consist of strings of utf-8 characters. Reserved words and white-space
     ! need to be quoted using %.
-    a b c d e f g h i j k l m n o p q r s t u v w x y z å ä ö N:m N:n ;
+    a b c d e f g h i j k l m n o p q r s t u v w x y z Ã¥ Ã¤ Ã¶ N:m N:n ;
     
     Sets
     Consonant = b c d f g h j k l m n p q r s t v w x z m n ;
-    Vowel = a e i o u y å ä ö ;
+    Vowel = a e i o u y Ã¥ Ã¤ Ã¶ ;
     
     Definitions
     
@@ -76,7 +75,7 @@ The rules in the example grammar are from Karttunen 1992. Many of the examples i
 
 ### Regular Expression Syntax
 
-Any pair of symbols defined in the alphabet is a regular expression e.g. =a= or =a:b=. The following special pair-constructs are available:
+Any pair of symbols defined in the alphabet is a regular expression e.g. `a` or `a:b`. The following special pair-constructs are available:
 
    * =a:?= and =a:= match any pair in the grammar having input-character =a=.
    * =?:a= and =:a= match any pair in the grammar having output-character =a=.
@@ -85,7 +84,7 @@ Any pair of symbols defined in the alphabet is a regular expression e.g. =a= or 
    * =a:0= and =0:a= correspond to deletion and insertion of =a=.
    * =0= matches the empty string (this is probably useless...).
 
-%ICON{'warning'}% When you use constructions like =:a=, make sure to surround them with white-space, i.e. use =( :a)= not =(:a)= and =( : )= not =(:)=. Omitting white-space might break the scanning of the grammar (this might be fixed in the future).
+NOTE: When you use constructions like =:a=, make sure to surround them with white-space, i.e. use =( :a)= not =(:a)= and =( : )= not =(:)=. Omitting white-space might break the scanning of the grammar (this might be fixed in the future).
  
 By concatenating pairs, one can build longer regular expressions matching strings of pairs. If the alphabet is declared
 
@@ -155,7 +154,7 @@ An example of an alphabet is
     
     ! The alphabet should contain all symbols used in the rules.
     ! Characters consist of strings of utf-8 characters. No white-space, though!
-    a b c d e f g h i j k l m n o p q r s t u v w x y z å ä ö N:n N:m ;
+    a b c d e f g h i j k l m n o p q r s t u v w x y z Ã¥ Ã¤ Ã¶ N:n N:m ;
 
 </nowiki>
 
@@ -224,7 +223,7 @@ Rule-variables
 
 The second part of the grammar specifies named character-sets like
  <nowiki>
-Vowel  = a e i o u y å ä ö ;
+Vowel  = a e i o u y Ã¥ Ã¤ Ã¶ ;
 </nowiki>
 
 Sets may be used in rules as a short-hand for collections of character-pairs. 
@@ -676,7 +675,7 @@ Aborted.</nowiki>
 
 A pair-string is accepted by a two-level grammar, iff it is accepted by each of the rules in the grammar. Hence there may be strings, that are accepted by some of the rules and rejected by others. While this is often intentional, there are at least two cases, where it has shown to be beneficial for the overall quality of the grammar to make some automatical modifications to the rules. These so called right- and left-arrow conflicts are handled by the mechanism of conflict-resolution in hfst-twolc.
 
-A situation, where one rule accepts a pair-string and another rejects it, shouldn&#39;t always be regarded as a conflict. In =hfst-twolc= it is regarded as a conflict, only if both of the rules are actually applied in the sense discussed in Yli-Jyrä and Koskenniemi 2006. Normal rule-interaction constrains the surface-realizations of some input-form, but do not loose all of them. In contrast to this rule-conflicts often filter away some input-forms completely. There are many kinds of conflicts, but for the time-being only right-arrow conflicts and left-arrow-conflicts are automatically resolved by =hfst-twolc=.
+A situation, where one rule accepts a pair-string and another rejects it, shouldn&#39;t always be regarded as a conflict. In =hfst-twolc= it is regarded as a conflict, only if both of the rules are actually applied in the sense discussed in Yli-JyrÃ¤ and Koskenniemi 2006. Normal rule-interaction constrains the surface-realizations of some input-form, but do not loose all of them. In contrast to this rule-conflicts often filter away some input-forms completely. There are many kinds of conflicts, but for the time-being only right-arrow conflicts and left-arrow-conflicts are automatically resolved by =hfst-twolc=.
 
 Unless =hfst-twolc= is run with the commandline-parameter =--silent=, it will report all rule-conflicts. It always resolves right-arrow conflicts and it resolves left-arrow conflicts if it is run with the parameter =--resolve=.
 
@@ -783,7 +782,7 @@ The words and constructs may be used in rules by quoting with =%=. E.g. =%?= mea
    * L. Karttunen, *Two-Level Rule Compiler*, Technical Report ISTL-92-2, 1992, Xerox Palo Alto Research Center,
    http://www.xrce.xerox.com/competencies/content-analysis/fssoft/docs/twolc-92/twolc92.html
 
-   * A. Yli-Jyrä, K. Koskenniemi, *Compiling Generalized Two-Level Rules and Grammars*, Advances in Natural Language Processing, Springer Berlin/Heidelberg, pages 174-185, 2006
+   * A. Yli-JyrÃ¤, K. Koskenniemi, *Compiling Generalized Two-Level Rules and Grammars*, Advances in Natural Language Processing, Springer Berlin/Heidelberg, pages 174-185, 2006
 
    * M. Attia, P. Pecina, A. Toral, L. Tounsi and J. Van Genabith, *A Lexical Database for Modern Standard Arabic Interoperable with a Finite State Morphological Transducer*, Proceedings of the Second Workshop on Systems and Frameworks for Computational Morphology, Springer, 2011.
 

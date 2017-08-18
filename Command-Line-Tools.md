@@ -21,10 +21,17 @@ We offer a collection of command line tools that can create, operate and print t
 ### Perform Spell Checking 
  * [[hfst-ospell|HfstOspell]]: Spell check using HFST finite-state automata. Currently this is a separate tool not included in HFST command line tool set.
 
+### Process Text Input
+  * [[hfst-proc|HfstProc]]:
+  * [[hfst-tokenize|HfstTokenize]]:
+  * [[hfst-tag|HfstTag]]:
+  * [[hfst-train-tagger|HfstTrainTagger]]:
+
 ### Testing Functions 
  * [[hfst-lookup|HfstLookup]]: Fast look-up of strings in a transducer.
  * [[hfst-compare|HfstCompare]]: Compare two transducers for equivalence.
  * [[hfst-summarize|HfstSummarize]]: Calculate the properties of a transducer.
+ * [[hfst-optimized-lookup|HfstOptimizedLookup]]: Fast look-up of strings in an optimized transducer.
  * [[hfst-traverse|HfstTraverse]]: Inspect states and transitions of a transducer.
  * [[hfst-pair-test|HfstPairTest]]: Test a Twol rule file using correspondences of strings.
 
@@ -82,13 +89,9 @@ Some functionalities may assume that they always get weighted or unweighted inpu
   * [[hfst-guessify|HfstGuessify]]:
   * [[hfst-info|HfstInfo]]:
   * [[hfst-name|HfstName]]:
-  * [[hfst-optimized-lookup|HfstOptimizedLookup]]:
-  * [[hfst-proc|HfstProc]]:
   * [[hfst-reweight|HfstReweight]]:
   * [[hfst-shuffle|HfstShuffle]]:
-  * [[hfst-tag|HfstTag]]:
-  * [[hfst-tokenize|HfstTokenize]]:
-  * [[hfst-train-tagger|HfstTrainTagger]]:
+
 
 ## Alphabetical list of all tools
 

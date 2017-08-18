@@ -22,10 +22,10 @@ We offer a collection of command line tools that can create, operate and print t
  * [[hfst-ospell|HfstOspell]]: Spell check using HFST finite-state automata. Currently this is a separate tool not included in HFST command line tool set.
 
 ### Process Text Input
-  * [[hfst-proc|HfstProc]]:
-  * [[hfst-tokenize|HfstTokenize]]:
-  * [[hfst-tag|HfstTag]]:
-  * [[hfst-train-tagger|HfstTrainTagger]]:
+  * [[hfst-proc|HfstProc]]: Perform morphological analysis and generation with finite state transducers.
+  * [[hfst-tokenize|HfstTokenize]]: Tokenize text input.
+  * [[hfst-tag|HfstTag]]: Tag a text file using an hfst tagger.
+  * [[hfst-train-tagger|HfstTrainTagger]]: Compile training data file into an hfst part-of-speech tagger.
 
 ### Testing Functions 
  * [[hfst-lookup|HfstLookup]]: Fast look-up of strings in a transducer.
@@ -81,16 +81,16 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 
 ### Miscellaneous tools
 
-  * [[hfst-affix-guessify|HfstAffixGuessify]]:
-  * [[hfst-edit-metadata|HfstEditMetadata]]:
-  * [[hfst-format|HfstFormat]]:
-  * [[hfst-grep|HfstGrep]]:
-  * [[hfst-guess|HfstGuess]]:
-  * [[hfst-guessify|HfstGuessify]]:
-  * [[hfst-info|HfstInfo]]:
-  * [[hfst-name|HfstName]]:
-  * [[hfst-reweight|HfstReweight]]:
-  * [[hfst-shuffle|HfstShuffle]]:
+  * [[hfst-affix-guessify|HfstAffixGuessify]]: Create weighted affix guesser from automaton.
+  * [[hfst-edit-metadata|HfstEditMetadata]]: Set values of properties in transducer headers.
+  * [[hfst-format|HfstFormat]]: Give the implementation format of transducer input.
+  * [[hfst-grep|HfstGrep]]: Search for PATTERN in each FILE or standard input.
+  * [[hfst-guess|HfstGuess]]: Use a guesser (and generator) to guess analyses or inflectional paradigms of unknown words.
+  * [[hfst-guessify|HfstGuessify]]: Compile a morphological analyzer into a guesser and generator.
+  * [[hfst-info|HfstInfo]]: Print known data of HFST library.
+  * [[hfst-name|HfstName]]: Name or print the name of each transducer in input.
+  * [[hfst-reweight|HfstReweight]]: Reweight transducer weights simply.
+  * [[hfst-shuffle|HfstShuffle]]: Shuffle two transducers.
 
 
 ## Alphabetical list of all tools

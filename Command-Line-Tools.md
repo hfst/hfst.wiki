@@ -16,7 +16,7 @@ We offer a collection of command line tools that can create, operate and print t
 
 ### Use Finite-State Calculus to Create Transducers 
  * [[hfst-regexp2fst|HfstRegexp2Fst]]: Compile regular expressions into HFST transducers.
- * [[hfst-sfstpl2fst|HfstSfstpl2Fst]]: Compile files in SFST programming language into HFST transducers.
+ * [[hfst-sfstpl2fst|HfstSfstPL2Fst]]: Compile files in SFST programming language into HFST transducers.
 
 ### Perform Spell Checking 
  * [[hfst-ospell|HfstOspell]]: Spell check using HFST finite-state automata. Currently this is a separate tool not included in HFST command line tool set.
@@ -77,7 +77,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
  * [[hfst-head|HfstHead]]: Read n first transducers from input.
  * [[hfst-tail|HfstTail]]: Read n last transducers from input.
  * [[hfst-split|HfstSplit]]: Split many transducers in separate files.
- * [[hfst-duplicate|HfstDuplicate]]: Use first transducer repeatedly.
+ * [[hfst-multiply|HfstMultiply]]: Use first transducer repeatedly.
 
 ### Miscellaneous tools
 
@@ -98,7 +98,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 | *Tool* | *Purpose* |
 | ------ | --------- |
 | [[hfst-affix-guessify|HfstAffixGuessify]] | Create weighted affix guesser from automaton. |
-| [[hfst-calculate|HfstSfstPl2Fst]] | An alias for [[hfst-sfstpl2fst|HfstSfstpl2Fst]]. |
+| [[hfst-calculate|HfstSfstPL2Fst]] | An alias for [[hfst-sfstpl2fst|HfstSfstPL2Fst]]. |
 | [[hfst-compare|HfstCompare]] | Compare two transducer inputs for equivalence. |
 | [[hfst-compose|HfstCompose]] | Compose two transducer inputs pairwise. |
 | [[hfst-compose-intersect|HfstComposeIntersect]] | Compute the intersecting composition of a lexicon transducer and rule transducers. |
@@ -106,7 +106,6 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 | [[hfst-conjunct|HfstConjunct]] | Conjunct (intersect) two transducer inputs pairwise. |
 | [[hfst-determinize|HfstDeterminize]] | Determinize transducer input. |
 | [[hfst-disjunct|HfstDisjunct]] | Disjoin (calculate the union of) two transducer inputs pairwise. |
-| [[hfst-duplicate|HfstMultiply]] | Use first transducer of an archive repeatedly. |
 | [[hfst-edit-metadata|HfstEditMetadata]] | Set values of properties in transducer headers. |
 | [[hfst-format|HfstFormat]] | Give the implementation format of transducer input. |
 | [[hfst-fst2fst|HfstFst2Fst]] | Convert between HFST, !OpenFst, SFST and foma transducers. |
@@ -121,6 +120,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 | [[hfst-lexc|HfstLexc]] | Compile lexicon files in Xerox Lexc formalism into an HFST transducer. |
 | [[hfst-lookup|HfstLookUp]] | Fast look-up of strings in a transducer. |
 | [[hfst-minimize|HfstMinimize]] | Minimize transducer input. |
+| [[hfst-multiply|HfstMultiply]] | Use first transducer of an archive repeatedly. |
 | [[hfst-name|HfstName]] | Name or print the name of each transducer in input. |
 | [[hfst-optimized-lookup|HfstOptimizedLookupCPlusPlus]] | Run a transducer on standard input (one word per line) and print analyses. More efficient version of hfst-lookup. |
 | [[hfst-ospell|HfstOspell]] | Spell check using HFST finite-state automata. |
@@ -136,7 +136,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 | [[hfst-repeat|HfstRepeat]] | Repeat a transducer from N to M times. |
 | [[hfst-reverse|HfstReverse]] | Reverse each transducer in input. |
 | [[hfst-reweight|HfstReweight]] | Reweight transducer weights simply. |
-| [[hfst-sfstpl2fst|HfstSfstPl2Fst]] | Compile files in SFST programming language into HFST transducers. |
+| [[hfst-sfstpl2fst|HfstSfstPL2Fst]] | Compile files in SFST programming language into HFST transducers. |
 | [[hfst-shuffle|HfstShuffle]] | Shuffle two transducers. |
 | [[hfst-split|HfstSplit]] | Write each transducer in the input into a separate file. |
 | [[hfst-strings2fst|HfstStrings2Fst]] | Compile string pairs and pair-strings into transducers. |

@@ -1,4 +1,4 @@
-# hfst-duplicate
+# hfst-multiply
 
 ## Purpose
 
@@ -10,7 +10,7 @@ The help message:
 
  <nowiki>
     
-    Usage: hfst-duplicate [OPTIONS...] [INFILE]
+    Usage: hfst-multiply [OPTIONS...] [INFILE]
     Use first transducer of an archive repeatedly
     
     Common options:
@@ -23,7 +23,7 @@ The help message:
       -i, --input=INFILE     Read input transducer from INFILE
       -o, --output=OUTFILE   Write output transducer to OUTFILE
     Archive options:
-      -n, --n-last=NUMBER   Duplicate each transducer NUMBER times
+      -n, --n-last=NUMBER   Multiply each transducer NUMBER times
     
     If OUTFILE or INFILE is missing or -, standard streams will be used.
     Format of result depends on format of INFILE

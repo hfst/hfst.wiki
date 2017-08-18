@@ -62,6 +62,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
  * [[hfst-minimize|HfstMinimize]]: Minimize a transducer.
  * [[hfst-remove-epsilons|HfstRemoveEpsilons]]: Remove epsilon transitions from a transducer.
  * [[hfst-push-weights|HfstPushWeights]]: Push weights of a transducer towards initial or final state(s).
+ * [[hfst-prune-alphabet|HfstPruneAlphabet]]: Remove symbols not present in any transitions.
 
 ### Operate on Transducer Archives 
 

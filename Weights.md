@@ -6,7 +6,7 @@ For weights, we use the tropical semiring. When there are several paths or trans
 
 ## Using weights in regular expressions
 
-Weights can be specified in regular expressions when using command line tools [[hfst-regexp2fst|HfstRegexp2Fst]] and [[hfst-xfst|HfstXfst]] as well as function `hfst.regexp` of python API. The mechanism for adding weights is the `::` operator which can be used for assigning weights to individual transitions or to any regular expression in brackets, i.e.
+Weights can be specified in regular expressions when using command line tools [[hfst-regexp2fst|HfstRegexp2Fst]] and [[hfst-xfst|HfstXfst]] as well as function `hfst.regexp` of [[python API|Python-API]]. The mechanism for adding weights is the `::` operator which can be used for assigning weights to individual transitions or to any regular expression in brackets, i.e.
 
 `a::weight`<br />
 `a:b::weight`<br />

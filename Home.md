@@ -15,7 +15,9 @@ The Helsinki Finite-State Transducer toolkit is intended for processing natural 
 
 ## Tutorials
 
-...
+  * [[A quick start to command line tools|Quick-Start-to-Tools]]
+
+  * [[A quick start to python interface|Quick-Start-to-Python-API]]
 
 ## Downloads
 

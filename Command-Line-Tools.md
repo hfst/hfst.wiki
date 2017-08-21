@@ -124,8 +124,8 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 | [[hfst-minimize|HfstMinimize]] | Minimize transducer input. |
 | [[hfst-multiply|HfstMultiply]] | Use first transducer of an archive repeatedly. |
 | [[hfst-name|HfstName]] | Name or print the name of each transducer in input. |
-| [[hfst-optimized-lookup|HfstOptimizedLookupCPlusPlus]] | Run a transducer on standard input (one word per line) and print analyses. More efficient version of hfst-lookup. |
-| [[hfst-ospell|HfstOspell]] | Spell check using HFST finite-state automata. |
+| [[hfst-optimized-lookup|HfstOptimizedLookup]] | Run a transducer on standard input (one word per line) and print analyses. Going to be replace by the more generic [[hfst-lookup|HfstLookUp]]. |
+| [hfst-ospell](https://github.com/hfst/hfst-ospell/wiki) | Spell check using HFST finite-state automata. This is a separate tool not included in HFST command line tool set. |
 | [[hfst-pair-test|HfstPairTest]] | Test a Twol rule file using correspondences of strings. |
 | [[hfst-pmatch|HfstPmatch]] | Perform matching/transformation on text streams with a RTN system. |
 | [[hfst-pmatch2fst|HfstPmatch2Fst]] | Compile regular expressions into transducer(s) for use with [[hfst-pmatch|HfstPmatch]]. |

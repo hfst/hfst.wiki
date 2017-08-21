@@ -1,3 +1,8 @@
+  * [[Weights|Weights#Weights]]
+    * [[Using weights in regular expressions|Weights#using-weights-in-regular-expressions]]
+    * [[Using weights in other tools|Weights#using-weights-in-other-tools]]
+    * [[Shortcomings and caveats|Weights#shortcomings-and-caveats]]
+
 # Weights
 
 From end-user perspective, weight tells how probable a word or its analysis is. The weight can be thought as a penalty, i.e. words/analyses with a bigger weight are less probable. Accordingly, when there are several analyses for a word, they are printed in ascending order so that the most probable ones come first. It is possible to weight lexemes or grammatical rules, making it easier to disambiguate among several possible analyses for a given word. Of course weights can also be used in generating word forms.

@@ -7,11 +7,11 @@ The Helsinki Finite-State Transducer toolkit is intended for processing natural 
 
 ## Tools
 
-[[Command line tools|Command-Line-Tools]]
+  * [[Command line tools|Command-Line-Tools]]: How to use HFST on command line
 
-[[Python interface|Python-API]]
+  * [[Python interface|Python-API]]: How to use HFST via python
 
-[[Using weights|Weights]]
+  * [[Using weights|Weights]]: How to define weighted rules
 
 ## Tutorials
 
@@ -19,7 +19,7 @@ The Helsinki Finite-State Transducer toolkit is intended for processing natural 
 
 ## Downloads
 
-[[Download and install HFST|Download-And-Install]]
+  * [[Download and install HFST|Download-And-Install]]: Where to get HFST and how to install it
 
 ## Links
 

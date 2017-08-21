@@ -16,7 +16,8 @@ Extract either file hfst-latest.7z or hfst-latest.zip and go to folder hfst/bin/
 
 ## Installing HFST to Linux
 
-The latest stable debian packages are distributed as part of Apertium on their [web pages](http://apertium.projectjj.com/apt/nightly/pool/main/h/hfst/).
+The latest stable Debian packages for HFST library, command line tools as well as python interface are distributed as part of Apertium on their [web pages](http://apertium.projectjj.com/apt/nightly/pool/main/h/hfst/). If your system doesn't support Debian, you probably need to compile from source (see 'Installing HFST from source' below).
+
 There are five kinds of packages (examples given for version 3.12.2):
 
 | *name* | *description* | *dependencies on other hfst packages* |
@@ -61,11 +62,10 @@ Packages can be installed with dpkg:
 
 ## Installing HFST from source
 
-The easiest way to get source files of HFST libraries and tools is to download them as tarballs from the [Github download page](https://github.com/hfst/hfst/releases).
+The easiest way to get source files of HFST libraries and tools is to download them as tarballs from the [Github download page](https://github.com/hfst/hfst/releases). If you want to get up-to-date version of HFST, you can use our [Github repository](https://github.com/hfst) instead by [cloning](https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository) it. For more information on compilation and installation, see HFST [README](https://github.com/hfst/hfst#helsinki-finite-state-technology-library-and-application-suite).
 
-If you want to use our [Github repository](https://github.com/hfst) instead, you can [clone](https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository) it.
-
-For information on installation, see HFST [README](https://github.com/hfst/hfst#helsinki-finite-state-technology-library-and-application-suite).
+If you need to install the python interface from source, you can do it directly via [PyPI](https://pypi.python.org/pypi/hfst) with the `pip` tool. If there isn't a binary package available,
+`pip` will automatically collect all source code and compile HFST from scratch. 
 
 ## Morphologies, hyphenators and spellers
 

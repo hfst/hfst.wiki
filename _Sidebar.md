@@ -20,8 +20,8 @@
 
 ## Links
 
-[HFST ospell tool](https://github.com/hfst/hfst-ospell/wiki/Home)
+[HFST ospell](https://github.com/hfst/hfst-ospell/wiki/Home)
 
-[HFST optimized-lookup standalone library and command line tool](https://github.com/hfst/hfst-optimized-lookup/wiki/Home)
+[HFST optimized-lookup](https://github.com/hfst/hfst-optimized-lookup/wiki/Home)
 
-[HFST-related papers and publications](https://hfst.github.io/papers/index.html)
+[HFST-related papers](https://hfst.github.io/papers/index.html)

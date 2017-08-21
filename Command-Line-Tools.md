@@ -19,7 +19,7 @@ We offer a collection of command line tools that can create, operate and print t
  * [[hfst-sfstpl2fst|HfstSfstPl2Fst]]: Compile files in SFST programming language into HFST transducers.
 
 ### Perform Spell Checking 
- * [[hfst-ospell|HfstOspell]]: Spell check using HFST finite-state automata. Currently this is a separate tool not included in HFST command line tool set.
+ * [hfst-ospell](https://github.com/hfst/hfst-ospell/wiki): Spell check using HFST finite-state automata. Currently this is a separate tool not included in HFST command line tool set.
 
 ### Process Text Input
   * [[hfst-proc|HfstProc]]: Perform morphological analysis and generation with finite state transducers.

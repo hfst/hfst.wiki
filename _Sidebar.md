@@ -27,3 +27,5 @@
 [HFST optimized-lookup](https://github.com/hfst/hfst-optimized-lookup/wiki/Home)
 
 [HFST-related papers](https://hfst.github.io/papers/index.html)
+
+[HFST examples](https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstExamples)

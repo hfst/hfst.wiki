@@ -21,3 +21,5 @@
 ## Links
 
 [HFST ospell tool](https://github.com/hfst/hfst-ospell/wiki/Home)
+
+[HFST optimized-lookup standalone library and command line tool](https://github.com/hfst/hfst-optimized-lookup/wiki/Home)

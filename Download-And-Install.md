@@ -25,7 +25,7 @@ Extract either file hfst-latest.7z or hfst-latest.zip and go to folder hfst/bin/
 
 ## Installing HFST to Linux
 
-The latest stable Debian packages for HFST library, command line tools as well as python interface are distributed as part of Apertium on their [web pages](http://apertium.projectjj.com/apt/nightly/pool/main/h/hfst/). If your system doesn't support Debian, you probably need to compile from source (see 'Installing HFST from source' below).
+The latest stable Debian packages for HFST library, command line tools as well as python interface are distributed as part of Apertium on their [web pages](http://apertium.projectjj.com/apt/nightly/pool/main/h/hfst/). If your system doesn't support Debian, you probably need to compile from [[source|Download-And-Install#installing-hfst-from-source]].
 
 There are five kinds of packages (examples given for version 3.12.2):
 

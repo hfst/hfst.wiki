@@ -98,7 +98,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 ## Alphabetical list of all tools
 
 | *Tool* | *Purpose* |
-| ------ | --------- |
+| --------- | --------- |
 | [[hfst-affix-guessify|HfstAffixGuessify]] | Create weighted affix guesser from automaton. |
 | [[hfst-calculate|HfstSfstPl2Fst]] | An alias for [[hfst-sfstpl2fst|HfstSfstPl2Fst]]. |
 | [[hfst-compare|HfstCompare]] | Compare two transducer inputs for equivalence. |

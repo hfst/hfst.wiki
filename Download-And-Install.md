@@ -1,3 +1,11 @@
+  * [[Download and install HFST|Download-And-Install#download-and-install-hfst]]
+    * [[Installing HFST to Mac OS X|Download-And-Install#installing-hfst-to-mac-os-x]]
+    * [[Installing HFST to Windows|Download-And-Install#installing-hfst-to-windows]]
+    * [[Installing HFST to Linux|Download-And-Install#installing-hfst-to-linux]]
+    * [[Installing HFST from source|Download-And-Install#installing-hfst-from-source]]
+    * [[Morphologies, hyphenators and spellers|Download-And-Install#morphologies-hyphenators-and-spellers]]
+
+# Download and install HFST
 
 For information on newest releases, see [release notes](https://github.com/hfst/hfst/releases) on our Github pages. We release packages more often for python API, see our [PyPI pages](https://pypi.python.org/pypi/hfst/) for up-to-date situation.
 

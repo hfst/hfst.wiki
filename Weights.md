@@ -1,4 +1,4 @@
-  * [[Weights|Weights#Weights]]
+  * [[Weights|Weights#weights]]
     * [[Using weights in regular expressions|Weights#using-weights-in-regular-expressions]]
     * [[Using weights in other tools|Weights#using-weights-in-other-tools]]
     * [[Shortcomings and caveats|Weights#shortcomings-and-caveats]]

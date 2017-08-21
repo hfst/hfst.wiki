@@ -23,5 +23,10 @@ The Helsinki Finite-State Transducer toolkit is intended for processing natural 
 
 ## Links
 
-...
+[HFST ospell](https://github.com/hfst/hfst-ospell/wiki/Home): Spell checking tool
+
+[HFST optimized-lookup](https://github.com/hfst/hfst-optimized-lookup/wiki/Home): Standalone utilities for optimized lookup
+
+[HFST-related papers](https://hfst.github.io/papers/index.html): Papers and publications related to HFST
+
 

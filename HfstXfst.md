@@ -1,3 +1,17 @@
+  * [[hfst-xfst|HfstXfst#hfst-xfst]]
+    * [[Purpose|HfstXfst#purpose]]
+    * [[Usage|HfstXfst#usage]]
+    * [[The XFST formalism|HfstXfst#the-xfst-formalism]]
+      * [[Operator precedence|HfstXfst#operator-precedence]]
+    * [[Examples|HfstXfst#examples]]
+    * [[Weights|HfstXfst#weights]]
+      * [[Weights in regular expressions|HfstXfst#weights-in-regular-expressions]]
+      * [[Weights in rules|HfstXfst#weights-in-rules]]
+    * [[Optimized lookup|HfstXfst#optimized-lookup]]
+    * [[Commands and variables|HfstXfst#commands-and-variables]]
+      * [[Commands and variables in hfst-xfst|HfstXfst#commands-and-variables-in-hfst-xfst]]
+      * [[Shortcomings|HfstXfst#shortcomings]]
+
 # hfst-xfst
 
 ## Purpose
@@ -385,7 +399,7 @@ Below is a list of XFST/foma commands implemented in hfst-xfst with short explan
 | xerox-composition= | treat flag diacritics as ordinary symbols in composition | In Xerox, this is always the case. |
 
 
-### Commands and variables not implemented in hfst-xfst
+### Shortcomings
 
 Commands and variables implemented in XFST (and possibly in foma) but missing from hfst-xfst:
 

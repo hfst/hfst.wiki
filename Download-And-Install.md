@@ -1,6 +1,7 @@
 
-
 For information on newest releases, see [release notes](https://github.com/hfst/hfst/releases) on our Github pages. We release packages more often for python API, see our [PyPI pages](https://pypi.python.org/pypi/hfst/) for up-to-date situation.
+
+Note that hfst-ospell is a separate tool and can be installed as told [here](https://github.com/hfst/hfst-ospell/wiki/Download-And-Install).
 
 ## Installing HFST to Mac OS X
 

@@ -14,13 +14,13 @@ Note that hfst-ospell is a separate tool and can be installed as told [here](htt
 ## Installing HFST to Mac OS X
 
 Up-to-date, statically linked universal binaries for HFST command line tools are available via Apertium on their [web pages](http://apertium.projectjj.com/osx/nightly/).
-Extract either file hfst-latest.7z or hfst-latest.zip and go to folder hfst/bin/ where the binaries are located. For python bindings, see [here](https://pypi.python.org/pypi/hfst).
+Extract either file hfst-latest.7z or hfst-latest.zip and go to folder hfst/bin/ where the binaries are located. For python bindings, see [PyPI pages](https://pypi.python.org/pypi/hfst).
 
 
 ## Installing HFST to Windows
 
 Up-to-date, statically linked executables for HFST command line tools are available via Apertium on their [web pages](http://apertium.projectjj.com/win32/nightly/).
-Extract either file hfst-latest.7z or hfst-latest.zip and go to folder hfst/bin/ where the executables are located. For python bindings, see [here](https://pypi.python.org/pypi/hfst).
+Extract either file hfst-latest.7z or hfst-latest.zip and go to folder hfst/bin/ where the executables are located. For python bindings, see [PyPI pages](https://pypi.python.org/pypi/hfst).
 
 
 ## Installing HFST to Linux

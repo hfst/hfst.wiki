@@ -20,4 +20,4 @@
 
 ## Links
 
-...
+[HFST ospell tool](https://github.com/hfst/hfst-ospell/wiki/Home)

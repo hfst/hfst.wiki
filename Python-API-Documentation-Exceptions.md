@@ -1,5 +1,5 @@
   * [[HfstException|Python-API-Documentation-Exceptions#class-hfstexception]]
-    * [[TransducerTypeMismatchException|Python-API-Documentation-Exceptions#class-hfsttransducertypemismatchexception]]
+    * [[TransducerTypeMismatchException|Python-API-Documentation-Exceptions#class-hfsttransducertypemismatchexceptionhfstexception]]
 
 # Package hfst.exceptions
 

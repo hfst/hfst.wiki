@@ -1,3 +1,5 @@
+# Package hfst.exceptions
+
   * [[HfstException|Python-API-Documentation-Exceptions#class-hfstexception]]
     * [[HfstTransducerTypeMismatchException|Python-API-Documentation-Exceptions#class-hfsttransducertypemismatchexceptionhfstexception]]
     * [[ImplementationTypeNotAvailableException|Python-API-Documentation-Exceptions#class-implementationtypenotavailableexceptionhfstexception]]
@@ -27,8 +29,6 @@
     * [[EmptyStringException|Python-API-Documentation-Exceptions#class-emptystringexceptionhfstexception]]
     * [[SymbolNotFoundException|Python-API-Documentation-Exceptions#class-symbolnotfoundexceptionhfstexception]]
     * [[MetadataException|Python-API-Documentation-Exceptions#class-metadataexceptionhfstexception]]
-
-# Package hfst.exceptions
 
 ## class HfstException
 

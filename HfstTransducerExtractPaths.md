@@ -4,21 +4,21 @@ Extract paths that are recognized by the transducer.
 
 ## Parameters:
 
-  * _kwargs_ Arguments recognized are filter_flags, max_cycles, max_number, obey_flags, output, random.
-  * _filter_flags_ Whether flags diacritics are filtered out from the result (default True).
-  * _max_cycles_ Indicates how many times a cycle will be followed, with negative numbers indicating unlimited (default -1 i.e. unlimited).
-  * _max_number_ The total number of resulting strings is capped at this value, with 0 or negative indicating unlimited (default -1 i.e. unlimited).
-  * _obey_flags_ Whether flag diacritics are validated (default True).
-  * _output_ Output format. Values recognized: 'text', 'raw', 'dict' (the default). 'text' returns a string where paths are separated by newlines and each path is represented as input_string + ":" + output_string + "\t" t weight. 'raw' yields a tuple of all paths where each path is a 2-tuple consisting of a weight and a tuple of all transition symbol pairs, each symbol pair being a 2-tuple of an input and an output symbol. 'dict' gives a dictionary that maps each input string into a list of possible outputs, each output being a 2-tuple of an output string and a weight.
-  * _random_ Whether result strings are fetched randomly (default False).
+  * `kwargs` Arguments recognized are filter_flags, max_cycles, max_number, obey_flags, output, random.
+  * `filter_flags` Whether flags diacritics are filtered out from the result (default True).
+  * `max_cycles` Indicates how many times a cycle will be followed, with negative numbers indicating unlimited (default -1 i.e. unlimited).
+  * `max_number` The total number of resulting strings is capped at this value, with 0 or negative indicating unlimited (default -1 i.e. unlimited).
+  * `obey_flags` Whether flag diacritics are validated (default True).
+  * `output` Output format. Values recognized: 'text', 'raw', 'dict' (the default). 'text' returns a string where paths are separated by newlines and each path is represented as input_string + ":" + output_string + "\t" t weight. 'raw' yields a tuple of all paths where each path is a 2-tuple consisting of a weight and a tuple of all transition symbol pairs, each symbol pair being a 2-tuple of an input and an output symbol. 'dict' gives a dictionary that maps each input string into a list of possible outputs, each output being a 2-tuple of an output string and a weight.
+  * `random` Whether result strings are fetched randomly (default False).
 
 ## Returns
 
-The extracted strings. \a output controls how they are represented.
+The extracted strings. `output` controls how they are represented.
 
 ## Preconditions
 
-The transducer must be acyclic, if both \a max_number and \a max_cycles have unlimited values. Else a hfst.exceptions.TransducerIsCyclicException will be thrown.
+The transducer must be acyclic, if both `max_number` and `max_cycles` have unlimited values. Else a hfst.exceptions.TransducerIsCyclicException will be thrown.
 
 ## More information
 
@@ -58,8 +58,20 @@ An example:
 
 </nowiki>
 
-    @throws TransducerIsCyclicException
-    see #hfst.HfstTransducer.n_best
-    @note <a href="Symbols.html">Special symbols</a> are printed as such.
-    @todo a link to flag diacritics
+## Throws
+
+TransducerIsCyclicException
+
+## See also
+
+hfst.HfstTransducer.n_best
+
+## Notes
+
+Special symbols are printed as such.
+
+## Todo
+
+A link to flag diacritics.
+
 

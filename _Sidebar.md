@@ -10,6 +10,21 @@
 
 [[Using weights|Weights]]
 
+## Python documentation
+
+[[Classes]]
+  * HfstTransducer
+  * AttReader
+  * ...
+
+[[Packages]]
+  * hfst
+  * hfst.exceptions
+  * hfst.rules
+
+[[...]]
+  * ...
+  * ...
 ## Tutorials
 
 [[A quick start to command line tools|Quick-Start-to-Tools]]

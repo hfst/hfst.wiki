@@ -2,18 +2,25 @@
 
 Extract paths that are recognized by the transducer.
 
-@param kwargs Arguments recognized are filter_flags, max_cycles, max_number, obey_flags, output, random.
-@param filter_flags Whether flags diacritics are filtered out from the result (default True).
-@param max_cycles Indicates how many times a cycle will be followed, with negative numbers indicating unlimited (default -1 i.e. unlimited).
-@param max_number The total number of resulting strings is capped at this value, with 0 or negative indicating unlimited (default -1 i.e. unlimited).
-@param obey_flags Whether flag diacritics are validated (default True).
-@param output Output format. Values recognized: 'text', 'raw', 'dict' (the default). 'text' returns a string where paths are separated by newlines and each path is represented as input_string + ":" + output_string + "\t" t weight.\
- 'raw' yields a tuple of all paths where each path is a 2-tuple consisting of a weight and a tuple of all transition symbol pairs, each symbol pair being a 2-tuple of an input and an output symbol. 'dict' gives a dictionary that maps ea\
-ch input string into a list of possible outputs, each output being a 2-tuple of an output string and a weight.
-@param random Whether result strings are fetched randomly (default False).
-@return The extracted strings. \a output controls how they are represented.
+## Parameters:
 
-@pre The transducer must be acyclic, if both \a max_number and \a max_cycles have unlimited values. Else a hfst.exceptions.TransducerIsCyclicException will be thrown.
+  * _kwargs_ Arguments recognized are filter_flags, max_cycles, max_number, obey_flags, output, random.
+  * _filter_flags_ Whether flags diacritics are filtered out from the result (default True).
+  * _max_cycles_ Indicates how many times a cycle will be followed, with negative numbers indicating unlimited (default -1 i.e. unlimited).
+  * _max_number_ The total number of resulting strings is capped at this value, with 0 or negative indicating unlimited (default -1 i.e. unlimited).
+  * _obey_flags_ Whether flag diacritics are validated (default True).
+  * _output_ Output format. Values recognized: 'text', 'raw', 'dict' (the default). 'text' returns a string where paths are separated by newlines and each path is represented as input_string + ":" + output_string + "\t" t weight. 'raw' yields a tuple of all paths where each path is a 2-tuple consisting of a weight and a tuple of all transition symbol pairs, each symbol pair being a 2-tuple of an input and an output symbol. 'dict' gives a dictionary that maps each input string into a list of possible outputs, each output being a 2-tuple of an output string and a weight.
+  * _random_ Whether result strings are fetched randomly (default False).
+
+## Returns
+
+The extracted strings. \a output controls how they are represented.
+
+## Preconditions
+
+The transducer must be acyclic, if both \a max_number and \a max_cycles have unlimited values. Else a hfst.exceptions.TransducerIsCyclicException will be thrown.
+
+## More information
 
 An example:
 

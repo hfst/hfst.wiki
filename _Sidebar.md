@@ -12,19 +12,28 @@
 
 ## Python documentation
 
-[[Classes]]
-  * HfstTransducer
-  * AttReader
-  * ...
+### [[Classes]]
 
-[[Packages]]
-  * hfst
-  * hfst.exceptions
-  * hfst.rules
+HfstTransducer
 
-[[...]]
-  * ...
-  * ...
+AttReader
+
+...
+
+### [[Packages]]
+
+hfst
+
+hfst.exceptions
+
+hfst.rules
+
+### [[...]]
+
+...
+
+...
+
 ## Tutorials
 
 [[A quick start to command line tools|Quick-Start-to-Tools]]

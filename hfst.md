@@ -2,63 +2,63 @@
 # HFST API for Python
 
 ## @mainpage
-#
-# HFST - The Helsinki Finite-State Transducer technology is intended for creating and manipulating weighted or unweighted synchronic transducers implementing regular relations.
-# UTF-8 is chosen as the character encoding used in HFST software. Currently, HFST has been implemented using the
-# <a href="http://www.ims.uni-stuttgart.de/projekte/gramotron/SOFTWARE/SFST.html">SFST</a>,
-# <a href="http://www.openfst.org">OpenFst</a> and
-# <a href="http://code.google.com/p/foma/">foma</a> software libraries.
-# Other versions may be added in some future release. SFST and foma implementations are unweighted and OpenFst implementation is weighted.
-#
-# Part of HFST interface has been implemented for HFST's own two transducer formats, HfstBasicTransducer and optimized lookup format.
-# The previous is useful for accessing individual states and transitions of a transducer, converting between transducer formats and storing transducers in an implementation-independent format.
-# The latter is used for fast lookup of strings in a transducer.
-#
-# All back-end implementations - SFST, OpenFst and foma - work according to the same interface, so it is possible to compile the same piece of code using different back-end libraries.
-# There are some differences related to weights, as only OpenFst supports them.
-#
-# HFST is written in C++, but there is a Python interface available which is documented on these pages.
-# The Python API is basically a wrapper around the C++ API with some additional code and modifications.
-# The C++ API has developed around the HFST command line tools, but the Python version is intended to be used as such and has been designed to be more user-friendly.
-#
-#
-# For a quick start to the HFST interface with examples, see <a href="QuickStart.html">here</a>.
-#
-# The examples given in this documentation use <a href="http://www.fsmbook.com/">Xerox transducer notation</a>.
-#
-# <br>
-#
-# \section features Features
-#
-#   - Create transducers and apply \link hfst.HfstTransducer operations\endlink on them
-#
-#   - Create transducers \link hfst.HfstBasicTransducer from scratch\endlink
-#
-#   - \link hfst.HfstBasicTransducer.states Iterate\endlink through a transducer's states and transitions
-#
-#   - Create transducers by \link hfst.HfstTokenizer tokenizing\endlink UTF-8 strings with multicharacter symbols
-#
-#   - Apply \link hfst.xerox_rules.replace replace\endlink, \link hfst.sfst_rules.two_level_if two-level\endlink, restriction and coercion rules
-#
-#
-# \section tutorial Tutorial
-#
-#   - A <a href="QuickStart.html">quick start</a> to the HFST interface with examples
-#
-#   - <a href="HfstWithSFSTOpenFstAndFoma.html">Using HFST</a> with SFST, OpenFst and foma
-#
-# \section download_hfst Download
-#
-#   - <a href="https://pypi.python.org/pypi/hfst">Download and install</a> HFST Python API
-#
-#
-#\section links Links
-#
-#   - <a href="https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstHome">Documentation</a> for the HFST project
-#
-#   - Documentation for releases <a href="https://hfst.github.io/python/next_release/index.html">3.12.2 (upcoming)</a>, <a href="https://hfst.github.io/python/3.12.1/index.html">3.12.1</a>, <a href="https://hfst.github.io/python/3.12.0/index.html">3.12.0</a> and <a href="https://hfst.github.io/python/3.11.0/index.html">3.11.0</a>.
-#
-#   <br>
+
+HFST - The Helsinki Finite-State Transducer technology is intended for creating and manipulating weighted or unweighted synchronic transducers implementing regular relations.
+UTF-8 is chosen as the character encoding used in HFST software. Currently, HFST has been implemented using the
+<a href="http://www.ims.uni-stuttgart.de/projekte/gramotron/SOFTWARE/SFST.html">SFST</a>,
+<a href="http://www.openfst.org">OpenFst</a> and
+<a href="http://code.google.com/p/foma/">foma</a> software libraries.
+Other versions may be added in some future release. SFST and foma implementations are unweighted and OpenFst implementation is weighted.
+
+Part of HFST interface has been implemented for HFST's own two transducer formats, HfstBasicTransducer and optimized lookup format.
+The previous is useful for accessing individual states and transitions of a transducer, converting between transducer formats and storing transducers in an implementation-independent format.
+The latter is used for fast lookup of strings in a transducer.
+
+All back-end implementations - SFST, OpenFst and foma - work according to the same interface, so it is possible to compile the same piece of code using different back-end libraries.
+There are some differences related to weights, as only OpenFst supports them.
+
+HFST is written in C++, but there is a Python interface available which is documented on these pages.
+The Python API is basically a wrapper around the C++ API with some additional code and modifications.
+The C++ API has developed around the HFST command line tools, but the Python version is intended to be used as such and has been designed to be more user-friendly.
+
+
+For a quick start to the HFST interface with examples, see <a href="QuickStart.html">here</a>.
+
+The examples given in this documentation use <a href="http://www.fsmbook.com/">Xerox transducer notation</a>.
+
+<br>
+
+\section features Features
+
+  - Create transducers and apply \link hfst.HfstTransducer operations\endlink on them
+
+  - Create transducers \link hfst.HfstBasicTransducer from scratch\endlink
+
+  - \link hfst.HfstBasicTransducer.states Iterate\endlink through a transducer's states and transitions
+
+  - Create transducers by \link hfst.HfstTokenizer tokenizing\endlink UTF-8 strings with multicharacter symbols
+
+  - Apply \link hfst.xerox_rules.replace replace\endlink, \link hfst.sfst_rules.two_level_if two-level\endlink, restriction and coercion rules
+
+
+\section tutorial Tutorial
+
+  - A <a href="QuickStart.html">quick start</a> to the HFST interface with examples
+
+  - <a href="HfstWithSFSTOpenFstAndFoma.html">Using HFST</a> with SFST, OpenFst and foma
+
+\section download_hfst Download
+
+  - <a href="https://pypi.python.org/pypi/hfst">Download and install</a> HFST Python API
+
+
+\section links Links
+
+  - <a href="https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstHome">Documentation</a> for the HFST project
+
+  - Documentation for releases <a href="https://hfst.github.io/python/next_release/index.html">3.12.2 (upcoming)</a>, <a href="https://hfst.github.io/python/3.12.1/index.html">3.12.1</a>, <a href="https://hfst.github.io/python/3.12.0/index.html">3.12.0</a> and <a href="https://hfst.github.io/python/3.11.0/index.html">3.11.0</a>.
+
+  <br>
 
 ## Set the default implementation type.
 @param impl An hfst.ImplementationType.
@@ -120,8 +120,8 @@ IDENTITY='@_IDENTITY_SYMBOL_@'
 
 ## Get a transducer that recognizes one or more paths.
 @param arg See example below
-#
-# Possible inputs:
+
+Possible inputs:
  <nowiki>
 # One unweighted identity path:
 # 'foo'  ->  [f o o]
@@ -143,21 +143,21 @@ def fst(arg):
 ## Get a transducer (automaton) where each transition symbol pair isymbol:osymbol of \a fst is replaced with a transition isymbolosymbol:isymbolosymbol, adding \a separator between isymbol and osymbol.
 @param fst The transducer.
 @param separator The separator symbol inserted between input and output symbols.
-#
+
 Examples
  <nowiki>
 # import hfst
 # foo2bar = hfst.fst({'foo':'bar'})
 </nowiki>
-# creates a transducer [f:b o:a o:r]. Calling
+creates a transducer [f:b o:a o:r]. Calling
  <nowiki>
 # foobar = hfst.fst_to_fsa(foo2bar)
 </nowiki>
-# will create the transducer [fb:fb oa:oa or:or] and
+will create the transducer [fb:fb oa:oa or:or] and
  <nowiki>
 # foobar = hfst.fst_to_fsa(foo2bar, '^')
 </nowiki>
-# the transducer [f^b:f^b o^a:o^a o^r:o^r].
+the transducer [f^b:f^b o^a:o^a o^r:o^r].
 @see hfst.fsa_to_fst
 def fst_to_fsa(fst, separator=''):
     pass
@@ -167,26 +167,26 @@ def fst_to_fsa(fst, separator=''):
 @param fsa The transducer. Must be an automaton, i.e. for each transition, the input and output symbols must be the same. Else, a TransducerIsNotAutomatonException is thrown.
 @param separator The symbol separating input and output symbol parts in \a fsa. If it is the empty string, length of each symbol in \a fsa (excluding special symbols of form "@...@") must be exactly 2. Else, a RuntimeError is thrown.
 
-#
+
 Examples:
  <nowiki>
 # import hfst
 # foo2bar = hfst.fst({'foo':'bar'})  # creates transducer [f:b o:a o:r]
 # foobar = hfst.fst_to_fsa(foo2bar, '^')
 </nowiki>
-# creates the transducer [f^b:f^b o^a:o^a o^r:o^r]. Then calling
+creates the transducer [f^b:f^b o^a:o^a o^r:o^r]. Then calling
  <nowiki>
-# foo2bar = hfst.fsa_to_fst(foobar, '^')
+    foo2bar = hfst.fsa_to_fst(foobar, '^')
 </nowiki>
-# will create again the original transducer [f:b o:a o:r].
+will create again the original transducer [f:b o:a o:r].
 @see hfst.fst_to_fsa
 def fsa_to_fst(fsa, separator=''):
     pass
 
 ## Get a transducer that recognizes the concatenation of symbols or symbol pairs in \a arg.
 @param arg The symbols or symbol pairs that form the path to be recognized.
-#
-# Example
+
+Example
  <nowiki>
 # import hfst
 # tok = hfst.HfstTokenizer()
@@ -194,18 +194,18 @@ def fsa_to_fst(fsa, separator=''):
 # tok.add_multichar_symbol('bar')
 # tr = hfst.tokenized_fst(tok.tokenize('foobar', 'foobaz'))
 </nowiki>
-# will create the transducer [foo:foo bar:b 0:a 0:z]
+will create the transducer [foo:foo bar:b 0:a 0:z]
 def tokenized_fst(arg, weight=0):
     pass
 
 ## Get an empty transducer.
-# Empty transducer has one state that is not final, i.e. it does not recognize any string.
+Empty transducer has one state that is not final, i.e. it does not recognize any string.
 def empty_fst():
     pass
 
 ## Get an epsilon transducer.
 @param weight The weight of the final state.
-# Epsilon transducer has one state that is final (with final weight \a weight), i.e. it recognizes the empty string.
+Epsilon transducer has one state that is final (with final weight \a weight), i.e. it recognizes the empty string.
 def epsilon_fst(weight=0):
     pass
 
@@ -213,9 +213,9 @@ def epsilon_fst(weight=0):
 @param regexp The regular expression defined with <a href="http://www.fsmbook.com/">Xerox transducer notation</a>.
 @param kwargs Arguments recognized are: error.
 @param error Where warnings and errors are printed. Possible values are sys.stdout, sys.stderr (the default), a StringIO or None, indicating a quiet mode.
-#
-# Regular expression operators:
-#
+
+Regular expression operators:
+
  <nowiki>
 #
 # ~   complement
@@ -353,22 +353,26 @@ def compile_xfst_file(filename, **kwargs):
     pass
 
 ## Compile pmatch expressions as defined in \a filename and return a tuple of transducers.
-#
+
 An example:
-#
-# If we have a file named streets.txt that contains:
-#
+
+If we have a file named streets.txt that contains:
+
+ <nowiki>
 # define CapWord UppercaseAlpha Alpha* ;
 # define StreetWordFr [{avenue} | {boulevard} | {rue}] ;
 # define DeFr [ [{de} | {du} | {des} | {de la}] Whitespace ] | [{d'} | {l'}] ;
 # define StreetFr StreetWordFr (Whitespace DeFr) CapWord+ ;
 # regex StreetFr EndTag(FrenchStreetName) ;
-#
-# we can run:
-#
+</nowiki>
+
+we can run:
+
+ <nowiki>
 # defs = hfst.compile_pmatch_file('streets.txt')
 # const = hfst.PmatchContainer(defs)
 # assert cont.match("Je marche seul dans l'avenue des Ternes.") == "Je marche seul dans l'<FrenchStreetName>avenue des Ternes</FrenchStreetName>."
+</nowiki>
 def compile_pmatch_file(filename):
     pass
 
@@ -400,7 +404,7 @@ def start_xfst(**kwargs):
 
 ## Read AT&T input from the user and return a transducer.
 @return An HfstTransducer whose type is hfst.get_default_fst_type().
-# Read one AT&T line at a time from standard input and finally return an equivalent transducer.
+Read one AT&T line at a time from standard input and finally return an equivalent transducer.
 An empty line signals the end of input.
 def read_att_input():
     pass
@@ -408,40 +412,40 @@ def read_att_input():
 ## Read a multiline string \a att and return a transducer.
 @param att A string in AT&& format that defines the transducer.
 @return An HfstTransducer whose type is hfst.get_default_fst_type().
-# Read \a att and create a transducer as defined in it.
+Read \a att and create a transducer as defined in it.
 def read_att_string(att):
     pass
 
 ## Read next transducer from AT&T file pointed by \a f. \a epsilonstr defines the symbol used for epsilon in the file.
 @param f A python file
 @param epsilonstr How epsilon is represented in the file. By default, "@_EPSILON_SYMBOL_@" and "@0@" are both recognized.
-#
-# If the file contains several transducers, they must be separated by "--" lines.
-# In AT&T format, the transition lines are of the form:
-#
+
+If the file contains several transducers, they must be separated by "--" lines.
+In AT&T format, the transition lines are of the form:
+
  <nowiki>
 # [0-9]+[\w]+[0-9]+[\w]+[^\w]+[\w]+[^\w]([\w]+(-)[0-9]+(\.[0-9]+))
 </nowiki>
-#
-# and final state lines:
-#
+
+and final state lines:
+
  <nowiki>
 # [0-9]+[\w]+([\w]+(-)[0-9]+(\.[0-9]+))
 </nowiki>
-#
-# If several transducers are listed in the same file, they are separated by lines of
-# two consecutive hyphens "--". If the weight
+
+If several transducers are listed in the same file, they are separated by lines of
+two consecutive hyphens "--". If the weight
  <nowiki>
 # ([\w]+(-)[0-9]+(\.[0-9]+))
 </nowiki>
-# is missing, the transition or final state is given a zero weight.
-#
-# NOTE: If transition symbols contains spaces, they must be escaped
-# as '\@_SPACE_\@' because spaces are used as field separators.
-# Both '\@0\@' and '\@_EPSILON_SYMBOL_\@' are always interpreted as
-# epsilons.
-#
-#
+is missing, the transition or final state is given a zero weight.
+
+NOTE: If transition symbols contains spaces, they must be escaped
+as '\@_SPACE_\@' because spaces are used as field separators.
+Both '\@0\@' and '\@_EPSILON_SYMBOL_\@' are always interpreted as
+epsilons.
+
+
 An example:
  <nowiki>
 # 0      1      foo      bar      0.3
@@ -453,13 +457,13 @@ An example:
 # 0      0.0
 # 0      0      a        <eps>    0.2
 </nowiki>
-#
-# The example lists four transducers in AT&T format:
-# one transducer accepting the string pair &lt;'foo','bar'&gt;, one
-# epsilon transducer, one empty transducer and one transducer
-# that accepts any number of 'a's and produces an empty string
-# in all cases. The transducers can be read with the following commands (from a file named
-# 'testfile.att'):
+
+The example lists four transducers in AT&T format:
+one transducer accepting the string pair &lt;'foo','bar'&gt;, one
+epsilon transducer, one empty transducer and one transducer
+that accepts any number of 'a's and produces an empty string
+in all cases. The transducers can be read with the following commands (from a file named
+'testfile.att'):
  <nowiki>
 # transducers = []
 # ifile = open('testfile.att', 'r')
@@ -475,15 +479,15 @@ An example:
 # ifile.close()
 # print("Read %i transducers in total" % len(transducers))
     </nowiki>
-#
-# Epsilon will be represented as hfst.EPSILON in the resulting transducer.
-# The argument \a epsilon_symbol only denotes how epsilons are represented
-# in \a ifile.
-#
+
+Epsilon will be represented as hfst.EPSILON in the resulting transducer.
+The argument \a epsilon_symbol only denotes how epsilons are represented
+in \a ifile.
+
 @bug Empty transducers are in theory represented as empty strings in AT&T format.
-#      However, this sometimes results in them getting interpreted as end-of-file.
-#      To avoid this, use an empty line instead, i.e. a single newline character.
-#
+      However, this sometimes results in them getting interpreted as end-of-file.
+      To avoid this, use an empty line instead, i.e. a single newline character.
+
 @throws NotValidAttFormatException
 @throws StreamNotReadableException
 @throws StreamIsClosedException
@@ -493,11 +497,11 @@ def read_att_transducer(f, epsilonstr=hfst.EPSILON):
     pass
 
 ## A class for reading input in AT&T text format and converting it into transducer(s).
-#
+
 An example that reads AT&T input from file 'testfile.att' where epsilon is represented as "<eps>"
-# and creates the corresponding transducers and prints them. If the input cannot be parsed, a message showing the
-# invalid line in AT&T input is printed and reading is stopped.
-#
+and creates the corresponding transducers and prints them. If the input cannot be parsed, a message showing the
+invalid line in AT&T input is printed and reading is stopped.
+
  <nowiki>
 # with open('testfile.att', 'r') as f:
 #     try:
@@ -514,13 +518,13 @@ class AttReader:
 def __init__(self, f, epsilonstr=EPSILON):
     pass
 ## Read next transducer.
-# Read next transducer description in AT&T format and return a corresponding transducer.
+Read next transducer description in AT&T format and return a corresponding transducer.
 @throws hfst.exceptions.NotValidAttFormatException
 @throws hfst.exceptions.EndOfStreamException
 def read(self):
     pass
-#An iterator to the reader.
-# Needed for 'for ... in' statement.
+An iterator to the reader.
+Needed for 'for ... in' statement.
      <nowiki>
 # for transducer in att_reader:
 #     print(transducer)
@@ -528,7 +532,7 @@ def read(self):
 def __iter__(self):
     pass
 ## Return next element (for python version 2).
-# Needed for 'for ... in' statement.
+Needed for 'for ... in' statement.
      <nowiki>
 # for transducer in att_reader:
 #     print(transducer)
@@ -537,7 +541,7 @@ def __iter__(self):
 def next(self):
     pass
 ## Return next element (for python version 3).
-# Needed for 'for ... in' statement.
+Needed for 'for ... in' statement.
      <nowiki>
 # for transducer in att_reader:
 #     print(transducer)
@@ -548,17 +552,17 @@ def __next__(self):
 
 # Read next transducer from prolog file pointed by \a f.
 @param f A python file.
-#
-# If the file contains several transducers, they must be separated by empty lines.
+
+If the file contains several transducers, they must be separated by empty lines.
 def read_prolog_transducer(f):
     pass
 
 ## A class for reading input in prolog text format and converting it into transducer(s).
-#
+
 An example that reads prolog input from file 'testfile.prolog'
-# and creates the corresponding transducers and prints them. If the input cannot be parsed, a message showing the
-# invalid line in prolog input is printed and reading is stopped.
-#
+and creates the corresponding transducers and prints them. If the input cannot be parsed, a message showing the
+invalid line in prolog input is printed and reading is stopped.
+
  <nowiki>
 # with open('testfile.prolog', 'r') as f:
 #     try:
@@ -574,13 +578,13 @@ class PrologReader:
 def __init__(self, f):
     pass
 ## Read next transducer.
-# Read next transducer description in prolog format and return a corresponding transducer.
+Read next transducer description in prolog format and return a corresponding transducer.
 @throws hfst.exceptions.NotValidPrologFormatException
 @throws hfst.exceptions.EndOfStreamException
 def read(self):
     pass
-#An iterator to the reader.
-# Needed for 'for ... in' statement.
+## An iterator to the reader.
+Needed for 'for ... in' statement.
      <nowiki>
 # for transducer in prolog_reader:
 #     print(transducer)
@@ -588,7 +592,7 @@ def read(self):
 def __iter__(self):
     pass
 ## Return next element (for python version 2).
-# Needed for 'for ... in' statement.
+Needed for 'for ... in' statement.
      <nowiki>
 # for transducer in prolog_reader:
 #     print(transducer)
@@ -597,7 +601,7 @@ def __iter__(self):
 def next(self):
     pass
 ## Return next element (for python version 3).
-# Needed for 'for ... in' statement.
+Needed for 'for ... in' statement.
      <nowiki>
 # for transducer in prolog_reader:
 #     print(transducer)
@@ -632,10 +636,10 @@ def cross_product(transducers):
     pass
 
 ## A simple transducer class with tropical weights.
-#
-#    An example of creating an HfstBasicTransducer [foo:bar baz:baz]
-#    with weight 0.4 from scratch:
-#
+
+    An example of creating an HfstBasicTransducer [foo:bar baz:baz]
+    with weight 0.4 from scratch:
+
  <nowiki>
 #  # Create an empty transducer
 #  # The transducer has initially one start state (number zero)
@@ -653,10 +657,10 @@ def cross_product(transducers):
 #  # Set state 2 as final with weight 0.3
 #  fsm.set_final_weight(2, 0.3)
 </nowiki>
-#
-#    An example of iterating through the states and transitions of the above transducer
-#    when printing them in AT&T format to standard output:
-#
+
+    An example of iterating through the states and transitions of the above transducer
+    when printing them in AT&T format to standard output:
+
  <nowiki>
 #  # Go through all states
 #  for state, arcs in enumerate(fsm):
@@ -666,7 +670,7 @@ def cross_product(transducers):
 #    if fsm.is_final_state(state):
 #      print('%i %f' % (state, fsm.get_final_weight(state)) )
 </nowiki>
-#
+
 @see #hfst.HfstBasicTransition
 class HfstBasicTransducer:
 
@@ -704,24 +708,24 @@ class HfstBasicTransducer:
 # void insert_transducer(HfstState state1, HfstState state2, const HfstBasicTransducer & graph);
 
 ## The length of the longest path in transducer.
-#
-# Length of a path means number of arcs on that path.
+
+Length of a path means number of arcs on that path.
 def longest_path_size(self):
     pass
 
 ## Whether the transducer is infinitely ambiguous.
-#
-# A transducer is infinitely ambiguous if there exists an input that will yield infinitely many results,
-# i.e. there are input epsilon loops that are traversed with that input.
+
+A transducer is infinitely ambiguous if there exists an input that will yield infinitely many results,
+i.e. there are input epsilon loops that are traversed with that input.
 def is_infinitely_ambiguous(self):
     pass
 
 ## Whether the transducer is infinitely ambiguous with input \a str.
-#
+
 @param str The input.
-#
-# A transducer is infinitely ambiguous with a given input if the input yields infinitely many results, i.e. there are
-# input epsilon loops that are traversed with the input.
+
+A transducer is infinitely ambiguous with a given input if the input yields infinitely many results, i.e. there are
+input epsilon loops that are traversed with the input.
 def is_lookup_infinitely_ambiguous(self, str):
     pass
 
@@ -734,23 +738,23 @@ def lookup(self, input, **kwargs):
     pass
 
 ## Add a new state to this transducer and return its number.
-#  @return The next (smallest) free state number.
+  @return The next (smallest) free state number.
 def add_state(self):
     pass
 
 ## Add a state \a s to this graph.
 @param state The number of the state to be added.
 @return \a state
-#
-# If the state already exists, it is not added again.
-# All states with state number smaller than \a s are also
-# added to the transducer if they did not exist before.
+
+ If the state already exists, it is not added again.
+ All states with state number smaller than \a s are also
+ added to the transducer if they did not exist before.
 def add_state(self, state):
     pass
 
 ## The states of the transducer
 @return A tuple of state numbers.
-#
+
 An example:
      <nowiki>
 # for state in fsm.states():
@@ -771,7 +775,7 @@ def states_and_transitions(self):
 
 ## Explicitly add \a symbol to the alphabet of the graph.
 @note Usually the user does not have to take care of the alphabet
-#       of a graph. This function can be useful in some special cases.
+       of a graph. This function can be useful in some special cases.
 @ param symbol The string to be added.
 def add_symbol_to_alphabet(self, symbol):
     pass
@@ -808,9 +812,9 @@ def add_transition(self, source, target, input, output, weight=0):
 @param remove_symbols_from_alphabet Remove such symbols from transducer alphabet that no longer occur in its transitions (as a result of transition removal).
 @note Removing transitions during iteration (e.g. with #transitions) will invalidate the iteration. Iteration of states (e.g. with #states) is possible.
 @see #add_transition
-#
+
 An example of allowing transition input and output symbols to be swapped with weight 0.5 and stay as they are with weight 0.3:
-#
+
      <nowiki>
 # X = hfst.regex("a:A | b:B c:C")
 # B = hfst.HfstBasicTransducer(X)
@@ -833,9 +837,9 @@ An example of allowing transition input and output symbols to be swapped with we
 #
 # print(B)
     </nowiki>
-#
-# Result:
-#
+
+Result:
+
      <nowiki>
 # 0       1       b       B       0
 # 0       2       a       A       0
@@ -854,14 +858,14 @@ def remove_transition(self, s, transition, remove_symbols_from_alphabet=False):
     pass
     
 ## Disjunct this transducer with a one-path transducer defined by consecutive string pairs in \a spv that has weight \a weight.
-#
+
 @pre This graph must be a trie where all weights are in final states,
-#      i.e. all transitions have a zero weight.
-#
-# There is no way to test whether a graph is a trie, so the use
-# of this function is probably limited to fast construction of a lexicon.
-# Here is an example:
-#
+      i.e. all transitions have a zero weight.
+
+ There is no way to test whether a graph is a trie, so the use
+ of this function is probably limited to fast construction of a lexicon.
+ Here is an example:
+
      <nowiki>
 # lexicon = hfst.HfstBasicTransducer()
 # tok = hfst.HfstTokenizer()
@@ -873,8 +877,8 @@ def disjunct(self, stringpairpath, weight):
     pass
 
 ## The symbols in the alphabet of the transducer.
-# The symbols do not necessarily occur in any transitions of the transducer.
-# Epsilon, unknown and identity symbols are always included in the alphabet.
+ The symbols do not necessarily occur in any transitions of the transducer.
+ Epsilon, unknown and identity symbols are always included in the alphabet.
 @return A tuple of strings.
 def get_alphabet(self):
     pass
@@ -891,32 +895,32 @@ def get_max_state(self):
     pass
 
 ## Harmonize this transducer and \a another.
-#
-# In harmonization the unknown and identity symbols in transitions of both graphs
-# are expanded according to the symbols that are previously unknown to the graph.
-#
-# For example the graphs
+
+ In harmonization the unknown and identity symbols in transitions of both graphs
+ are expanded according to the symbols that are previously unknown to the graph.
+
+ For example the graphs
      <nowiki>
 # [a:b ?:?]
 # [c:d ? ?:c]
     </nowiki>
-# are expanded to
+are expanded to
      <nowiki>
 # [ a:b [?:? | ?:c | ?:d | c:d | d:c | c:? | d:?] ]
 # [ c:d [? | a | b] [?:c| a:c | b:?] ]
     </nowiki>
-# when harmonized.
-#
-# The symbol '?' means hfst.UNKNOWN in either or both sides of a transition
-# (transitions of type [?:x], [x:?] and [?:?]). The transition [?] means hfst.IDENTITY.
-#
+when harmonized.
+
+ The symbol '?' means hfst.UNKNOWN in either or both sides of a transition
+ (transitions of type [?:x], [x:?] and [?:?]). The transition [?] means hfst.IDENTITY.
+
 @note This function is always called for all transducer arguments of functions
-#       that take two or more graphs as their arguments, unless otherwise said.
+       that take two or more graphs as their arguments, unless otherwise said.
 def harmonize(self, another):
     pass
 
 ## Create a transducer with one initial state that has state number zero and is not a final state, i.e. create an empty transducer.
-#
+
      <nowiki>
 # tr = hfst.HfstBasicTransducer()
     </nowiki>
@@ -936,7 +940,7 @@ def __init__(self, transducer):
 
 ## Read a transducer from prolog file \a f. \a linecount is incremented as lines are read (is it in python?).
 @return A transducer constructed by reading from file \a file.
-# This function is a static one.
+This function is a static one.
 def read_prolog(f, linecount):
     pass
 
@@ -950,7 +954,7 @@ def write_xfst(self, f, write_weights=True):
 
 ## Read a transducer in AT&T format from file \a f. \a epsilon_symbol defines the symbol used for epsilon, \a linecount is incremented as lines are read.
 @return A transducer constructed by reading from file \a file.
-# This function is a static one.
+This function is a static one.
 def read_att(f, epsilon_symbol, linecount):
     pass
 
@@ -965,7 +969,7 @@ def insert_freely(self, symbol_pair, weight):
     pass
 
 ## Insert freely any number of \a transducer in this transducer.
-# param transducer An HfstBasicTransducer to be inserted.
+ param transducer An HfstBasicTransducer to be inserted.
 def insert_freely(self, transducer):
     pass
 
@@ -975,9 +979,9 @@ def is_final_state(self, state):
     pass
     
 ## Get the transitions of state \a state in this transducer.
-# If the state does not exist, a @a StateIndexOutOfBoundsException is thrown.
+ If the state does not exist, a @a StateIndexOutOfBoundsException is thrown.
 @return A tuple of HfstBasicTransitions.
-#
+
      <nowiki>
 # for state in fsm.states():
 # for arc in fsm.transitions(state):
@@ -990,7 +994,7 @@ def transitions(self, state):
     pass
     
 ## Remove all symbols that do not occur in transitions of the transducer from its alphabet.
-#  Epsilon, unknown and identity symbols are always included in the alphabet.
+  Epsilon, unknown and identity symbols are always included in the alphabet.
 def prune_alphabet(self):
     pass
     
@@ -1003,19 +1007,19 @@ def get_transition_pairs(self):
     pass
 
 ## Remove symbol \a symbol from the alphabet of the graph.
-#  @note Use with care, removing symbols that occur in the transitions of the graph can have unexpected results.
+  @note Use with care, removing symbols that occur in the transitions of the graph can have unexpected results.
 @param symbol The string to be removed.
 def remove_symbol_from_alphabet(self, symbol):
     pass
     
 ## Remove symbols \a symbols from the alphabet of the graph.
-#  @note Use with care, removing symbols that occur in the transitions of the graph can have unexpected results.
+  @note Use with care, removing symbols that occur in the transitions of the graph can have unexpected results.
 @param symbols A tuple of strings to be removed.
 def remove_symbols_from_alphabet(self, symbols):
     pass
 
 ## Set the final weight of state \a state in this transducer to \a weight.
-# If the state does not exist, it is created.
+ If the state does not exist, it is created.
 def set_final_weight(self, state, weight):
     pass
 
@@ -1029,41 +1033,45 @@ def sort_arcs(self):
     pass
 
 ## Substitute symbols or transitions in the transducer.
-#
+
 @param s The symbol or transition to be substituted. Can also be a dictionary of substitutions, if S == None.
 @param S The symbol, transition, a tuple of transitions or a transducer (hfst.HfstBasicTransducer) that substitutes \a s.
 @param kwargs Arguments recognized are 'input' and 'output', their values can be False or True, True being the default.
-#               These arguments are valid only if \a s and \a S are strings, else they are ignored.
+               These arguments are valid only if \a s and \a S are strings, else they are ignored.
 @param input Whether substitution is performed on input side, defaults to True. Valid only if \a s and \a S are strings.
 @param output Whether substitution is performed on output side, defaults to True. Valid only if \a s and \a S are strings.
-#
-# Possible combinations of arguments and their types are:
-#
+
+ Possible combinations of arguments and their types are:
+
+ <nowiki>
 # (1) substitute(str, str, input=bool, output=bool): substitute symbol with symbol on input, output or both sides of each transition in the transducer.
 # (2) substitute(strpair, strpair): substitute transition with transition
 # (3) substitute(strpair, strpairtuple): substitute transition with several transitions
 # (4) substitute(strpair, transducer): substitute transition with a transducer
 # (5) substitute(dict): perform several symbol-to-symbol substitutions
 # (6) substitute(dict): perform several transition-to-transition substitutions
-#
+</nowiki>
+
 Examples:
-#
+
+ <nowiki>
 # (1) tr.substitute('a', 'A', input=True, output=False): substitute lowercase a:s with uppercase ones
 # (2) tr.substitute(('a','b'),('A','B')): substitute transitions that map lowercase a into lowercase b with transitions that map uppercase a into uppercase b
 # (3) tr.substitute(('a','b'), (('A','B'),('a','B'),('A','b'))): change either or both sides of a transition [a:b] to uppercase
 # (4) tr.substitute(('a','b'), hfst.regex('[a:b]+')) change [a:b] transition into one or more consecutive [a:b] transitions
 # (5) tr.substitute({'a':'A', 'b':'B', 'c':'C'}) change lowercase a, b and c into their uppercase variants
 # (6) tr.substitute( {('a','a'):('A','A'), ('b','b'):('B','B'), ('c','c'):('C','C')} ): change lowercase a, b and c into their uppercase variants
-#
-# In case (4), epsilon transitions are used to attach copies of transducer \a S between the SOURCE and TARGET state of each transition that is substituted.
-# The transition itself is deleted, but its weight is copied to the epsilon transition leading from SOURCE to the initial state of \a S.
-# Each final state of \a S is made non-final and an epsilon transition leading to TARGET is attached to it. The final weight is copied to the epsilon transition.
-#
+</nowiki>
+
+ In case (4), epsilon transitions are used to attach copies of transducer \a S between the SOURCE and TARGET state of each transition that is substituted.
+ The transition itself is deleted, but its weight is copied to the epsilon transition leading from SOURCE to the initial state of \a S.
+ Each final state of \a S is made non-final and an epsilon transition leading to TARGET is attached to it. The final weight is copied to the epsilon transition.
+
 def substitute(self, s, S=None, **kwargs):
     pass
 
 ## Return an enumeration of the states and transitions of the transducer.
-#
+
      <nowiki>
 # for state, arcs in enumerate(fsm):
 #   for arc in arcs:
@@ -1076,7 +1084,7 @@ def __enumerate__(self):
     pass
 
 ## Return a string representation of the transducer.
-#
+
      <nowiki>
 # print(fsm)
     </nowiki>
@@ -1093,7 +1101,7 @@ class HfstBasicTransition:
 @param output The output string.
 @param weight The weight.
 @throws EmptyStringException
-#
+
      <nowiki>
 # transition = hfst.HfstBasicTransition(1, 'foo', 'bar', 0.5)
     </nowiki>
@@ -1122,18 +1130,18 @@ def set_weight(self, weight):
     pass
 
 ## A string representation of the transition.
-#
+
 @return "target_state input_symbol output_symbol, weight"
 def __str__(self)
 
 ## A synchronous finite-state transducer.
-#
-# \section argument_handling Argument handling
-#
-# Transducer functions modify their calling object and return
-# a reference to the calling object after modification,
-# unless otherwise mentioned.
-# Transducer arguments are usually not modified.
+
+\section argument_handling Argument handling
+
+ Transducer functions modify their calling object and return
+ a reference to the calling object after modification,
+ unless otherwise mentioned.
+ Transducer arguments are usually not modified.
  <nowiki>
 # # transducer is reversed
 # transducer.reverse()
@@ -1143,13 +1151,13 @@ def __str__(self)
 # # a chain of functions is possible
 # transducer.reverse().determinize().reverse().determinize()
 </nowiki>
-#
-# \section implementation_types Implementation types
-#
-# Currently, an HfstTransducer has three implementation types that are well supported.
-# When an HfstTransducer is created, its type is defined with an argument.
-# For functions that take a transducer as an argument, the type of the calling transducer
-# must be the same as the type of the argument transducer:
+
+ \section implementation_types Implementation types
+
+ Currently, an HfstTransducer has three implementation types that are well supported.
+ When an HfstTransducer is created, its type is defined with an argument.
+ For functions that take a transducer as an argument, the type of the calling transducer
+ must be the same as the type of the argument transducer:
  <nowiki>
 # # this will cause a TransducerTypeMismatchException:
 # tropical_transducer.disjunct(foma_transducer)
@@ -1158,14 +1166,14 @@ def __str__(self)
 # # this works, information is not lost
 # tropical_transducer.disjunct(sfst_transducer.convert(hfst.ImplementationType.TROPICAL_OPENFST_TYPE))
 </nowiki>
-#
-# \section creating_transducers Creating transducers
-#
-# With HfstTransducer constructors it is possible to create empty,
-# epsilon, one-transition and single-path transducers.
-# Transducers can also be created from scratch with #hfst.HfstBasicTransducer
-# and converted to an HfstTransducer.
-# More complex transducers can be combined from simple ones with various functions.
+
+ \section creating_transducers Creating transducers
+
+With HfstTransducer constructors it is possible to create empty,
+ epsilon, one-transition and single-path transducers.
+ Transducers can also be created from scratch with #hfst.HfstBasicTransducer
+ and converted to an HfstTransducer.
+ More complex transducers can be combined from simple ones with various functions.
 class HfstTransducer:
 
 ## Whether HFST is linked to the transducer library needed by implementation type \a type.
@@ -1173,7 +1181,7 @@ def is_implementation_type_available(type):
     pass
 
 ## Create an empty transducer.
-#
+
      <nowiki>
 # tr = hfst.HfstTransducer()
 # assert(tr.compare(hfst.empty_fst()))
@@ -1183,9 +1191,9 @@ def __init__(self):
 
 ## Create a deep copy of HfstTransducer \a another or a transducer equivalent to HfstBasicTransducer \a another.
 @param another An HfstTransducer or HfstBasicTransducer.
-#
+
 An example:
-#
+
      <nowiki>
 # tr1 = hfst.regex('foo bar foo')
 # tr2 = hfst.HfstTransducer(tr1)
@@ -1198,13 +1206,13 @@ def __init__(self, another):
 ## Create an HFST transducer equivalent to HfstBasicTransducer \a t. The type of the created transducer is defined by \a type.
 @param t An HfstBasicTransducer.
 @param type The type of the resulting transducer.
-# If you want to use the default type, you can just call
-# hfst.HfstTransducer(fsm)
+ If you want to use the default type, you can just call
+ hfst.HfstTransducer(fsm)
 def __init__(self, t, type):
     pass
 
 ## Return a deep copy of the transducer.
-#
+
      <nowiki>
 # tr = hfst.regex('[foo:bar::0.3]*')
 # TR = tr.copy()
@@ -1225,7 +1233,7 @@ def get_name(self):
     pass
 
 ## An AT&T representation of the transducer.
-# Defined for print command. An example:
+ Defined for print command. An example:
      <nowiki>
 # >>> print(hfst.regex('[foo:bar::2]+'))
 # 0       1       foo     bar     2.000000
@@ -1237,25 +1245,25 @@ def __str__(self):
     pass
 
 ## Make transducer coaccessible.
-# A transducer is coaccessible iff there is a path from every state to a final state.
+ A transducer is coaccessible iff there is a path from every state to a final state.
 def prune(self):
     pass
 
 ## Set arbitrary string property \a property to \a value.
 @param property A string naming the property.
 @param value A string expressing the value of \a property.
-#
-# set_property('name', 'name of the transducer') equals set_name('name of the transducer').
-#
+
+ set_property('name', 'name of the transducer') equals set_name('name of the transducer').
+
 @note  While this function is capable of creating endless amounts of arbitrary metadata, it is suggested that property names are
-# drawn from central repository, or prefixed with "x-". A property that does not follow this convention may affect the behavior of
-# transducer in future releases.
+ drawn from central repository, or prefixed with "x-". A property that does not follow this convention may affect the behavior of
+ transducer in future releases.
 def set_property(self, property, value):
     pass
 
 ## Get arbitrary string propert @a property.
 @param property The name of the property whose value is returned.
-# get_property('name') works like get_name().
+ get_property('name') works like get_name().
 def get_property(self, property):
     pass
 
@@ -1265,40 +1273,40 @@ def get_properties(self):
     pass
 
 ## Get the alphabet of the transducer.
-#
-# The alphabet is defined as the set of symbols known to the transducer.
+
+ The alphabet is defined as the set of symbols known to the transducer.
 @return A tuple of strings.
 def get_alphabet(self):
     pass
 
 ## Explicitly insert \a symbol to the alphabet of the transducer.
 @param symbol The symbol (string) to be inserted.
-#
+
 @note Usually this function is not needed since new symbols are
-# added to the alphabet by default.
+ added to the alphabet by default.
 def insert_to_alphabet(self, symbol):
     pass
  
 ## Remove \a symbol from the alphabet of the transducer.
 @param symbol The symbol (string) to be removed.
-#
+
 @pre \a symbol does not occur in any transition of the transducer.
 @note Use with care, removing a symbol that occurs in a transition
-# of the transducer can have unexpected results.
+ of the transducer can have unexpected results.
 def remove_from_alphabet(self, symbol):
     pass
 
 ## Eliminate flag diacritic \a symbol from the transducer.
 @param symbol The flag to be eliminated. TODO: explain more.
-#
-# An equivalent transducer with no flags \a symbol.
+
+ An equivalent transducer with no flags \a symbol.
 def eliminate_flag(self, symbol):
     pass
 
 ## Eliminate flag diacritics listed in \a symbols from the transducer.
 @param symbols The flags to be eliminated. TODO: explain more.
-#
-# An equivalent transducer with no flags listed in \a symbols.
+
+ An equivalent transducer with no flags listed in \a symbols.
 def eliminate_flags(self, symbols):
     pass
 
@@ -1320,11 +1328,11 @@ def get_type(self):
 ## Whether this transducer and \a another are equivalent.
 @param another The compared transducer.
 @pre \a self and \a another must have the same implementation type.
-#
-# Two transducers are equivalent iff they accept the same input/output
-# string pairs with the same weights and the same alignments.
+
+ Two transducers are equivalent iff they accept the same input/output
+ string pairs with the same weights and the same alignments.
 @note For weighted transducers, the function often returns false negatives
-#       due to weight precision issues.
+       due to weight precision issues.
 def compare(self, another):
     pass
 
@@ -1333,10 +1341,10 @@ def remove_epsilons(self):
     pass
 
 ## Determinize the transducer.
-#
-# Determinizing a transducer yields an equivalent transducer that has
-# no state with two or more transitions whose input:output symbol
-# pairs are the same.
+
+ Determinizing a transducer yields an equivalent transducer that has
+ no state with two or more transitions whose input:output symbol
+ pairs are the same.
 def determinize(self):
     pass
     

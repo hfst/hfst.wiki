@@ -1375,28 +1375,28 @@ def write_prolog(self, f, name, write_weights=True):
     pass
 
 ## Minimize the transducer.
-#
-# Minimizing a transducer yields an equivalent transducer with
-# the smallest number of states.
-#
+
+ Minimizing a transducer yields an equivalent transducer with
+ the smallest number of states.
+
 @bug OpenFst's minimization algorithm seems to add epsilon transitions to weighted transducers?
 def minimize(self):
     pass
     
 ## Extract \a n best paths of the transducer.
-#
-# In the case of a weighted transducer (#hfst.ImplementationType.TROPICAL_OPENFST_TYPE or
-# #hfst.ImplementationType.LOG_OPENFST_TYPE), best paths are defined as paths with
-# the lowest weight.
-# In the case of an unweighted transducer (#hfst.ImplementationType.SFST_TYPE or #hfst.ImplementationType.FOMA_TYPE),
-# the function returns random paths.
-#
-# This function is not implemented for #hfst.ImplementationType.FOMA_TYPE or #hfst.ImplementationType.SFST_TYPE.
-# If this function is called by an HfstTransducer of type #hfst.ImplementationType.FOMA_TYPE
-# or #hfst.ImplementationType.SFST_TYPE, it is converted to #hfst.ImplementationType.TROPICAL_OPENFST_TYPE,
-# paths are extracted and it is converted back to #hfst.ImplementationType.FOMA_TYPE or
-# #hfst.ImplementationType.SFST_TYPE. If HFST is not linked to OpenFst library, an
-# #hfst.exceptions.ImplementationTypeNotAvailableException is thrown.
+
+ In the case of a weighted transducer (#hfst.ImplementationType.TROPICAL_OPENFST_TYPE or
+ #hfst.ImplementationType.LOG_OPENFST_TYPE), best paths are defined as paths with
+ the lowest weight.
+ In the case of an unweighted transducer (#hfst.ImplementationType.SFST_TYPE or #hfst.ImplementationType.FOMA_TYPE),
+ the function returns random paths.
+
+This function is not implemented for #hfst.ImplementationType.FOMA_TYPE or #hfst.ImplementationType.SFST_TYPE.
+ If this function is called by an HfstTransducer of type #hfst.ImplementationType.FOMA_TYPE
+ or #hfst.ImplementationType.SFST_TYPE, it is converted to #hfst.ImplementationType.TROPICAL_OPENFST_TYPE,
+ paths are extracted and it is converted back to #hfst.ImplementationType.FOMA_TYPE or
+ #hfst.ImplementationType.SFST_TYPE. If HFST is not linked to OpenFst library, an
+ #hfst.exceptions.ImplementationTypeNotAvailableException is thrown.
 def n_best(self, n):
     pass
     
@@ -1433,24 +1433,24 @@ def invert(self):
     pass
     
 ## Reverse the transducer.
-#
-# A reverted transducer accepts the string 'n(0) n(1) ... n(N)'
-# iff the original
-# transducer accepts the string 'n(N) n(N-1) ... n(0)'
+
+ A reverted transducer accepts the string 'n(0) n(1) ... n(N)'
+ iff the original
+ transducer accepts the string 'n(N) n(N-1) ... n(0)'
 def reverse(self):
     pass
     
 ## Extract the input language of the transducer.
-#
-# All transition symbol pairs <i>isymbol:osymbol</i> are changed
-# to <i>isymbol:isymbol</i>.
+
+ All transition symbol pairs <i>isymbol:osymbol</i> are changed
+ to <i>isymbol:isymbol</i>.
 def input_project(self):
     pass
     
 ## Extract the output language of the transducer.
-#
-# All transition symbol pairs <i>isymbol:osymbol</i> are changed
-# to <i>osymbol:osymbol</i>.
+
+ All transition symbol pairs <i>isymbol:osymbol</i> are changed
+ to <i>osymbol:osymbol</i>.
 def output_project(self):
     pass
     
@@ -1460,18 +1460,18 @@ def compose(self, another):
     pass
 
 ## Perform a lenient composition on this transducer and \a another.
-# TODO: explain more.
+ TODO: explain more.
 def lenient_composition(self, another):
     pass
     
 ## Compose this transducer with the intersection of
-# transducers in \a v. If \a invert is true, then compose the
-# intersection of the transducers in \a v with this transducer.
-#
-# The algorithm used by this function is faster than intersecting
-# all transducers one by one and then composing this transducer
-# with the intersection.
-#
+ transducers in \a v. If \a invert is true, then compose the
+ intersection of the transducers in \a v with this transducer.
+
+ The algorithm used by this function is faster than intersecting
+ all transducers one by one and then composing this transducer
+ with the intersection.
+
 @pre The transducers in \a v are deterministic and epsilon-free.
 @param v A tuple of transducers.
 @param invert Whether the intersection of the transducers in \a v is composed with this transducer.
@@ -1505,31 +1505,31 @@ def conjunct(self, another):
     pass
 
 ## Convert the transducer into an equivalent transducer in format \a type.
-#
-# If a weighted transducer is converted into an unweighted one,
-# all weights are lost. In the reverse case, all weights are initialized to the
-# semiring's one.
-#
-# A transducer of type #hfst.ImplementationType.SFST_TYPE, #hfst.ImplementationType.TROPICAL_OPENFST_TYPE,
-# #hfst.ImplementationType.LOG_OPENFST_TYPE or #hfst.ImplementationType.FOMA_TYPE can be converted into an
-# #hfst.ImplementationType.HFST_OL_TYPE or #hfst.ImplementationType.HFST_OLW_TYPE transducer, but an #hfst.ImplementationType.HFST_OL_TYPE
-# or #hfst.ImplementationType.HFST_OLW_TYPE transducer cannot be converted to any other type.
-#
+
+ If a weighted transducer is converted into an unweighted one,
+ all weights are lost. In the reverse case, all weights are initialized to the
+ semiring's one.
+
+ A transducer of type #hfst.ImplementationType.SFST_TYPE, #hfst.ImplementationType.TROPICAL_OPENFST_TYPE,
+ #hfst.ImplementationType.LOG_OPENFST_TYPE or #hfst.ImplementationType.FOMA_TYPE can be converted into an
+ #hfst.ImplementationType.HFST_OL_TYPE or #hfst.ImplementationType.HFST_OLW_TYPE transducer, but an #hfst.ImplementationType.HFST_OL_TYPE
+ or #hfst.ImplementationType.HFST_OLW_TYPE transducer cannot be converted to any other type.
+
 @note For conversion between HfstBasicTransducer and HfstTransducer,
-# see #hfst.HfstTransducer.__init__ and #hfst.HfstBasicTransducer.__init__
+ see #hfst.HfstTransducer.__init__ and #hfst.HfstBasicTransducer.__init__
 def convert(self, type, options=''):
     pass
     
 ## Write the transducer in AT&T format to file \a ofile, \a write_weights defines whether weights are written.
-#
-# The fields in the resulting AT&T format are separated by tabulator characters.
-#
-# NOTE: If the transition symbols contain space characters,the spaces are printed as '\@_SPACE_\@' because
-# whitespace characters are used as field separators in AT&T format. Epsilon symbols are printed as '\@0\@'.
-#
-# If several transducers are written in the same file, they must be separated by a line of two consecutive hyphens "--", so that
-# they will be read correctly by hfst.read_att.
-#
+
+ The fields in the resulting AT&T format are separated by tabulator characters.
+
+ NOTE: If the transition symbols contain space characters,the spaces are printed as '\@_SPACE_\@' because
+ whitespace characters are used as field separators in AT&T format. Epsilon symbols are printed as '\@0\@'.
+
+ If several transducers are written in the same file, they must be separated by a line of two consecutive hyphens "--", so that
+ they will be read correctly by hfst.read_att.
+
 An example:
      <nowiki>
 # tr1 = hfst.regex('[foo:bar baz:0 " "]::0.3')
@@ -1545,8 +1545,8 @@ An example:
 # tr5.write_att(f)
 # f.close()
     </nowiki>
-#
-# This will yield a file 'testfile.att' that looks as follows:
+
+ This will yield a file 'testfile.att' that looks as follows:
      <nowiki>
 # 0       1       foo     bar     0.299805
 # 1       2       baz     @0@     0.000000
@@ -1560,28 +1560,28 @@ An example:
 # 1       0.000000
 # --
     </nowiki>
-#
+
 @throws StreamCannotBeWrittenException
 @throws StreamIsClosedException
-#
+
 @see #hfst.HfstOutputStream.write
 @see #hfst.HfstTransducer.__init__
 def write_att(self, ofile, write_weights=True):
     pass
 
 ## Write the transducer in AT&T format to file named \a filename. \a write_weights defines whether weights are written.
-#
-# If the file exists, it is overwritten. If the file does not exist, it is created.
+
+ If the file exists, it is overwritten. If the file does not exist, it is created.
 def write_att(self, filename, write_weights=True):
     pass
 
 ## Make priority union of this transducer with \a another.
-#
-# For the operation t1.priority_union(t2), the result is a union of t1 and t2,
-# except that whenever t1 and t2 have the same string on left side,
-# the path in t2 overrides the path in t1.
-#
-# Example
+
+ For the operation t1.priority_union(t2), the result is a union of t1 and t2,
+ except that whenever t1 and t2 have the same string on left side,
+ the path in t2 overrides the path in t1.
+
+ Example
      <nowiki>
 # Transducer 1 (t1):
 # a : a
@@ -1596,55 +1596,55 @@ def write_att(self, filename, write_weights=True):
 # b : B
 # c : C
     </nowiki>
-# For more information, read <a href="http://www.fsmbook.com/">fsmbook</a>.
-#
+ For more information, read <a href="http://www.fsmbook.com/">fsmbook</a>.
+
 def priority_union(self, another):
     pass
     
 ## Make cross product of this transducer with \a another. It pairs every string of this with every string of \a another.
-# If strings are not the same length, epsilon padding will be added in the end of the shorter string.
+ If strings are not the same length, epsilon padding will be added in the end of the shorter string.
 @pre Both transducers must be automata, i.e. map strings onto themselves.
 def cross_product(self, another):
     pass
     
 ## Shuffle this transducer with transducer \a another.
-#
-# If transducer A accepts string 'foo' and transducer B string 'bar',
-# the transducer that results from shuffling A and B accepts all strings
-# [(f|b)(o|a)(o|r)].
-#
+
+ If transducer A accepts string 'foo' and transducer B string 'bar',
+ the transducer that results from shuffling A and B accepts all strings
+ [(f|b)(o|a)(o|r)].
+
 @pre Both transducers must be automata, i.e. map strings onto themselves.
 def shuffle(self, another):
     pass
 
 ## Freely insert a transition or a transducer into the transducer.
 @param ins The transition or transducer to be inserted.
-#
-# If \a ins is a transition, i.e. a 2-tuple of strings: A transition is added to each state in this transducer.
-# The transition leads from that state to itself with input and output symbols defined by \a ins.
-# The weight of the transition is zero.
-#
-# If \a ins is an #hfst.HfstTransducer:
-# A copy of \a ins is attached with epsilon transitions
-# to each state of this transducer. After the operation, for each
-# state S in this transducer, there is an epsilon transition
-# that leads from state S to the initial state of \a ins,
-# and for each final state of \a ins, there is an epsilon transition
-# that leads from that final state to state S in this transducer.
-# The weights of the final states in \a ins are copied to the
-# epsilon transitions leading to state S.
+
+ If \a ins is a transition, i.e. a 2-tuple of strings: A transition is added to each state in this transducer.
+ The transition leads from that state to itself with input and output symbols defined by \a ins.
+ The weight of the transition is zero.
+
+ If \a ins is an #hfst.HfstTransducer:
+ A copy of \a ins is attached with epsilon transitions
+ to each state of this transducer. After the operation, for each
+ state S in this transducer, there is an epsilon transition
+ that leads from state S to the initial state of \a ins,
+ and for each final state of \a ins, there is an epsilon transition
+ that leads from that final state to state S in this transducer.
+ The weights of the final states in \a ins are copied to the
+ epsilon transitions leading to state S.
 def insert_freely(self, ins):
     pass
     
 ## Set the weights of all final states to \a weight.
-# If the HfstTransducer is of unweighted type (#hfst.ImplementationType.SFST_TYPE or #hfst.ImplementationType.FOMA_TYPE), nothing is done.
+ If the HfstTransducer is of unweighted type (#hfst.ImplementationType.SFST_TYPE or #hfst.ImplementationType.FOMA_TYPE), nothing is done.
 def set_final_weights(self, weight):
     pass
     
 ## Push weights towards initial state.
-#
-# If the HfstTransducer is of unweighted type (#hfst.ImplementationType.SFST_TYPE or #hfst.ImplementationType.FOMA_TYPE), nothing is done.
-#
+
+ If the HfstTransducer is of unweighted type (#hfst.ImplementationType.SFST_TYPE or #hfst.ImplementationType.FOMA_TYPE), nothing is done.
+
 An example:
      <nowiki>
 # >>> import hfst
@@ -1659,14 +1659,14 @@ An example:
     </nowiki>
 #
 @see hfst.HfstTransducer.push_weights_to_end
-#
+
 def push_weights_to_start(self):
     pass
 
 ## Push weights towards final state(s).
-#
-# If the HfstTransducer is of unweighted type (#hfst.ImplementationType.SFST_TYPE or #hfst.ImplementationType.FOMA_TYPE), nothing is done.
-#
+
+ If the HfstTransducer is of unweighted type (#hfst.ImplementationType.SFST_TYPE or #hfst.ImplementationType.FOMA_TYPE), nothing is done.
+
 An example:
      <nowiki>
 # >>> import hfst
@@ -1680,24 +1680,24 @@ An example:
 # 3       2.000000
 #
     </nowiki>
-#
+
 @see hfst.HfstTransducer.push_weights_to_start
-#
+
 def push_weights_to_end(self):
     pass
 
 ## Substitute symbols or transitions in the transducer.
-#
+
 @param s The symbol or transition to be substituted. Can also be a dictionary of substitutions, if S == None.
 @param S The symbol, transition, a tuple of transitions or a transducer (hfst.HfstTransducer) that substitutes \a s.
 @param kwargs Arguments recognized are 'input' and 'output', their values can be False or True, True being the default.
-#               These arguments are valid only if \a s and \a S are strings, else they are ignored.
+               These arguments are valid only if \a s and \a S are strings, else they are ignored.
 @param input Whether substitution is performed on input side, defaults to True. Valid only if \a s and \a S are strings.
 @param output Whether substitution is performed on output side, defaults to True. Valid only if \a s and \ S are strings.
-#
-# For more information, see hfst.HfstBasicTransducer.substitute. The function works similarly, with the exception
-# of argument \a S, which must be hfst.HfstTransducer instead of hfst.HfstBasicTransducer.
-#
+
+ For more information, see hfst.HfstBasicTransducer.substitute. The function works similarly, with the exception
+ of argument \a S, which must be hfst.HfstTransducer instead of hfst.HfstBasicTransducer.
+
 @see hfst.HfstBasicTransducer.substitute
 def substitute(self, s, S=None, **kwargs):
     pass
@@ -1709,25 +1709,25 @@ def substitute(self, s, S=None, **kwargs):
 @param max_number Maximum number of results returned, defaults to -1, i.e. infinity.
 @param time_cutoff How long the function can search for results before returning, expressed in seconds. Defaults to 0.0, i.e. infinitely. Always 0.0 for transducers that are not of HFST_OL(W)_TYPE.
 @param output Possible values are 'tuple', 'text' and 'raw', 'tuple' being the default.
-#
+
 @note This function has an efficient implementation only for optimized lookup format
-#       (hfst.ImplementationType.HFST_OL_TYPE or hfst.ImplementationType.HFST_OLW_TYPE). Other formats perform the
-#       lookup via composition. Consider converting the transducer to optimized lookup format
-#       or to a HfstBasicTransducer. Conversion to HFST_OL(W)_TYPE might take a while but the
-#       lookup is fast. Conversion to HfstBasicTransducer is quick but lookup is slower.
+       (hfst.ImplementationType.HFST_OL_TYPE or hfst.ImplementationType.HFST_OLW_TYPE). Other formats perform the
+       lookup via composition. Consider converting the transducer to optimized lookup format
+       or to a HfstBasicTransducer. Conversion to HFST_OL(W)_TYPE might take a while but the
+       lookup is fast. Conversion to HfstBasicTransducer is quick but lookup is slower.
 
 ## Optimize the transducer for lookup.
-# This effectively converts the transducer into #hfst.ImplementationType.HFST_OL_TYPE.
+ This effectively converts the transducer into #hfst.ImplementationType.HFST_OL_TYPE.
 def lookup_optimize(self):
     pass
 
 ## Remove lookup optimization.
-# This effectively converts transducer (back) into default fst type.
+ This effectively converts transducer (back) into default fst type.
 def remove_optimization(self):
     pass
 
 ## Extract paths that are recognized by the transducer.
-#
+
 @param kwargs Arguments recognized are filter_flags, max_cycles, max_number, obey_flags, output, random.
 @param filter_flags Whether flags diacritics are filtered out from the result (default True).
 @param max_cycles Indicates how many times a cycle will be followed, with negative numbers indicating unlimited (default -1 i.e. unlimited).
@@ -1736,11 +1736,11 @@ def remove_optimization(self):
 @param output Output format. Values recognized: 'text', 'raw', 'dict' (the default). 'text' returns a string where paths are separated by newlines and each path is represented as input_string + ":" + output_string + "\t" t weight. 'raw' yields a tuple of all paths where each path is a 2-tuple consisting of a weight and a tuple of all transition symbol pairs, each symbol pair being a 2-tuple of an input and an output symbol. 'dict' gives a dictionary that maps each input string into a list of possible outputs, each output being a 2-tuple of an output string and a weight.
 @param random Whether result strings are fetched randomly (default False).
 @return The extracted strings. \a output controls how they are represented.
-#
+
 @pre The transducer must be acyclic, if both \a max_number and \a max_cycles have unlimited values. Else a hfst.exceptions.TransducerIsCyclicException will be thrown.
-#
+
 An example:
-#
+
      <nowiki>
 # >>> tr = hfst.regex('a:b+ (a:c+)')
 # >>> print(tr)
@@ -1772,7 +1772,7 @@ An example:
 # aaa:bcc 0
 #
     </nowiki>
-#
+
 @throws TransducerIsCyclicException
 @see #hfst.HfstTransducer.n_best
 @note <a href="Symbols.html">Special symbols</a> are printed as such.
@@ -1794,87 +1794,87 @@ def extract_longest_paths(self, **kwargs):
 def longest_path_size(self, **kwargs):
     pass
 
-# Lookup or apply a single tokenized string \a tok_input and return a maximum of \a limit results.
-#
-# TODO: This is a version of lookup that handles flag diacritics as ordinary
-# symbols and does not validate the sequences prior to outputting. Currently, this function calls lookup_fd.
-#
+ Lookup or apply a single tokenized string \a tok_input and return a maximum of \a limit results.
+
+ TODO: This is a version of lookup that handles flag diacritics as ordinary
+ symbols and does not validate the sequences prior to outputting. Currently, this function calls lookup_fd.
+
 @todo Handle flag diacritics as ordinary symbols instead of calling lookup_fd.
 @sa lookup_fd
 @return HfstOneLevelPaths pointer
 @param tok_input A tuple of consecutive symbols (strings).
 @param limit Number of strings to look up. -1 tries to look up all and may get stuck if infinitely ambiguous.
-# def lookup(tok_input, limit=-1):
-#    pass
+ def lookup(tok_input, limit=-1):
+    pass
     
-# Lookup or apply a single string \a input and return a maximum of \a limit results.
-#
-# This is an overloaded lookup function that leaves tokenizing to the transducer.
+ Lookup or apply a single string \a input and return a maximum of \a limit results.
+
+ This is an overloaded lookup function that leaves tokenizing to the transducer.
 @return HfstOneLevelPaths pointer
-#def lookup(input, limit=-1):
-#    pass
+def lookup(input, limit=-1):
+    pass
     
-# Lookup or apply a single string \a input and return a maximum of \a limit results. \a tok defined how \a s is tokenized.
-#
-# This is an overloaded lookup function that leaves tokenizing to \a tok.
+ Lookup or apply a single string \a input and return a maximum of \a limit results. \a tok defined how \a s is tokenized.
+
+ This is an overloaded lookup function that leaves tokenizing to \a tok.
 @return HfstOneLevelPaths pointer
-# def lookup(tok, input, limit=-1):
-#    pass
+ def lookup(tok, input, limit=-1):
+    pass
     
     
-# Lookup or apply a single string \a tok_input minding flag diacritics properly and return a maximum of \a limit results.
-#
-# Traverse all paths on logical first level of the transducer to produce
-# all possible outputs on the second.
-# This is in effect a fast composition of single path from left
-# hand side.
-#
-# This is a version of lookup that handles flag diacritics as epsilons
-# and validates the sequences prior to outputting.
-# Epsilons on the second level are represented by empty strings
-# in the results.
-#
+Lookup or apply a single string \a tok_input minding flag diacritics properly and return a maximum of \a limit results.
+
+ Traverse all paths on logical first level of the transducer to produce
+ all possible outputs on the second.
+ This is in effect a fast composition of single path from left
+ hand side.
+
+ This is a version of lookup that handles flag diacritics as epsilons
+ and validates the sequences prior to outputting.
+ Epsilons on the second level are represented by empty strings
+ in the results.
+
 @pre The transducer must be of type #hfst.ImplementationType.HFST_OL_TYPE or #hfst.ImplementationType.HFST_OLW_TYPE. This function is not implemented for other transducer types.
-#
+
 @param tok_input  A tuple of consecutive symbols (strings) to look up.
 @param limit  (Currently ignored.) Number of strings to look up. -1 tries to look up all and may get stuck if infinitely ambiguous.
-#
+
 @see #is_lookup_infinitely_ambiguous
 @return HfstOneLevelPaths pointer
-#
+
 @todo Do not ignore argument \a limit.
-# def lookup_fd(tok_input, limit = -1):
-#    pass
+ def lookup_fd(tok_input, limit = -1):
+    pass
     
-# Lookup or apply a single string \a s minding flag diacritics properly and return a maximum of \a limit results.
-#
-# This is an overloaded lookup function that leaves tokenizing to the transducer.
+ Lookup or apply a single string \a s minding flag diacritics properly and return a maximum of \a limit results.
+
+ This is an overloaded lookup function that leaves tokenizing to the transducer.
 @return HfstOneLevelPaths pointer
-# def lookup_fd(input, limit = -1):
-#    pass
+ def lookup_fd(input, limit = -1):
+    pass
     
     
-# Lookup or apply a single string \a input minding flag diacritics properly and return a maximum of \a limit results. \a tok defines how s is tokenized.
-#
-# This is an overloaded lookup function that leaves tokenizing to \a tok.
+ Lookup or apply a single string \a input minding flag diacritics properly and return a maximum of \a limit results. \a tok defines how s is tokenized.
+
+ This is an overloaded lookup function that leaves tokenizing to \a tok.
 @return HfstOneLevelPaths pointer
-# def lookup_fd(tok, input, limit = -1):
-#    pass
+ def lookup_fd(tok, input, limit = -1):
+    pass
 
 ## Whether lookup of path \a input will have infinite results.
-#
-# Currently, this function will return whether the transducer
-# is infinitely ambiguous on any lookup path found in the transducer,
-# i.e. the argument \a input is ignored.
-#
+
+ Currently, this function will return whether the transducer
+ is infinitely ambiguous on any lookup path found in the transducer,
+ i.e. the argument \a input is ignored.
+
 @todo Do not ignore the argument \a input
 def is_lookup_infinitely_ambiguous(self, tok_input):
     pass
 
 ## Whether the transducer is infinitely ambiguous.
-#
-# A transducer is infinitely ambiguous if there exists an input that will yield infinitely many results,
-# i.e. there are input epsilon loops that are traversed with that input.
+
+ A transducer is infinitely ambiguous if there exists an input that will yield infinitely many results,
+ i.e. there are input epsilon loops that are traversed with that input.
 def is_infinitely_ambiguous(self):
     pass
 
@@ -1883,25 +1883,25 @@ def has_flag_diacritics(self):
     pass
 
 # Detokenize \a tokenized_paths.
-#
-# Concatenate all transition symbols on input and output levels for each path in \a tokenized_paths.
-#
+
+ Concatenate all transition symbols on input and output levels for each path in \a tokenized_paths.
+ 
 @param tokenized_paths An HfstOneLevelPaths pointer or an HfstTwoLevelPaths.
 @return A tuple of HfstPaths.
-# def detokenize_paths(tokenized_paths):
-#    pass
+ def detokenize_paths(tokenized_paths):
+    pass
 
 # Detokenize and remove all flag diacritics from \a tokenized_paths.
-#
-# Concatenate all transition symbols except flag diacritics on input and output levels for each path in \a tokenized_paths.
-#
+
+ Concatenate all transition symbols except flag diacritics on input and output levels for each path in \a tokenized_paths.
+
 @param tokenized_paths An HfstOneLevelPaths pointer or an HfstTwoLevelPaths.
 @return A tuple of HfstPaths.
-# def detokenize_and_purge_paths(tokenized_paths):
-#    pass
+ def detokenize_and_purge_paths(tokenized_paths):
+    pass
 
 ##  A stream for reading HFST binary transducers.
-#
+
 An example:
  <nowiki>
 # istr = hfst.HfstInputStream('testfile1.hfst')
@@ -1911,19 +1911,19 @@ An example:
 # istr.close()
 # print("Read %i transducers in total." % len(transducers))
 </nowiki>
-#
-# For documentation on the HFST binary transducer format, see
-# <a href="HeaderFormatAndConversions.html">here</a>.
+
+ For documentation on the HFST binary transducer format, see
+ <a href="HeaderFormatAndConversions.html">here</a>.
 class HfstInputStream:
 
 ##  Create a stream for reading binary transducers.
 @param filename The name of the transducer file. If not given, standard input is used.
-#
+
 @throws StreamNotReadableException
 @throws NotTransducerStreamException
 @throws EndOfStreamException
 @throws TransducerHeaderException
-#
+
      <nowiki>
 # istr_to_stdin = hfst.HfstInputStream()
 # istr_to_file = hfst.HfstInputStream(filename='transducer.hfst')
@@ -1932,8 +1932,8 @@ def __init__(self, filename=None):
     pass
 
 ##  Close the stream.
-#
-# If the stream points to standard input, nothing is done.
+
+ If the stream points to standard input, nothing is done.
 def close(self):
     pass
 
@@ -1950,22 +1950,22 @@ def is_good(self):
     pass
     
 ## The type of the first transducer in the stream.
-#
-# By default, all transducers in a stream have the same type, else
-# a TransducerTypeMismatchException is thrown when reading the first
-# transducer that has a different type than the previous ones.
+
+ By default, all transducers in a stream have the same type, else
+ a TransducerTypeMismatchException is thrown when reading the first
+ transducer that has a different type than the previous ones.
 def get_type(self):
     pass
 
 ## Return next transducer.
-#
+
 @throws EndOfStreamException
 def read(self):
     pass
 
 ## A stream for writing binary transducers.
-#
-#  An example:
+
+  An example:
  <nowiki>
 # res = ['foo:bar','0','0 - 0','"?":?','a* b+']
 # ostr = hfst.HfstOutputStream(filename='testfile1.hfst')
@@ -1974,8 +1974,8 @@ def read(self):
 #     ostr.flush()
 # ostr.close()
 </nowiki>
-#
-# For more information on HFST transducer structure, see <a href="HeaderFormatAndConversions.html">this page</a>.
+
+ For more information on HFST transducer structure, see <a href="HeaderFormatAndConversions.html">this page</a>.
 class HfstOutputStream:
 
 ## Open a stream for writing binary transducers.
@@ -1990,7 +1990,7 @@ class HfstOutputStream:
 # ostr.write(transducer)
 # ostr.flush()
     </nowiki>
-#
+
      <nowiki>
 # ostr = hfst.HfstOutputStream(filename='transducer.sfst', hfst_format=False, type=hfst.ImplementationType.SFST_TYPE)  # a stream for writing SFST_TYPE transducers in their back-end format to a file
 # transducer1 = hfst.regex('foo:bar')
@@ -2010,15 +2010,15 @@ def flush(self):
     pass
 
 ##  Write the transducer \a transducer in binary format to the stream.
-#
-# All transducers must have the same type as the stream, else a TransducerTypeMismatchException is thrown.
-#
+
+ All transducers must have the same type as the stream, else a TransducerTypeMismatchException is thrown.
+
 @throws hfst.exceptions.TransducerTypeMismatchException
 def write(self, transducer):
     pass
 
 ##  Close the stream.
-# If the stream points to standard output, nothing is done.
+ If the stream points to standard output, nothing is done.
 def close(self):
     pass
 
@@ -2038,10 +2038,10 @@ def find(string)
 
   
 ## A tokenizer for creating transducers from UTF-8 strings.
-#
-# With an HfstTokenizer, it is possible to split UTF-8 strings into
-# tuples of symbols which can then in turn be used to create transducers:
-#
+
+ With an HfstTokenizer, it is possible to split UTF-8 strings into
+ tuples of symbols which can then in turn be used to create transducers:
+
  <nowiki>
 # >>> tok = hfst.HfstTokenizer()
 # >>> tok.add_multichar_symbol('foo')
@@ -2053,35 +2053,35 @@ def find(string)
 # >>> tok.tokenize('foobar','barfoo')
 # (('foo', 'a'), ('a', 'r'), ('r', 'foo'))
 </nowiki>
-#
-# Strings are tokenized from left to right using longest match tokenization.
-#
+
+ Strings are tokenized from left to right using longest match tokenization.
+
 @note The tokenizer only tokenizes utf-8 strings.
-# Special symbols are not included in the tokenizer
-# unless added to it. TODO: should they ???
+ Special symbols are not included in the tokenizer
+ unless added to it. TODO: should they ???
 class HfstTokenizer:
 
 ## Create a tokenizer that recognizes utf-8 symbols.
-#
+
      <nowiki>
 # tok = hfst.HfstTokenizer()
     </nowiki>
-#
+
 def __init__(self):
     pass
 
 ## Add a symbol to be skipped to this tokenizer.
-#
+
      <nowiki>
-# >>> tok = hfst.HfstTokenizer()
-# >>> tok.add_skip_symbol('foo')
-# >>> tok.tokenize_one_level('foofofoobar')
-# ('f', 'o', 'b', 'a', 'r')
+ >>> tok = hfst.HfstTokenizer()
+ >>> tok.add_skip_symbol('foo')
+ >>> tok.tokenize_one_level('foofofoobar')
+ ('f', 'o', 'b', 'a', 'r')
     </nowiki>
-#
-# Note that both multicharacter symbols and skip symbols are matched from left to right
-# using longest match tokenization:
-#
+
+ Note that both multicharacter symbols and skip symbols are matched from left to right
+ using longest match tokenization:
+
      <nowiki>
 # >>> tok = hfst.HfstTokenizer()
 # >>> tok.add_multichar_symbol('foo')
@@ -2089,7 +2089,7 @@ def __init__(self):
 # >>> tok.tokenize_one_level('foofo')
 # ('foo',)
     </nowiki>
-#
+
      <nowiki>
 # >>> tok = hfst.HfstTokenizer()
 # >>> tok.add_multichar_symbol('fo')
@@ -2097,14 +2097,14 @@ def __init__(self):
 # >>> tok.tokenize_one_level('foofo')
 # ('fo',)
     </nowiki>
-#
+
 def add_skip_symbol(self, symbol):
     pass
 
 ## Add a multicharacter symbol \a symbol to this tokenizer.
-#
-# Strings are always tokenized from left to right using longest match tokenization.
-#
+
+ Strings are always tokenized from left to right using longest match tokenization.
+
      <nowiki>
 # >>> tok = hfst.HfstTokenizer()
 # >>> tok.add_multichar_symbol('fo')
@@ -2113,44 +2113,44 @@ def add_skip_symbol(self, symbol):
 # >>> tok.tokenize_one_level('fofoofooof')
 # ('fo', 'foo', 'foo', 'of')
     </nowiki>
-#
+
 def add_multichar_symbol(self, symbol):
     pass
 
 ## Tokenize the string \a input_string.
-#
+
      <nowiki>
 # >>> tok = hfst.HfstTokenizer()
 # >>> t = tok.tokenize('foobar')
 # >>> print(t)
 # (('f', 'f'), ('o', 'o'), ('o', 'o'), ('b', 'b'), ('a', 'a'), ('r', 'r'))
     </nowiki>
-#
+
 @see #tokenize_one_level
 @return A tuple of string pairs.
 def tokenize(self, input_string):
     pass
 
 ## Tokenize the string \a input_string.
-#
+
      <nowiki>
 # >>> tok = hfst.HfstTokenizer()
 # >>> t = tok.tokenize_one_level('foobar')
 # >>> print(t)
 # ('f', 'o', 'o', 'b', 'a', 'r')
     </nowiki>
-#
+
 @see #tokenize
 @return A tuple of strings.
 def tokenize_one_level(self, input_string):
     pass
 
 ## Tokenize the string pair \a input_string : \a output_string.
-#
-# If one string has more tokens than the other, epsilons will be
-# inserted to the end of the tokenized string with less tokens
-# so that both tokenized strings have the same number of tokens.
-#
+
+ If one string has more tokens than the other, epsilons will be
+ inserted to the end of the tokenized string with less tokens
+ so that both tokenized strings have the same number of tokens.
+
      <nowiki>
 # >>> tok = hfst.HfstTokenizer()
 # >>> tok.add_multichar_symbol('foo')
@@ -2158,13 +2158,13 @@ def tokenize_one_level(self, input_string):
 # >>> tok.tokenize('foobar','Foobar')
 # (('foo', 'F'), ('a', 'o'), ('r', 'o'), ('@_EPSILON_SYMBOL_@', 'a'), ('@_EPSILON_SYMBOL_@', 'r'))
     </nowiki>
-#
+
 @return A tuple of string pairs.
 def tokenize(self, input_string, output_string):
     pass
 
 ## Tokenize \a str and skip all spaces.
-#
+
      <nowiki>
 # >>> tok = hfst.HfstTokenizer()
 # >>> tok.tokenize_space_separated('f o o b a r')
@@ -2178,71 +2178,71 @@ def tokenize(self, input_string, output_string):
 # >>> tok.tokenize_space_separated('foobar')
 # (('foobar', 'foobar'),)
     </nowiki>
-#
-# Note that skip symbols and multicharacter symbols defined with #add_skip_symbol and #add_multichar_symbol
-# have no effect when #tokenize_space_separated is called.
-#
+
+ Note that skip symbols and multicharacter symbols defined with #add_skip_symbol and #add_multichar_symbol
+ have no effect when #tokenize_space_separated is called.
+
 @return A tuple of strings.
 def tokenize_space_separated(self, str):
     pass
 
 ## If \a input_string is not valid utf-8, throw an IncorrectUtf8CodingException.
-#
-# A string is non-valid if:
-#   - It contains one of the unsigned bytes 192, 193, 245, 246 and 247.
-#   - If it is not made up of sequences of one initial byte (0xxxxxxx,
-#     110xxxxx, 1110xxxx or 11110xxx) followed by an appropriate number
-#     of continuation bytes (10xxxxxx).
-#     -# Initial bytes 0xxxxxxx represent ASCII chars and may not be
-#        followed by a continuation byte.
-#     -# Initial bytes 110xxxxx are followed by exactly one
-#        continuation byte.
-#     -# Initial bytes 1110xxxx are followed by exactly two continuation
-#        bytes.
-#     -# Initial bytes 11110xxx are followed by exactly three
-#        continuation bytes.
-# (For reference: http://en.wikipedia.org/wiki/UTF-8)
-#
+
+ A string is non-valid if:
+   - It contains one of the unsigned bytes 192, 193, 245, 246 and 247.
+   - If it is not made up of sequences of one initial byte (0xxxxxxx,
+     110xxxxx, 1110xxxx or 11110xxx) followed by an appropriate number
+     of continuation bytes (10xxxxxx).
+     -# Initial bytes 0xxxxxxx represent ASCII chars and may not be
+        followed by a continuation byte.
+     -# Initial bytes 110xxxxx are followed by exactly one
+        continuation byte.
+     -# Initial bytes 1110xxxx are followed by exactly two continuation
+        bytes.
+     -# Initial bytes 11110xxx are followed by exactly three
+        continuation bytes.
+ (For reference: http://en.wikipedia.org/wiki/UTF-8)
+
      <nowiki>
 # try:
 #     hfst.HfstTokenizer.check_utf8_correctness('föö')
 # except hfst.exceptions.IncorrectUtf8CodingException as e:
 #     print('FAIL')
     </nowiki>
-#
-# This function is a static one.
+
+ This function is a static one.
 def check_utf8_correctness(input_string):
     pass
 
 
-# A compiler holding information contained in lexc style lexicons.
-# A single LexcCompiler can be extended by adding entries to it, but little
-# else can be done with it. It is sufficient to implement clone of lexc.
-#class LexcCompiler:
+## A compiler holding information contained in lexc style lexicons.
+ A single LexcCompiler can be extended by adding entries to it, but little
+ else can be done with it. It is sufficient to implement clone of lexc.
+class LexcCompiler:
 
   # Create a lexc compiler for unspecified transducer format.
-  #def __init__(self):
-  #    pass
+  def __init__(self):
+      pass
 
   # Create a lexc compiler with \a impl as transducer format.
-  #def __init__(self, impl):
-  #    pass
+  def __init__(self, impl):
+      pass
 
   # Create a lexc compiler with \a impl as transducer format.
-  #def __init__(self, impl, withFlags):
-  #    pass
+  def __init__(self, impl, withFlags):
+      pass
 
   # Compile lexc description from \a infile into current compiler.
-  #def parse(infile):
-  #    pass
+  def parse(infile):
+      pass
 
   # Compile lexc description from file @a filename into current compiler.
-  #def parse(filename):
-  #    pass
+  def parse(filename):
+      pass
 
   # Set verbosity options. When \a verbose is true, LexcCompiler will output the messages that Xerox lexc compiler does.
-  #def setVerbosity(verbose):
-  #    pass
+  def setVerbosity(verbose):
+      pass
 
   # todo
   #def isQuiet():
@@ -2267,48 +2267,48 @@ def check_utf8_correctness(input_string):
   #    pass
 
   # Add @a alphabet to multicharacter symbol set.
-  # These symbols may be used for regular expression ? for backends that do
-  # not support open alphabets.
-  #def addAlphabet(alphabet):
-  #    pass
+   These symbols may be used for regular expression ? for backends that do
+   not support open alphabets.
+  def addAlphabet(alphabet):
+      pass
 
-  # todo
-  #def addNoFlag(lexname):
-  #    pass
+   todo
+  def addNoFlag(lexname):
+      pass
 
   # Set current processing lexicon name to @a lexicon_name.
-  #def setCurrentLexiconName(lexicon_name):
-  #    pass
+  def setCurrentLexiconName(lexicon_name):
+      pass
 
   # Add entry defined by a @a entry to current lexicon, pointing to @a continuation weighing @a weight to current lexicon.
-  #def addStringEntry(entry, continuation, weight):
-  #    pass
+  def addStringEntry(entry, continuation, weight):
+      pass
 
   # Add entry defined by @a upper:@a lower, pointing to @a continuation weighing @a weight to current lexicon.
-  #def addStringPairEntry(upper, lower, continuation, weight):
-  #    pass
+  def addStringPairEntry(upper, lower, continuation, weight):
+      pass
 
   # Add entry defined by regular expression @a xre, pointing to @a continuation weighing @a weight to current lexicon.
-  #def addXreEntry(xre, continuation, weight):
-  #    pass
+  def addXreEntry(xre, continuation, weight):
+      pass
 
   # Add macro definition named @a name matching regular expression @a xre to known xerox regular expressions.
-  #def addXreDefinition(name, xre):
-  #    pass
+  def addXreDefinition(name, xre):
+      pass
 
   # Set start lexicon's name to @a lexicon_name.
-  #def setInitialLexiconName(lexicon_name):
-  #    pass
+  def setInitialLexiconName(lexicon_name):
+      pass
 
   # Create final usable version of current lexicons and entries.
   @return HfstTransducer pointer.
-  #def compileLexical():
-  #    pass
+  def compileLexical():
+      pass
 
   # Check that current morphotax is connected and print anomalies.
-  # Works like xerox lexc, for compatibility.
-  #def printConnectedness():
-  #    pass
+   Works like xerox lexc, for compatibility.
+  def printConnectedness():
+      pass
 
 ## A regular expression compiler.
 class XreCompiler:
@@ -2342,8 +2342,8 @@ class XreCompiler:
       pass
 
   ## Compile a transducer defined by @a xre.
-  # May return a pointer to @e empty transducer on non-fatal error.
-  # A None pointer is returned on fatal error, if abort is not called.
+   May return a pointer to @e empty transducer on non-fatal error.
+   A None pointer is returned on fatal error, if abort is not called.
   @return An HfstTransducer pointer.
   def compile(self, xre):
       pass
@@ -2403,18 +2403,18 @@ class PmatchContainer:
       pass
 
 # For example the transducer
-#
+
  <nowiki>
 # [[@U.FEATURE.FOO@ foo] | [@U.FEATURE.BAR@ bar]]  |  [[foo @U.FEATURE.FOO@] | [bar @U.FEATURE.BAR@]]
 </nowiki>
-#
-# will yield the paths <CODE>[foo foo]</CODE> and <CODE>[bar bar]</CODE>.
-# <CODE>[foo bar]</CODE> and <CODE>[bar foo]</CODE> are invalidated
-# by the flag diacritics so they will not be included in \a results.
+
+ will yield the paths <CODE>[foo foo]</CODE> and <CODE>[bar bar]</CODE>.
+ <CODE>[foo bar]</CODE> and <CODE>[bar foo]</CODE> are invalidated
+ by the flag diacritics so they will not be included in \a results.
 
 ## Whether symbol \a symbol is a flag diacritic.
-#
-# Flag diacritics are of the form
+
+ Flag diacritics are of the form
  <nowiki>
 @[PNDRCU][.][A-Z]+([.][A-Z]+)?@
 </nowiki>

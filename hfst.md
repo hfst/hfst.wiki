@@ -91,7 +91,7 @@ An example:
 @see <a href="Symbols.html">Symbols</a>
 EPSILON='@_EPSILON_SYMBOL_@'
 ## The string for unknown symbol.
-# An example:
+An example:
  <nowiki>
 # fsm = hfst.HfstBasicTransducer()
 # fsm.add_state(1)
@@ -105,7 +105,7 @@ EPSILON='@_EPSILON_SYMBOL_@'
 @see <a href="Symbols.html">Symbols</a>
 UNKNOWN='@_UNKNOWN_SYMBOL_@'
 ## The string for identity symbol.
-# An example:
+An example:
  <nowiki>
 # fsm = hfst.HfstBasicTransducer()
 # fsm.add_state(1)
@@ -354,7 +354,7 @@ def compile_xfst_file(filename, **kwargs):
 
 ## Compile pmatch expressions as defined in \a filename and return a tuple of transducers.
 #
-# An example:
+An example:
 #
 # If we have a file named streets.txt that contains:
 #
@@ -401,7 +401,7 @@ def start_xfst(**kwargs):
 ## Read AT&T input from the user and return a transducer.
 @return An HfstTransducer whose type is hfst.get_default_fst_type().
 # Read one AT&T line at a time from standard input and finally return an equivalent transducer.
-# An empty line signals the end of input.
+An empty line signals the end of input.
 def read_att_input():
     pass
 
@@ -442,7 +442,7 @@ def read_att_string(att):
 # epsilons.
 #
 #
-# An example:
+An example:
  <nowiki>
 # 0      1      foo      bar      0.3
 # 1      0.5
@@ -494,7 +494,7 @@ def read_att_transducer(f, epsilonstr=hfst.EPSILON):
 
 ## A class for reading input in AT&T text format and converting it into transducer(s).
 #
-# An example that reads AT&T input from file 'testfile.att' where epsilon is represented as "<eps>"
+An example that reads AT&T input from file 'testfile.att' where epsilon is represented as "<eps>"
 # and creates the corresponding transducers and prints them. If the input cannot be parsed, a message showing the
 # invalid line in AT&T input is printed and reading is stopped.
 #
@@ -519,7 +519,7 @@ def __init__(self, f, epsilonstr=EPSILON):
 @throws hfst.exceptions.EndOfStreamException
 def read(self):
     pass
-## An iterator to the reader.
+#An iterator to the reader.
 # Needed for 'for ... in' statement.
      <nowiki>
 # for transducer in att_reader:
@@ -555,7 +555,7 @@ def read_prolog_transducer(f):
 
 ## A class for reading input in prolog text format and converting it into transducer(s).
 #
-# An example that reads prolog input from file 'testfile.prolog'
+An example that reads prolog input from file 'testfile.prolog'
 # and creates the corresponding transducers and prints them. If the input cannot be parsed, a message showing the
 # invalid line in prolog input is printed and reading is stopped.
 #
@@ -579,7 +579,7 @@ def __init__(self, f):
 @throws hfst.exceptions.EndOfStreamException
 def read(self):
     pass
-## An iterator to the reader.
+#An iterator to the reader.
 # Needed for 'for ... in' statement.
      <nowiki>
 # for transducer in prolog_reader:
@@ -751,7 +751,7 @@ def add_state(self, state):
 ## The states of the transducer
 @return A tuple of state numbers.
 #
-# An example:
+An example:
      <nowiki>
 # for state in fsm.states():
 # for arc in fsm.transitions(state):
@@ -809,7 +809,7 @@ def add_transition(self, source, target, input, output, weight=0):
 @note Removing transitions during iteration (e.g. with #transitions) will invalidate the iteration. Iteration of states (e.g. with #states) is possible.
 @see #add_transition
 #
-# An example of allowing transition input and output symbols to be swapped with weight 0.5 and stay as they are with weight 0.3:
+An example of allowing transition input and output symbols to be swapped with weight 0.5 and stay as they are with weight 0.3:
 #
      <nowiki>
 # X = hfst.regex("a:A | b:B c:C")
@@ -1184,7 +1184,7 @@ def __init__(self):
 ## Create a deep copy of HfstTransducer \a another or a transducer equivalent to HfstBasicTransducer \a another.
 @param another An HfstTransducer or HfstBasicTransducer.
 #
-# An example:
+An example:
 #
      <nowiki>
 # tr1 = hfst.regex('foo bar foo')
@@ -1522,7 +1522,7 @@ def convert(self, type, options=''):
 # If several transducers are written in the same file, they must be separated by a line of two consecutive hyphens "--", so that
 # they will be read correctly by hfst.read_att.
 #
-# An example:
+An example:
      <nowiki>
 # tr1 = hfst.regex('[foo:bar baz:0 " "]::0.3')
 # tr2 = hfst.empty_fst()
@@ -1637,7 +1637,7 @@ def set_final_weights(self, weight):
 #
 # If the HfstTransducer is of unweighted type (#hfst.ImplementationType.SFST_TYPE or #hfst.ImplementationType.FOMA_TYPE), nothing is done.
 #
-# An example:
+An example:
      <nowiki>
 # >>> import hfst
 # >>> tr = hfst.regex('[a::1 a:b::0.3 (b::0)]::0.7;')
@@ -1659,7 +1659,7 @@ def push_weights_to_start(self):
 #
 # If the HfstTransducer is of unweighted type (#hfst.ImplementationType.SFST_TYPE or #hfst.ImplementationType.FOMA_TYPE), nothing is done.
 #
-# An example:
+An example:
      <nowiki>
 # >>> import hfst
 # >>> tr = hfst.regex('[a::1 a:b::0.3 (b::0)]::0.7;')
@@ -1731,7 +1731,7 @@ def remove_optimization(self):
 #
 @pre The transducer must be acyclic, if both \a max_number and \a max_cycles have unlimited values. Else a hfst.exceptions.TransducerIsCyclicException will be thrown.
 #
-# An example:
+An example:
 #
      <nowiki>
 # >>> tr = hfst.regex('a:b+ (a:c+)')
@@ -1894,7 +1894,7 @@ def has_flag_diacritics(self):
 
 ##  A stream for reading HFST binary transducers.
 #
-# An example:
+An example:
  <nowiki>
 # istr = hfst.HfstInputStream('testfile1.hfst')
 # transducers = []
@@ -2443,26 +2443,26 @@ class ImplementationType:
     ERROR_TYPE = libhfst.ERROR_TYPE
 
 
-#@page Symbols.html Symbols in HFST
-#
-# A transducer maps strings into strings.Strings are tokenized (i.e. divided) into symbols. Each transition
-# in a transducer has an input and output symbol. If the input symbol of a transition
-# matches a symbol of an input string, it is consumed and an output symbol equal to the output symbol
-# of the transition is produced.
-#
-# There are some special symbols: the epsilon, unknown and identity.
-# Epsilon on input side consumes no symbol, epsilon on output side produces no symbol.
-# The unknown on input side matches any symbol, the unknown on output side produces any symbol.
-# If unknown is on both sides of a transition, it matches any symbol and produces any symbol other than the one that was matched on the input side.
-# The identity matches any symbol and produces the same symbol. It must always occur on both sides of a transition.
-# There is also a class of special symbols, called flag diacritics. They are of form
+@page Symbols.html Symbols in HFST
+
+A transducer maps strings into strings.Strings are tokenized (i.e. divided) into symbols. Each transition
+in a transducer has an input and output symbol. If the input symbol of a transition
+matches a symbol of an input string, it is consumed and an output symbol equal to the output symbol
+of the transition is produced.
+
+There are some special symbols: the epsilon, unknown and identity.
+Epsilon on input side consumes no symbol, epsilon on output side produces no symbol.
+The unknown on input side matches any symbol, the unknown on output side produces any symbol.
+If unknown is on both sides of a transition, it matches any symbol and produces any symbol other than the one that was matched on the input side.
+The identity matches any symbol and produces the same symbol. It must always occur on both sides of a transition.
+There is also a class of special symbols, called flag diacritics. They are of form
  <nowiki>
-@[PNDRCU][.][A-Z]+([.][A-Z]+)?@
+    @[PNDRCU][.][A-Z]+([.][A-Z]+)?@
 </nowiki>
-#
-# The internal string representation for epsilon is "@_EPSILON_SYMBOL_@" (hfst.EPSILON), for unknown "@_UNKNOWN_SYMBOL_@" (hfst.UNKNOWN) and for identity "@_IDENTITY_SYMBOL_@" (hfst.IDENTITY).
-# These strings are used when referring to those symbols in individual transitions, e.g.
-#
+
+The internal string representation for epsilon is "@_EPSILON_SYMBOL_@" (hfst.EPSILON), for unknown "@_UNKNOWN_SYMBOL_@" (hfst.UNKNOWN) and for identity "@_IDENTITY_SYMBOL_@" (hfst.IDENTITY).
+These strings are used when referring to those symbols in individual transitions, e.g.
+
  <nowiki>
 # fsm = hfst.HfstBasicTransducer()
 # fsm.add_state(1)
@@ -2471,23 +2471,23 @@ class ImplementationType:
 # fsm.add_transition(0, 1, hfst.EPSILON, hfst.UNKNOWN)
 # fsm.add_transition(1, 2, hfst.IDENTITY, hfst.IDENTITY)
 </nowiki>
-#
-# or reading and printing transitions in AT&& format:
-#
+
+or reading and printing transitions in AT&& format:
+
  <nowiki>
 # 0 1 @_EPSILON_SYMBOL@ @_UNKNOWN_SYMBOL_@ 0.0
 # 1 2 @_IDENTITY_SYMBOL@ @_IDENTITY_SYMBOL_@ 0.0
 # 2 0.5
 </nowiki>
-#
-# There is also a shorter string for epsilon in AT&T format, "@0@".
-#
-# The syntax of regular expressions follows the Xerox formalism,
-# where the following symbols are used instead: "0" for epsilon, and "?" for unknown and identity.
-# On either side of a transition, "?" means the unknown. As a single symbol, "?" means identity-to-identity transition.
-# On both sides of a transition "?" means the combination of unknown-to-unknown AND identity-to-identity transitions.
-# If unknown-to-unknown transition is needed, it can be given as the subtraction [?:? - ?]. Some examples:
-#
+
+There is also a shorter string for epsilon in AT&T format, "@0@".
+
+The syntax of regular expressions follows the Xerox formalism,
+where the following symbols are used instead: "0" for epsilon, and "?" for unknown and identity.
+On either side of a transition, "?" means the unknown. As a single symbol, "?" means identity-to-identity transition.
+On both sides of a transition "?" means the combination of unknown-to-unknown AND identity-to-identity transitions.
+If unknown-to-unknown transition is needed, it can be given as the subtraction [?:? - ?]. Some examples:
+
  <nowiki>
 # hfst.regex('0:foo')   # epsilon to "foo"
 # hfst.regex('0:foo')   # "foo" to epsilon
@@ -2497,23 +2497,23 @@ class ImplementationType:
 # hfst.regex('?')       # any symbol to the same symbol
 # hfst.regex('?:? - ?') # any symbol to any other symbol
 </nowiki>
-#
-# Note that unknowns and identities are expanded with the symbols that the expression becomes aware of during its compilation:
-#
+
+Note that unknowns and identities are expanded with the symbols that the expression becomes aware of during its compilation:
+
  <nowiki>
 # hfst.regex('?')          # equal to [?]
 # hfst.regex('? foo')      # equal to [[?|foo] foo]
 # hfst.regex('? foo bar:?')# equal to [[?|foo|bar] foo [bar:?|bar:bar|bar:foo]]
 </nowiki>
-#
-# In lookup, the epsilon is printed as empty string and unknowns and identities as those symbols that they are matched with:
+
+In lookup, the epsilon is printed as empty string and unknowns and identities as those symbols that they are matched with:
  <nowiki>
 # >>> tr = hfst.regex('foo:0 bar:? ?')
 # >>> print(tr.lookup('foobara'))
 # (('bara', 0.0), ('fooa', 0.0))
 </nowiki>
 #
-# In extract_paths, epsilon, unknown and identity are printed as such:
+In extract_paths, epsilon, unknown and identity are printed as such:
  <nowiki>
 # >>> tr = hfst.regex('foo:0 bar:? ?')
 # >>> print(tr.extract_paths())
@@ -2523,14 +2523,14 @@ class ImplementationType:
 </nowiki>
 
 
-#@page QuickStart.html Quick Start to HFST
-#
-# \section using_hfst Using HFST in your own code
-#
-# After <a href="https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstPython">installing</a> HFST on your computer, start python and execute <code>import hfst</code>.
-#
-# For example, the following simple program
-#
+@page QuickStart.html Quick Start to HFST
+
+\section using_hfst Using HFST in your own code
+
+After <a href="https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstPython">installing</a> HFST on your computer, start python and execute <code>import hfst</code>.
+
+For example, the following simple program
+
  <nowiki>
 # import hfst
 #
@@ -2539,45 +2539,45 @@ class ImplementationType:
 # tr1.compose(tr2)
 # print(tr1)
 </nowiki>
-#
-# should print to standard output the following text when run:
-#
+
+should print to standard output the following text when run:
+
  <nowiki>
 # 0      1     foo    baz    0
 # 1      0
 </nowiki>
-#
-# <BR>
-#
-# \section hfst_structure Structure of the API
-#
-# The HFST API is located in a package 'hfst' that includes the following classes:
-#
-#    - #hfst.HfstTransducer: A class for creating transducers and performing operations on them.
-#
-#    - #hfst.HfstInputStream and #hfst.HfstOutputStream: Classes for writing and reading binary transducers.
-#
-#    - #hfst.HfstBasicTransducer: A class for creating transducers from scratch and iterating through their states and transitions.
-#
-#    - #hfst.HfstTokenizer: A class used in creating transducers from UTF-8 strings.
-#
-# There are also functions in package 'hfst' that are not part of any class. For example #hfst.fst
-#
-# There are also the following submodules:
-#
-#    - #hfst.exceptions: #hfst.exceptions.HfstException and its subclasses that are used to handle exceptional situations and errors
-#
-#    - #hfst.xerox_rules: Functions for creating transducers that implement Xerox-type replace rules
-#
-#    - #hfst.sfst_rules: Functions for creating transducers that implement various two-level rules
-#
-# <BR>
-#
-# \section hfst_examples Examples of HFST functionalities
-#
-# An example of creating a simple transducer from scratch and converting between transducer formats and testing
-# transducer properties and handling exceptions:
-#
+
+<BR>
+
+\section hfst_structure Structure of the API
+
+The HFST API is located in a package 'hfst' that includes the following classes:
+
+   - hfst.HfstTransducer: A class for creating transducers and performing operations on them.
+
+   - hfst.HfstInputStream and hfst.HfstOutputStream: Classes for writing and reading binary transducers.
+
+   - hfst.HfstBasicTransducer: A class for creating transducers from scratch and iterating through their states and transitions.
+
+   - hfst.HfstTokenizer: A class used in creating transducers from UTF-8 strings.
+
+There are also functions in package 'hfst' that are not part of any class. For example hfst.fst
+
+There are also the following submodules:
+
+   - hfst.exceptions: hfst.exceptions.HfstException and its subclasses that are used to handle exceptional situations and errors
+
+   - hfst.xerox_rules: Functions for creating transducers that implement Xerox-type replace rules
+
+   - hfst.sfst_rules: Functions for creating transducers that implement various two-level rules
+
+ <BR>
+
+\section hfst_examples Examples of HFST functionalities
+
+An example of creating a simple transducer from scratch and converting between transducer formats and testing
+transducer properties and handling exceptions:
+
  <nowiki>
 # import hfst
 # # Create as HFST basic transducer [a:b] with transition weight 0.3 and final weight 0.5.
@@ -2605,10 +2605,10 @@ class ImplementationType:
 #     print("TEST FAILED: An exception was thrown.")
 #     exit(1)
 </nowiki>
-#
-#
-# An example of creating transducers from strings, applying rules to them and printing the string pairs recognized by the resulting transducer.
-#
+
+
+An example of creating transducers from strings, applying rules to them and printing the string pairs recognized by the resulting transducer.
+
  <nowiki>
 # import hfst
 # hfst.set_default_fst_type(hfst.ImplementationType.FOMA_TYPE) # we use foma implementation as there are no weights involved
@@ -2645,9 +2645,9 @@ class ImplementationType:
 #     for output in outputs:
 #         print('  %s\t%f' % (output[0], output[1]))
 </nowiki>
-#
-# The output:
-#
+
+The output:
+
  <nowiki>
 # foobarfoo:
 #   foobarfoo     0.000000
@@ -2655,25 +2655,23 @@ class ImplementationType:
 # foobarbaz:
 #   foobarbaz     0.000000
 </nowiki>
-#
-# <BR>
 
-#page HfstWithSFSTOpenFstAndFoma.html Using HFST with SFST, OpenFst and foma
-#
-# A binary HfstTransducer consists of an HFST header (more on HFST headers on the
-# <a href="https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstTransducerHeader">
-# wiki pages</a>) and the transducer of the backend implementation.
-# If you want to write backend transducers as such, you can specify it with
-# the <i>hfst_format</i> keyword argument of HfstOutputStream constructor:
-#
+page HfstWithSFSTOpenFstAndFoma.html Using HFST with SFST, OpenFst and foma
+
+A binary HfstTransducer consists of an HFST header (more on HFST headers on the
+<a href="https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstTransducerHeader">
+wiki pages</a>) and the transducer of the backend implementation.
+If you want to write backend transducers as such, you can specify it with
+the <i>hfst_format</i> keyword argument of HfstOutputStream constructor:
+
  <nowiki>
-#    HfstOutputStream(hfst_format=True)
+    HfstOutputStream(hfst_format=True)
 </nowiki>
-#
-# The following piece of code will write a native OpenFst transducer
-# with tropical weights to standard output:
-#
-# test.py:
+
+The following piece of code will write a native OpenFst transducer
+with tropical weights to standard output:
+
+test.py:
  <nowiki>
 # import hfst
 # ab = hfst.regex('a:b::2.8')
@@ -2682,36 +2680,40 @@ class ImplementationType:
 # out.flush()
 # out.close()
 </nowiki>
-#
-# run on command line (fstprint is native OpenFst tool):
+
+run on command line (fstprint is native OpenFst tool):
  <nowiki>
 # python test.py > ab.fst
 # fstprint ab.fst
 </nowiki>
-#
-# output:
+
+output:
  <nowiki>
 # 0       1       a       b       2.79980469
 # 1
 </nowiki>
-#
-# An hfst.HfstInputStream can also read backend transducers that do not have an HFST header.
-# If we have the following files
-#
-# symbols.txt:
+
+An hfst.HfstInputStream can also read backend transducers that do not have an HFST header.
+If we have the following files
+
+
+symbols.txt:
+
  <nowiki>
 # EPSILON 0
 # a 1
 # b 2
 </nowiki>
-#
-# ab.txt:
+
+ab.txt:
+
  <nowiki>
 # 0 1 a b 0.5
 # 1 0.3
 </nowiki>
-#
-# test.py:
+
+test.py:
+
  <nowiki>
 # import hfst
 # istr = hfst.HfstInputStream()
@@ -2721,45 +2723,45 @@ class ImplementationType:
 #     print(tr)
 # istr.close()
 </nowiki>
-#
-# the commands
-#
+
+the commands
+
  <nowiki>
 # cat ab.txt | fstcompile --isymbols=symbols.txt --osymbols=symbols.txt --keep_isymbols --keep_osymbols | python test.py
 </nowiki>
-#
-# will compile a native OpenFst transducer (fstcompile is a native OpenFst tool), read it with HFST tools and print it to standard output in AT&T text format:
-#
+
+will compile a native OpenFst transducer (fstcompile is a native OpenFst tool), read it with HFST tools and print it to standard output in AT&T text format:
+
  <nowiki>
 # Read transducer:
 # 0       1       a       b       0.500000
 # 1       0.300000
 #
 </nowiki>
-#
-# For more information on HFST transducer formats and conversions, see the
-# <a href="https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstTransducerFormats">
-# wiki pages</a>.
-#
-#
-#
-# <H3>An issue with foma</H3>
-#
-# Foma writes its binary transducers in gzipped format using the gz tools.
-# However, we experienced problems when trying to write to standard output or
-# read from standard input with gz tools (foma tools do not write to or read
-# from standard streams). So we choose to write, and accordingly read,
-# foma transducers unzipped when writing or reading binary HfstTransducers
-# of hfst.ImplementationType.FOMA_TYPE. As a result, when we write an HfstTransducer of FOMA_TYPE
-# in its plain backend format, the user must zip it themselves before it
-# can be used by foma tools. (update: at least the newest releases of foma
-# are able to read also unzipped transducers.) Similarily, a foma transducer must be unzipped
-# before it can be read by HFST tools.
-#
-# Suppose we have written a FOMA_TYPE HfstTransducer and want to use it with
-# foma tools. First we write it, in its plain backend format, to file 'ab.foma'
-# with the following piece of code:
-#
+
+For more information on HFST transducer formats and conversions, see the
+<a href="https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstTransducerFormats">
+wiki pages</a>.
+
+
+
+<H3>An issue with foma</H3>
+
+Foma writes its binary transducers in gzipped format using the gz tools.
+However, we experienced problems when trying to write to standard output or
+read from standard input with gz tools (foma tools do not write to or read
+from standard streams). So we choose to write, and accordingly read,
+foma transducers unzipped when writing or reading binary HfstTransducers
+of hfst.ImplementationType.FOMA_TYPE. As a result, when we write an HfstTransducer of FOMA_TYPE
+in its plain backend format, the user must zip it themselves before it
+can be used by foma tools. (update: at least the newest releases of foma
+are able to read also unzipped transducers.) Similarily, a foma transducer must be unzipped
+before it can be read by HFST tools.
+
+Suppose we have written a FOMA_TYPE HfstTransducer and want to use it with
+foma tools. First we write it, in its plain backend format, to file 'ab.foma'
+with the following piece of code:
+
  <nowiki>
 # import hfst
 # hfst.set_default_fst_type(hfst.ImplementationType.FOMA_TYPE)
@@ -2769,44 +2771,44 @@ class ImplementationType:
 # out.flush()
 # out.close()
 </nowiki>
-#
-# The command
-#
+
+The command
+
  <nowiki>
 # gzip ab.foma
 </nowiki>
-#
-# will create a file 'ab.foma.gz' that can be used by (older) foma tools.
-#
-# The same with command line tools:
-#
+
+will create a file 'ab.foma.gz' that can be used by (older) foma tools.
+
+The same with command line tools:
+
  <nowiki>
 #    echo 'a:b' | hfst-strings2fst -f foma > ab.hfst
 #    hfst-fst2fst --use-backend-format -f foma > ab.foma
 #    gzip ab.foma
 </nowiki>
-#
-# An example of the opposite case follows. Suppose we have a foma transducer
-# 'transducer.foma' and want to read it inside an HFST program.
-# The name of the file must be appended a .gz extension so that the program
-# 'gunzip' knows it is a zipped file. The commands
-#
+
+An example of the opposite case follows. Suppose we have a foma transducer
+'transducer.foma' and want to read it inside an HFST program.
+The name of the file must be appended a .gz extension so that the program
+'gunzip' knows it is a zipped file. The commands
+
  <nowiki>
 # mv transducer.foma transducer.foma.gz
 # gunzip transducer.foma.gz
 </nowiki>
-#
-# overwrite the original file 'transducer.foma' with an unzipped version of the
-# same file. Now the file can be used by HFST:
-#
+
+overwrite the original file 'transducer.foma' with an unzipped version of the
+same file. Now the file can be used by HFST:
+
  <nowiki>
 # instr = hfst.HfstInputStream('transducer.foma')
 # tr = instr.read()
 # instr.close()
 </nowiki>
-#
-# The same with command line tools:
-#
+
+The same with command line tools:
+
  <nowiki>
 #    mv transducer.foma transducer.foma.gz
 #    gunzip transducer.foma.gz

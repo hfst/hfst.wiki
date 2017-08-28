@@ -1,7 +1,4 @@
-## @package hfst
-    HFST API for Python
-
-## @mainpage
+## Package 'hfst'
 
 HFST - The Helsinki Finite-State Transducer technology is intended for creating and manipulating weighted or unweighted synchronic transducers implementing regular relations.
 UTF-8 is chosen as the character encoding used in HFST software. Currently, HFST has been implemented using the
@@ -26,39 +23,29 @@ For a quick start to the HFST interface with examples, see <a href="QuickStart.h
 
 The examples given in this documentation use <a href="http://www.fsmbook.com/">Xerox transducer notation</a>.
 
-<br>
+## Features
 
-\section features Features
-
-  - Create transducers and apply \link hfst.HfstTransducer operations\endlink on them
-
-  - Create transducers \link hfst.HfstBasicTransducer from scratch\endlink
-
-  - \link hfst.HfstBasicTransducer.states Iterate\endlink through a transducer's states and transitions
-
-  - Create transducers by \link hfst.HfstTokenizer tokenizing\endlink UTF-8 strings with multicharacter symbols
-
-  - Apply \link hfst.xerox_rules.replace replace\endlink, \link hfst.sfst_rules.two_level_if two-level\endlink, restriction and coercion rules
+  * Create transducers and apply \link hfst.HfstTransducer operations\endlink on them
+  * Create transducers \link hfst.HfstBasicTransducer from scratch\endlink
+  * \link hfst.HfstBasicTransducer.states Iterate\endlink through a transducer's states and transitions
+  * Create transducers by \link hfst.HfstTokenizer tokenizing\endlink UTF-8 strings with multicharacter symbols
+  * Apply \link hfst.xerox_rules.replace replace\endlink, \link hfst.sfst_rules.two_level_if two-level\endlink, restriction and coercion rules
 
 
-\section tutorial Tutorial
+## Tutorial
 
-  - A <a href="QuickStart.html">quick start</a> to the HFST interface with examples
+  * A <a href="QuickStart.html">quick start</a> to the HFST interface with examples
+  * <a href="HfstWithSFSTOpenFstAndFoma.html">Using HFST</a> with SFST, OpenFst and foma
 
-  - <a href="HfstWithSFSTOpenFstAndFoma.html">Using HFST</a> with SFST, OpenFst and foma
+## Download
 
-\section download_hfst Download
+  * <a href="https://pypi.python.org/pypi/hfst">Download and install</a> HFST Python API
 
-  - <a href="https://pypi.python.org/pypi/hfst">Download and install</a> HFST Python API
+## Links
 
+  * <a href="https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstHome">Documentation</a> for the HFST project
+  * Documentation for releases <a href="https://hfst.github.io/python/next_release/index.html">3.12.2 (upcoming)</a>, <a href="https://hfst.github.io/python/3.12.1/index.html">3.12.1</a>, <a href="https://hfst.github.io/python/3.12.0/index.html">3.12.0</a> and <a href="https://hfst.github.io/python/3.11.0/index.html">3.11.0</a>.
 
-\section links Links
-
-  - <a href="https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstHome">Documentation</a> for the HFST project
-
-  - Documentation for releases <a href="https://hfst.github.io/python/next_release/index.html">3.12.2 (upcoming)</a>, <a href="https://hfst.github.io/python/3.12.1/index.html">3.12.1</a>, <a href="https://hfst.github.io/python/3.12.0/index.html">3.12.0</a> and <a href="https://hfst.github.io/python/3.11.0/index.html">3.11.0</a>.
-
-  <br>
 
 ## Set the default implementation type.
 @param impl An hfst.ImplementationType.

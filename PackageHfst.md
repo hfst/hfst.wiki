@@ -1,49 +1,48 @@
 # Package hfst
 
-HFST - The Helsinki Finite-State Transducer technology is intended for creating and manipulating weighted or unweighted synchronic transducers implementing regular relations.
-UTF-8 is chosen as the character encoding used in HFST software. Currently, HFST has been implemented using the
-[SFST](http://www.ims.uni-stuttgart.de/projekte/gramotron/SOFTWARE/SFST.html),
-[OpenFst](http://www.openfst.org) and
-[foma](http://code.google.com/p/foma/) software libraries.
-Other versions may be added in some future release. SFST and foma implementations are unweighted and OpenFst implementation is weighted.
+...
 
-Part of HFST interface has been implemented for HFST's own two transducer formats, HfstBasicTransducer and optimized lookup format.
-The previous is useful for accessing individual states and transitions of a transducer, converting between transducer formats and storing transducers in an implementation-independent format.
-The latter is used for fast lookup of strings in a transducer.
+## List of contents of package hfst
 
-All back-end implementations - SFST, OpenFst and foma - work according to the same interface, so it is possible to compile the same piece of code using different back-end libraries.
-There are some differences related to weights, as only OpenFst supports them.
-
-HFST is written in C++, but there is a Python interface available which is documented on these pages.
-The Python API is basically a wrapper around the C++ API with some additional code and modifications.
-The C++ API has developed around the HFST command line tools, but the Python version is intended to be used as such and has been designed to be more user-friendly.
-
-
-For a quick start to the HFST interface with examples, see [[here|QuickStart]]
-
-The examples given in this documentation use [[Xerox transducer notation|Xerox]]
-
-## Features
-
-  * Create transducers and apply [[hfst.HfstTransducer operations]] on them
-  * Create transducers [[hfst.HfstBasicTransducer from scratch]]
-  * [[hfst.HfstBasicTransducer.states Iterate]] through a transducer's states and transitions
-  * Create transducers by [[hfst.HfstTokenizer tokenizing]] UTF-8 strings with multicharacter symbols
-  * Apply [[hfst.xerox_rules.replace replace]], [[hfst.sfst_rules.two_level_if two-level]], restriction and coercion rules
-
-
-## Tutorial
-
-  * A [[quick start|QuickStart]] to the HFST interface with examples
-  * [[Using HFST|HfstWithSFSTOpenFstAndFoma]] with SFST, OpenFst and foma
-
-## Download
-
-  * [Download and install](https://pypi.python.org/pypi/hfst) HFST Python API
-
-## Links
-
-  * Documentation for releases [3.12.2](https://hfst.github.io/python/next_release/index.html) (upcoming)</a>, [3.12.1](https://hfst.github.io/python/3.12.1/index.html), [3.12.0](https://hfst.github.io/python/3.12.0/index.html) and [3.11.0](https://hfst.github.io/python/3.11.0/index.html).
+| Item | Description |
+| ------------- | ----------- |
+| class AttReader | A class for reading input in AT&T text format and converting it into transducer(s). |
+| class PrologReader | A class for reading input in prolog text format and converting it into transducer(s). |
+| class HfstBasicTransducer | A simple transducer class with tropical weights. |
+| class HfstBasicTransition | A transition class that consists of a target state, input and output symbols and a a tropical weight. |
+| class HfstTransducer | A synchronous finite-state transducer. |
+| class HfstInputStream | A stream for reading HFST binary transducers. |
+| class HfstOutputStream | A stream for writing HFST binary transducers. |
+| class MultiCharSymbolTrie | ???
+| class HfstTokenizer | A tokenizer for creating transducers from UTF-8 strings. |
+| class LexcCompiler | A compiler holding information contained in lexc style lexicons. |
+| class XreCompiler | A regular expression compiler. |
+| class PmatchContainer | A class for performing pattern matching. |
+| class ImplementationType | Back-end implementations. |
+| set_default_fst_type(impl) | Set default transducer implementation type. |
+| get_default_fst_type() | Get default transducer implementation type. |
+| fst_type_to_string(type) | Get a string representation of transducer implementation type \a type. |
+| EPSILON='@_EPSILON_SYMBOL_@' | The string for epsilon symbol. |
+| UNKNOWN='@_UNKNOWN_SYMBOL_@' | The string for unknown symbol. |
+| IDENTITY='@_IDENTITY_SYMBOL_@' | The string for identity symbol. |
+| fst(arg) | Get a transducer that recognizes one or more paths. |
+| fst_to_fsa(fst, separator='') | Get a transducer (automaton) where each transition symbol pair isymbol:osymbol of \a fst is replaced with a transition isymbolosymbol:isymbolosymbol, adding \a separat\
+or between isymbol and osymbol. |
+| fsa_to_fst(fsa, separator='') | Get a transducer where each transition isymbolSosymbol:isymbolSosymbol of \a fsa is replaced a transition isymbol:osymbol, if \a separator is S. |
+| tokenized_fst(arg, weight=0) | Get a transducer that recognizes the concatenation of symbols or symbol pairs in \a arg. |
+| empty_fst() | Get an empty transducer. |
+| epsilon_fst(weight=0) | Get an epsilon transducer. |
+| regex(regexp, **kwargs) | Get a transducer as defined by regular expression \a regexp. |
+| compile_sfst_file(filename, **kwargs) | Compile sfst file \a filename into a transducer. |
+| compile_lexc_file(filename, **kwargs) | Compile lexc file \a filename into a transducer. |
+| compile_xfst_file(filename, **kwargs) | Compile (is 'run' a better term?) xfst file \a filename.
+| compile_pmatch_file(filename) | Compile pmatch expressions as defined in \a filename and return a tuple of transducers. |
+| compile_twolc_file(inputfilename, outputfilename, **kwargs) | Compile twolc file \a inputfilename and store the result to file \a outputfilename. |
+| compile_pmatch_expression(expr) | Compile a pmatch expression into a tuple of transducers. |
+| start_xfst(**kwargs) | Start interactive xfst compiler. |
+| read_att_input() | Read AT&T input from the user and return a transducer. |
+| read_att_string(att) | Read a multiline string \a att and return a transducer. |
+| read_att_transducer(f, epsilonstr=hfst.EPSILON) | Read next transducer from AT&T file pointed by \a f. \a epsilonstr defines the symbol used for epsilon in the file. |
 
 
 ### set_default_fst_type(impl)
@@ -113,6 +112,7 @@ An example:
 @note In regular expressions, "?" on either or both sides of a transition is used for the unknown symbol.
 @see <a href="Symbols.html">Symbols</a>
 
+---
 
 ## `IDENTITY='@_IDENTITY_SYMBOL_@'`
 
@@ -576,4 +576,3 @@ in \a ifile.
 @throws StreamIsClosedException
 @throws EndOfStreamException
 @see #write_att
-

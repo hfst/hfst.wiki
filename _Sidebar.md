@@ -10,6 +10,8 @@
 
 [[Using weights|Weights]]
 
+[[Xerox regexp syntax|Regular-Expression-Operators]]
+
 ## Tutorials
 
 [[A quick start to command line tools|Quick-Start-to-Tools]]

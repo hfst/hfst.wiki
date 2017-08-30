@@ -90,7 +90,7 @@ However, we experienced problems when trying to write to standard output or
 read from standard input with gz tools (foma tools do not write to or read
 from standard streams). So we choose to write, and accordingly read,
 foma transducers unzipped when writing or reading binary HfstTransducers
-of hfst.ImplementationType.FOMA_TYPE. As a result, when we write an HfstTransducer of FOMA_TYPE
+of FOMA_TYPE. As a result, when we write an HfstTransducer of FOMA_TYPE
 in its plain backend format, the user must zip it themselves before it
 can be used by foma tools. (update: at least the newest releases of foma
 are able to read also unzipped transducers.) Similarily, a foma transducer must be unzipped
@@ -102,13 +102,9 @@ with the following piece of code:
 
  <nowiki>
     
-    import hfst
-    hfst.set_default_fst_type(hfst.ImplementationType.FOMA_TYPE)
-    ab = libfst.regex('a:b')
-    out = hfst.HfstOutputStream(hfst_format=False)
-    out.write(ab)
-    out.flush()
-    out.close()
+    echo 'a:b' | \
+    hfst-regexp2fst --format foma | \
+    hfst-fst2fst --format foma --use-backend-format > a2b.foma
     
 </nowiki>
 
@@ -121,16 +117,6 @@ The command
 </nowiki>
 
 will create a file 'ab.foma.gz' that can be used by (older) foma tools.
-
-The same with command line tools:
-
- <nowiki>
-    
-       echo 'a:b' | hfst-strings2fst -f foma > ab.hfst
-       hfst-fst2fst --use-backend-format -f foma > ab.foma
-       gzip ab.foma
-    
-</nowiki>
 
 An example of the opposite case follows. Suppose we have a foma transducer
 'transducer.foma' and want to read it inside an HFST program.
@@ -148,19 +134,7 @@ overwrite the original file 'transducer.foma' with an unzipped version of the
 same file. Now the file can be used by HFST:
 
  <nowiki>
-    
-    instr = hfst.HfstInputStream('transducer.foma')
-    tr = instr.read()
-    instr.close()
-    
-</nowiki>
-
-The same with command line tools:
-
- <nowiki>
-    
-       mv transducer.foma transducer.foma.gz
-       gunzip transducer.foma.gz
-       hfst-sometool transducer.foma
+     
+    hfst-sometool transducer.foma
     
 </nowiki>

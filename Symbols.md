@@ -73,26 +73,33 @@ Note that unknowns and identities are expanded with the symbols that the express
     
 </nowiki>
 
-In hfst-lookup, the epsilon is printed as empty string and unknowns and identities as those symbols that they are matched with:
+In hfst-lookup, the epsilon is printed as empty string and unknowns and identities as such and as those symbols that they are matched with:
 
  <nowiki>
     
-    >>> cat 'foo:0 bar:? ?' | hfst-regexp2fst > regexp.hfst
-    >>> cat 'foobara' | hfst-lookup regexp.hfst
-    bara     0.0
-    fooa     0.0
+    >>> echo 'foo:0 bar:? ?' | hfst-regexp2fst > regexp.hfst
+    >>> echo 'foobara' | hfst-lookup regexp.hfst
+    foobara       @_UNKNOWN_SYMBOL_@a     0,000000
+    foobara bara    0,000000
+    foobara fooa    0,000000
     
 </nowiki>
 
-In hfst-fst2strings, epsilon, unknown and identity are printed as such:
+The same goes for hfst-fst2strings:
 
  <nowiki>
     
-    >>> cat 'foo:0 bar:? ?' | hfst-regexp2fst > regexp.hfst
-    >>> hfst-strings2fst hfst-regexp2fst
-    {'foobar@_IDENTITY_SYMBOL_@': [('@_EPSILON_SYMBOL_@@_UNKNOWN_SYMBOL_@@_IDENTITY_SYMBOL_@', 0.0), ('@_EPSILON_SYMBOL_@bar@_IDENTITY_SYMBOL_@', 0.0), ('@_EPSILON_SYMBOL_@foo@_IDENTITY_SYMBOL_@', 0.0)],
-     'foobarfoo': [('@_EPSILON_SYMBOL_@@_UNKNOWN_SYMBOL_@foo', 0.0), ('@_EPSILON_SYMBOL_@barfoo', 0.0), ('@_EPSILON_SYMBOL_@foofoo', 0.0)],
-     'foobarbar': [('@_EPSILON_SYMBOL_@@_UNKNOWN_SYMBOL_@bar', 0.0), ('@_EPSILON_SYMBOL_@barbar', 0.0), ('@_EPSILON_SYMBOL_@foobar', 0.0)]}
+    >>> echo 'foo:0 bar:? ?' | hfst-regexp2fst > regexp.hfst
+    >>> hfst-strings2fst regexp.hfst
+    foobarbar:foobar
+    foobarfoo:foofoo
+    foobar@_IDENTITY_SYMBOL_@:foo@_IDENTITY_SYMBOL_@
+    foobarbar:@_UNKNOWN_SYMBOL_@bar
+    foobarfoo:@_UNKNOWN_SYMBOL_@foo
+    foobar@_IDENTITY_SYMBOL_@:@_UNKNOWN_SYMBOL_@@_IDENTITY_SYMBOL_@
+    foobarbar:barbar
+    foobarfoo:barfoo
+    foobar@_IDENTITY_SYMBOL_@:bar@_IDENTITY_SYMBOL_@
     
 </nowiki>
 

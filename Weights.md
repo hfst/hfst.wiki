@@ -7,11 +7,12 @@
 
 From end-user perspective, weight tells how probable a word or its analysis is. The weight can be thought as a penalty, i.e. words/analyses with a bigger weight are less probable. Accordingly, when there are several analyses for a word, they are printed in ascending order so that the most probable ones come first. It is possible to weight lexemes or grammatical rules, making it easier to disambiguate among several possible analyses for a given word. Of course weights can also be used in generating word forms.
 
-For weights, we use the tropical semiring. When there are several paths or transitions that only differ by their weight, the tropical semiring chooses the one with the lowest weight. All HFST command line tools and functions by default support weights. If weights are not specified anywhere, the tools/functions just operate with zero weights. There are three back-end implementation formats available for almost all HFST tools/functions: sfst, openfst-tropical and foma, openfst-tropical being the weighted one and used by default.
+For weights, we use the tropical semiring. When there are several paths or transitions that only differ by their weight, the tropical semiring chooses the one with the lowest weight. All HFST command line tools by default support weights. If weights are not specified anywhere, the tools just operate with zero weights. There are three back-end implementation formats available for almost all HFST tools: sfst, openfst-tropical and foma, openfst-tropical being the weighted one and used by default.
 
 ## Using weights in regular expressions
 
-Weights can be specified in regular expressions when using command line tools [[hfst-regexp2fst|HfstRegexp2Fst]] and [[hfst-xfst|HfstXfst]] as well as function `hfst.regexp` of [[python API|Python-API]]. The mechanism for adding weights is the `::` operator which can be used for assigning weights to individual transitions or to any regular expression in brackets, i.e.
+Weights can be specified in regular expressions when using command line tools [[hfst-regexp2fst|HfstRegexp2Fst]] and [[hfst-xfst|HfstXfst]].
+The mechanism for adding weights is the `::` operator which can be used for assigning weights to individual transitions or to any regular expression in brackets, i.e.
 
 `a::weight`<br />
 `a:b::weight`<br />

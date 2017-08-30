@@ -18,18 +18,18 @@ There is also a class of special symbols, called flag diacritics. They are of fo
     
 </nowiki>
 
-The internal string representation for epsilon is `@_EPSILON_SYMBOL_@` (hfst.EPSILON),
-for unknown `@_UNKNOWN_SYMBOL_@` (hfst.UNKNOWN) and for identity `@_IDENTITY_SYMBOL_@` (hfst.IDENTITY).
+The internal string representation for epsilon is `@_EPSILON_SYMBOL_@`,
+for unknown `@_UNKNOWN_SYMBOL_@` and for identity `@_IDENTITY_SYMBOL_@`.
 These strings are used when referring to those symbols in individual transitions, e.g.
 
  <nowiki>
     
-    fsm = hfst.HfstBasicTransducer()
-    fsm.add_state(1)
-    fsm.add_state(2)
-    fsm.set_final_weight(2, 0.5)
-    fsm.add_transition(0, 1, hfst.EPSILON, hfst.UNKNOWN)
-    fsm.add_transition(1, 2, hfst.IDENTITY, hfst.IDENTITY)
+    fsm = hfst::implementations::HfstBasicTransducer();
+    fsm.add_state(1);
+    fsm.add_state(2);
+    fsm.set_final_weight(2, 0.5);
+    fsm.add_transition(0, 1, "@_EPSILON_SYMBOL_@", "@_UNKNOWN_SYMBOL_@");
+    fsm.add_transition(1, 2, "@_IDENTITY_SYMBOL_@", "@_IDENTITY_SYMBOL_@");
     
 </nowiki>
 
@@ -53,13 +53,13 @@ If unknown-to-unknown transition is needed, it can be given as the subtraction `
 
  <nowiki>
     
-    hfst.regex('0:foo')   # epsilon to "foo"
-    hfst.regex('0:foo')   # "foo" to epsilon
-    hfst.regex('?:foo')   # any symbol to "foo"
-    hfst.regex('?:foo')   # "foo" to any symbol
-    hfst.regex('?:?')     # any symbol to any symbol
-    hfst.regex('?')       # any symbol to the same symbol
-    hfst.regex('?:? - ?') # any symbol to any other symbol
+    '0:foo'   # epsilon to "foo"
+    '0:foo'   # "foo" to epsilon
+    '?:foo'   # any symbol to "foo"
+    '?:foo'   # "foo" to any symbol
+    '?:?'     # any symbol to any symbol
+    '?'       # any symbol to the same symbol
+    '?:? - ?' # any symbol to any other symbol
     
 </nowiki>
 
@@ -67,28 +67,29 @@ Note that unknowns and identities are expanded with the symbols that the express
 
  <nowiki>
     
-    hfst.regex('?')          # equal to [?]
-    hfst.regex('? foo')      # equal to [[?|foo] foo]
-    hfst.regex('? foo bar:?')# equal to [[?|foo|bar] foo [bar:?|bar:bar|bar:foo]]
+    '?'           # equal to [?]
+    '? foo'       # equal to [[?|foo] foo]
+    '? foo bar:?' # equal to [[?|foo|bar] foo [bar:?|bar:bar|bar:foo]]
     
 </nowiki>
 
-In lookup, the epsilon is printed as empty string and unknowns and identities as those symbols that they are matched with:
+In hfst-lookup, the epsilon is printed as empty string and unknowns and identities as those symbols that they are matched with:
 
  <nowiki>
     
-    >>> tr = hfst.regex('foo:0 bar:? ?')
-    >>> print(tr.lookup('foobara'))
-    (('bara', 0.0), ('fooa', 0.0))
+    >>> cat 'foo:0 bar:? ?' | hfst-regexp2fst > regexp.hfst
+    >>> cat 'foobara' | hfst-lookup regexp.hfst
+    bara     0.0
+    fooa     0.0
     
 </nowiki>
 
-In extract_paths, epsilon, unknown and identity are printed as such:
+In hfst-fst2strings, epsilon, unknown and identity are printed as such:
 
  <nowiki>
     
-    >>> tr = hfst.regex('foo:0 bar:? ?')
-    >>> print(tr.extract_paths())
+    >>> cat 'foo:0 bar:? ?' | hfst-regexp2fst > regexp.hfst
+    >>> hfst-strings2fst hfst-regexp2fst
     {'foobar@_IDENTITY_SYMBOL_@': [('@_EPSILON_SYMBOL_@@_UNKNOWN_SYMBOL_@@_IDENTITY_SYMBOL_@', 0.0), ('@_EPSILON_SYMBOL_@bar@_IDENTITY_SYMBOL_@', 0.0), ('@_EPSILON_SYMBOL_@foo@_IDENTITY_SYMBOL_@', 0.0)],
      'foobarfoo': [('@_EPSILON_SYMBOL_@@_UNKNOWN_SYMBOL_@foo', 0.0), ('@_EPSILON_SYMBOL_@barfoo', 0.0), ('@_EPSILON_SYMBOL_@foofoo', 0.0)],
      'foobarbar': [('@_EPSILON_SYMBOL_@@_UNKNOWN_SYMBOL_@bar', 0.0), ('@_EPSILON_SYMBOL_@barbar', 0.0), ('@_EPSILON_SYMBOL_@foobar', 0.0)]}

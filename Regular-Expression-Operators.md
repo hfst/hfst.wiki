@@ -103,3 +103,5 @@
     #   starts a comment until end of line
 
 </nowiki>
+
+Also see more information on [[special symbols|Symbols]].

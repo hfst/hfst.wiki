@@ -4,34 +4,24 @@ A binary HfstTransducer consists of an HFST header (more on HFST headers on our
 [Kitwiki pages](https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstTransducerHeader)
 and the transducer of the backend implementation.
 If you want to write backend transducers as such, you can specify it with
-the `hfst_format` keyword argument of HfstOutputStream constructor:
+the `--use-backend-format` argument of hfst-fst2fst constructor.
 
- <nowiki>
-    
-    HfstOutputStream(hfst_format=True)
-    
-</nowiki>
-
-The following piece of code will write a native OpenFst transducer
+The following commands will write a native OpenFst transducer
 with tropical weights to standard output:
 
 test.py:
 
  <nowiki>
     
-    import hfst
-    ab = hfst.regex('a:b::2.8')
-    out = hfst.HfstOutputStream(hfst_format=False)
-    out.write(ab)
-    out.flush()
-    out.close()
+    echo 'a:b::2.8' | \
+    hfst-regexp2fst | \
+    hfst-fst2fst --format openfst-tropical --use-backend-format > a2b.fst
     
 </nowiki>
 
 run on command line (fstprint is native OpenFst tool):
  <nowiki>
-    
-    python test.py > ab.fst
+
     fstprint ab.fst
     
 </nowiki>
@@ -44,7 +34,7 @@ output:
     
 </nowiki>
 
-An hfst.HfstInputStream can also read backend transducers that do not have an HFST header.
+Tool hfst-fst2fst can also read backend transducers that do not have an HFST header.
 If we have the following files
 
 
@@ -67,25 +57,14 @@ ab.txt:
     
 </nowiki>
 
-test.py:
-
- <nowiki>
-    
-    import hfst
-    istr = hfst.HfstInputStream()
-    while not istr.is_eof():
-        tr = istr.read()
-        print('Read transducer:')
-        print(tr)
-    istr.close()
-    
-</nowiki>
-
 the commands
 
  <nowiki>
     
-    cat ab.txt | fstcompile --isymbols=symbols.txt --osymbols=symbols.txt --keep_isymbols --keep_osymbols | python test.py
+    cat ab.txt | \
+    fstcompile --isymbols=symbols.txt --osymbols=symbols.txt --keep_isymbols --keep_osymbols | \
+    hfst-fst2fst --format openfst-tropical | \
+    hfst-fst2txt
     
 </nowiki>
 
@@ -93,10 +72,8 @@ will compile a native OpenFst transducer (fstcompile is a native OpenFst tool), 
 
  <nowiki>
     
-    Read transducer:
     0       1       a       b       0.500000
     1       0.300000
-#
     
 </nowiki>
 

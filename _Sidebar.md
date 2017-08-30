@@ -6,8 +6,6 @@
 
 [[Command line tools|Command-Line-Tools]]
 
-[[Python interface|Python-API]]
-
 [[Using weights|Weights]]
 
 [[Xerox regexp syntax|Regular-Expression-Operators]]
@@ -16,13 +14,13 @@
 
 [[A quick start to command line tools|Quick-Start-to-Tools]]
 
-[[A quick start to python interface|Quick-Start-to-Python-API]]
-
 ## Downloads
 
 [[Download and install HFST|Download-And-Install]]
 
 ## Links
+
+[HFST python interface](https://github.com/hfst/test-hfstpy/wiki/Home)
 
 [HFST ospell](https://github.com/hfst/hfst-ospell/wiki/Home)
 

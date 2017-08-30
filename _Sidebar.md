@@ -10,6 +10,10 @@
 
 [[Xerox regexp syntax|Regular-Expression-Operators]]
 
+[[Special symbols|Symbols]]
+
+[[Using hfst with backends|UsingHfstWithOpenfstFomaAndSfst]]
+
 ## Tutorials
 
 [[A quick start to command line tools|Quick-Start-to-Tools]]

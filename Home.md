@@ -9,21 +9,25 @@ The Helsinki Finite-State Transducer toolkit is intended for processing natural 
 
   * [[Command line tools|Command-Line-Tools]]: How to use HFST on command line
 
-  * [[Python interface|Python-API]]: How to use HFST via python
-
-  * [[Using weights|Weights]]: How to define weighted rules
+  * [[Using weights|Weights]]: How to define weighted rules and transducers
 
 ## Tutorials
 
   * [[A quick start to command line tools|Quick-Start-to-Tools]]
 
-  * [[A quick start to python interface|Quick-Start-to-Python-API]]
-
 ## Downloads
 
   * [[Download and install HFST|Download-And-Install]]: Where to get HFST and how to install it
 
+## General information
+
+  * [[Using HFST with OpenFst, foma and SFST backends|UsingHfstWithOpenfstFomaAndSfst]]
+
+  * [[Special symbols|Symbols]]
+
 ## Links
+
+  * [HFST python interface](https://github.com/hfst/test-hfstpy/wiki/Home): Python bindings for HFST
 
   * [HFST ospell](https://github.com/hfst/hfst-ospell/wiki/Home): Spell checking tool
 

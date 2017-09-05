@@ -151,7 +151,7 @@ Finally, we print again all the words recognized by the topmost transducer.
 
 ## Weights
 
-Weights can be defined in [[regular expressions|Weights]] and they are also supported by all relevant XFST operations. Weights are not shown by default, set them on with command `set print-weight ON` or option `--print-weight` or `-w`. Note that all weights will be zero if `FORMAT` is other that `openfst-tropical` (the default format).
+Weights can be defined in [[regular expressions|Weights#using-weights-in-regular-expressions]] and they are also supported by all relevant XFST operations. Weights are not shown by default, set them on with command `set print-weight ON` or option `--print-weight` or `-w`. Note that all weights will be zero if `FORMAT` is other that `openfst-tropical` (the default format).
 
 Weights are not shown in `print net` as the XFST net formalism does not support them, use `write att` or `write prolog` instead.
 

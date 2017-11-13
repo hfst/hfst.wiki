@@ -122,7 +122,7 @@ You can set weight encoding on in [[hfst-xfst|HfstXfst]] with
 
 and in [[hfst-regexp2fst|HfstRegexp2Fst]], [[hfst-determinize|HfstDeterminize]] and [[hfst-minimize|HfstMinimize]] with option `--encode-weights`.
 
----+++ Projection
+### Projection
 
 When taking projection, the weights are copied as such. If an expression is divided into its input and output projections and they are combined
 with cross product, the weights will be duplicated. For example the expression
@@ -145,38 +145,44 @@ See section below for more information:
 
 Consider the transducer
 
-<pre>
-0 0 &#949; &#949; -1
-0 1 a a  0
-1 0
-</pre>
+<nowiki>
+    
+    0 0 &#949; &#949; -1
+    0 1 a a  0
+    1 0
+    
+</nowiki>
 
 Performing epsilon removal or determinization on it will theoretically produce the result
 
-<verbatim>
-0 1 a a -INF
-1 0
-</verbatim>
+<nowiki>
+    
+    0 1 a a -INF
+    1 0
+    
+</nowiki>
 
-where =INF= is the negative infinity. Similarly, for minimization we get:
+where `INF` is the negative infinity. Similarly, for minimization we get:
 
-<verbatim>
-0 1 a a 0
-1 -INF
-</verbatim>
+<nowiki>
+    
+    0 1 a a 0
+    1 -INF
+    
+</nowiki>
 
-In practice, =INF= will be the smallest float value that the environment where HFST is running supports.
+In practice, `INF` will be the smallest float value that the environment where HFST is running supports.
 This is basically the correct result given the finite values of a float, but very slow to calculate. The above
 transducer will minimize in a couple of seconds, but adding more states will considerably slow down the algorithm.
 Epsilon cycles with negative weights are relatively rare, but can e.g. occur when creating rules and taking projection
 on the false side.
 
----+++ Nbest
+### Nbest
 
-[[HfstFst2Strings][hfst-fst2strings]] has the option <pre>--n-best=N</pre> which does not work
+[[hfst-fst2strings|HfstFst2Strings]] has the option `--n-best=N` which does not work
 if the transducer has loops with negative weights.
 
----+++ Equivalence
+### Equivalence
 
-[[HfstCompare][hfst-compare]] works poorly with weighted transducers due to precision issues.
+[[hfst-compare|HfstCompare]] works poorly with weighted transducers due to precision issues.
 

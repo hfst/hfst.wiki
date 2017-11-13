@@ -98,7 +98,7 @@ For example, the determinization algorithm does not halt if given input such as
 
 </nowiki>
 
-and will eventually run out of memory (example modified from [[http://www.cs.nyu.edu/~mohri/pub/twins.pdf][Mohri, Efficient Algorithms for Testing the Twins Property]], page 8).
+and will eventually run out of memory (example modified from [[Mohri, Efficient Algorithms for Testing the Twins Property|http://www.cs.nyu.edu/~mohri/pub/twins.pdf]], page 8).
 If weights are encoded, the algorithm produces the result
 
 <nowiki>

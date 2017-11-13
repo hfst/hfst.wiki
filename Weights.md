@@ -36,10 +36,10 @@ Note that using weights is possible only when using the implementation openfst-t
 
 | *Tool* | *Usage* |
 | ------ | ------- |
-| [[hfst-lexc|HfstLexc]] | Weights can be defined for individual entries and they can also used in regular expressions. |
-| [[hfst-twolc|HfstTwolc]] | It may become possible to add weights to rules, which determine the relative importance of a rule in a conflict-situation. At this time it is only possible to compile weighted rules with zero weights. |
-| [[hfst-strings2fst|HfstStrings2Fst]] | The weight of a string can be given after the string separated by a tabulator. |
-| [[hfst-txt2fst|HfstTxt2Fst]] | In AT&T format, weights for transitions and final states can be given after the transition or final state line separated by a tabulator. In prolog format, weights can be given as last argument of compounds arc and final. |
+| [[hfst-lexc\|HfstLexc]] | Weights can be defined for individual entries and they can also used in regular expressions. |
+| [[hfst-twolc\|HfstTwolc]] | It may become possible to add weights to rules, which determine the relative importance of a rule in a conflict-situation. At this time it is only possible to compile weighted rules with zero weights. |
+| [[hfst-strings2fst\|HfstStrings2Fst]] | The weight of a string can be given after the string separated by a tabulator. |
+| [[hfst-txt2fst\|HfstTxt2Fst]] | In AT&T format, weights for transitions and final states can be given after the transition or final state line separated by a tabulator. In prolog format, weights can be given as last argument of compounds arc and final. |
 
 ## Shortcomings and caveats
 
@@ -57,7 +57,7 @@ yields a transducer equivalent to `a:b::0`, not `a:b::2.5`.
 
 Weights are not yet fully defined for all rule types. See [[hfst-xfst|HfstXfst]] for examples of using weights in rules.
 
----+++ Containment
+### Containment
 
 The containment operators `$.[t]` (contains t once) and `$?[t]` (contains t once or does not contain t) support weights. The operator `$[t]` (contains one or more t's) ignores weights, if you want to weight each occurrence of t with a weight of w, you can use the operator `$::w[t]`. Note that the containment operators use shortest matching and allow overlapping when matching the expressions. E.g.
 
@@ -83,67 +83,65 @@ In some cases this results in minimized transducers that are not fully minimal.
 
 For example, the determinization algorithm does not halt if given input such as
 
-`
-0 1 a a 1
-0 2 a a 2
-1 1 b b 3
-1 3 c c 5
-2 2 b b 4
-2 3 d d 6
-3 5 e e 0
-3 4 e e 0
-4 0 
-5 0
-`
+<nowiki>
+    
+    0 1 a a 1
+    0 2 a a 2
+    1 1 b b 3
+    1 3 c c 5
+    2 2 b b 4
+    2 3 d d 6
+    3 5 e e 0
+    3 4 e e 0
+    4 0 
+    5 0
+
+</nowiki>
 
 and will eventually run out of memory (example modified from [[http://www.cs.nyu.edu/~mohri/pub/twins.pdf][Mohri, Efficient Algorithms for Testing the Twins Property]], page 8).
 If weights are encoded, the algorithm produces the result
 
-`
-0 1 a a 1
-0 2 a a 2
-1 1 b b 3
-1 3 c c 5
-2 2 b b 4
-2 3 d d 6
-3 4 e e 0
-4 0
-`
+<nowiki>
+    
+    0 1 a a 1
+    0 2 a a 2
+    1 1 b b 3
+    1 3 c c 5
+    2 2 b b 4
+    2 3 d d 6
+    3 4 e e 0
+    4 0
+    
+</nowiki>
 
 where weights have effectively been ignored during determinization and determinization has only been applied to the parts of the transducer that do not have weights.
 
-You can set weight encoding on in [[HfstXfst][hfst-xfst]] with
+You can set weight encoding on in [[hfst-xfst|HfstXfst]] with
 
-<verbatim>
-set encode-weights ON
-</verbatim>
+`set encode-weights ON`
 
-and in [[HfstRegexp2Fst][hfst-regexp2fst]], [[HfstDeterminize][hfst-determinize]] and [[HfstMinimize][hfst-minimize]] with =--encode-weights=.
+and in [[hfst-regexp2fst|HfstRegexp2Fst]], [[hfst-determinize|HfstDeterminize]] and [[hfst-minimize|HfstMinimize]] with option `--encode-weights`.
 
 ---+++ Projection
 
 When taking projection, the weights are copied as such. If an expression is divided into its input and output projections and they are combined
 with cross product, the weights will be duplicated. For example the expression
 
-<verbatim>
-[a:b::5].u .x. [a:b::5].l
-</verbatim>
+`[a:b::5].u .x. [a:b::5].l`
 
-will yield a transducer equivalent to =[a:b::10]=, not =[a:b::5]=.
+will yield a transducer equivalent to `[a:b::10]`, not `[a:b::5]`.
 
 Another issue with projection is that it can produce weighted epsilon cycles. For example
 the expression
 
-<verbatim>
-[[a:0::-1]*].l
-</verbatim>
+`[[a:0::-1]*].l`
 
 will produce an epsilon cycle with a weight of minus one. When the epsilons are removed as part of
 determinization or minimization, it will result in infinite negative weights. (Positive weights are not a
 problem in tropical semiring because they are regarded as penalties and discarded in the first place.)
 See section below for more information:
 
----+++ Epsilon cycles with negative weights
+### Epsilon cycles with negative weights
 
 Consider the transducer
 

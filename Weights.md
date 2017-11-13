@@ -43,4 +43,142 @@ Note that using weights is possible only when using the implementation openfst-t
 
 ## Shortcomings and caveats
 
-There are some issues with weights that must be considered when specifying them or applying certain operations on weighted transducers. See our [kitwiki pages](https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstUsingWeights#Shortcomings_and_caveats) for more information.
+There are some issues with weights that must be considered when specifying them or applying certain operations on weighted transducers.
+
+### Negation
+
+Negation is based on subtraction so it does not preserve weights. Usually this is not a problem but must be taken into consideration when using double negation. With unweighted transducers double negation produces an equivalent transducer, but with weighted ones the weights are lost. For example the expression
+
+`~[~[a:b::2.5]]`
+
+yields a transducer equivalent to `a:b::0`, not `a:b::2.5`.
+
+### Rules
+
+Weights are not yet fully defined for all rule types. See [[hfst-xfst|HfstXfst]] for examples of using weights in rules.
+
+---+++ Containment
+
+The containment operators `$.[t]` (contains t once) and `$?[t]` (contains t once or does not contain t) support weights. The operator `$[t]` (contains one or more t's) ignores weights, if you want to weight each occurrence of t with a weight of w, you can use the operator `$::w[t]`. Note that the containment operators use shortest matching and allow overlapping when matching the expressions. E.g.
+
+`$.[a a]`
+
+will not accept string "aaa" since it contains two strings "aa" that overlap. Similarly, the weighted expression
+
+`$::1[a a]`
+
+will accept string "aaa" but with weight 2 because there are two strings "aa", each with weight 1.
+
+The expression
+
+`$.[a::3|[a a]::1]`
+
+will not accept string "aa" because it contains two strings "a" according to shortest matching (that does not consider weights). 
+
+### Determinization and minimization
+
+All weighted transducers are not determinizable (and thus not minimizable), so weights must be encoded when performing determinization or minimization.
+Encoding means that weights are regarded as a part of transition symbol pairs and cannot be freely moved.
+In some cases this results in minimized transducers that are not fully minimal.
+
+For example, the determinization algorithm does not halt if given input such as
+
+`
+0 1 a a 1
+0 2 a a 2
+1 1 b b 3
+1 3 c c 5
+2 2 b b 4
+2 3 d d 6
+3 5 e e 0
+3 4 e e 0
+4 0 
+5 0
+`
+
+and will eventually run out of memory (example modified from [[http://www.cs.nyu.edu/~mohri/pub/twins.pdf][Mohri, Efficient Algorithms for Testing the Twins Property]], page 8).
+If weights are encoded, the algorithm produces the result
+
+`
+0 1 a a 1
+0 2 a a 2
+1 1 b b 3
+1 3 c c 5
+2 2 b b 4
+2 3 d d 6
+3 4 e e 0
+4 0
+`
+
+where weights have effectively been ignored during determinization and determinization has only been applied to the parts of the transducer that do not have weights.
+
+You can set weight encoding on in [[HfstXfst][hfst-xfst]] with
+
+<verbatim>
+set encode-weights ON
+</verbatim>
+
+and in [[HfstRegexp2Fst][hfst-regexp2fst]], [[HfstDeterminize][hfst-determinize]] and [[HfstMinimize][hfst-minimize]] with =--encode-weights=.
+
+---+++ Projection
+
+When taking projection, the weights are copied as such. If an expression is divided into its input and output projections and they are combined
+with cross product, the weights will be duplicated. For example the expression
+
+<verbatim>
+[a:b::5].u .x. [a:b::5].l
+</verbatim>
+
+will yield a transducer equivalent to =[a:b::10]=, not =[a:b::5]=.
+
+Another issue with projection is that it can produce weighted epsilon cycles. For example
+the expression
+
+<verbatim>
+[[a:0::-1]*].l
+</verbatim>
+
+will produce an epsilon cycle with a weight of minus one. When the epsilons are removed as part of
+determinization or minimization, it will result in infinite negative weights. (Positive weights are not a
+problem in tropical semiring because they are regarded as penalties and discarded in the first place.)
+See section below for more information:
+
+---+++ Epsilon cycles with negative weights
+
+Consider the transducer
+
+<pre>
+0 0 &#949; &#949; -1
+0 1 a a  0
+1 0
+</pre>
+
+Performing epsilon removal or determinization on it will theoretically produce the result
+
+<verbatim>
+0 1 a a -INF
+1 0
+</verbatim>
+
+where =INF= is the negative infinity. Similarly, for minimization we get:
+
+<verbatim>
+0 1 a a 0
+1 -INF
+</verbatim>
+
+In practice, =INF= will be the smallest float value that the environment where HFST is running supports.
+This is basically the correct result given the finite values of a float, but very slow to calculate. The above
+transducer will minimize in a couple of seconds, but adding more states will considerably slow down the algorithm.
+Epsilon cycles with negative weights are relatively rare, but can e.g. occur when creating rules and taking projection
+on the false side.
+
+---+++ Nbest
+
+[[HfstFst2Strings][hfst-fst2strings]] has the option <pre>--n-best=N</pre> which does not work
+if the transducer has loops with negative weights.
+
+---+++ Equivalence
+
+[[HfstCompare][hfst-compare]] works poorly with weighted transducers due to precision issues.
+

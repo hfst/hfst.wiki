@@ -147,7 +147,7 @@ Consider the transducer
 
 <nowiki>
     
-    0 0 &#949; &#949; -1
+    0 0 ε ε -1
     0 1 a a  0
     1 0
     

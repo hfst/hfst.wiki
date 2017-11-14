@@ -35,9 +35,9 @@ between two vowels and the gradation `k:0`.
 
 The lexicon and rulesets demonstrated here can be found from the attachments.
 
-## Lexc (for more info visit HfstLexc)
+## Lexc
 
-Hfst-lexc specifies a mapping between morphological and morph-phonological
+[[Hfst-lexc|HfstLexc]] specifies a mapping between morphological and morph-phonological
 forms. This is accomplished by constructing a tree of lexicons, where the
 children of each lexicon describe possible continuations (i.e. inflections)
 for some of its word-forms. One way to group word-entries is to combine
@@ -223,9 +223,9 @@ File `grad.lexc` looks as follows:
 
 Here `grad.hfst` is the name of the transducer-file, that is produced as output.
 
-## Twolc (for more info visit HfstTwolC)
+## Twolc
 
-Two level rule formalism is based on concept, that there is a set of
+The two-level rule formalism of [[hfst-twolc|HfstTwolc]] is based on concept, that there is a set of
 possible character pairs or correspondences in languages, and rules
 specify contexts in which these correspondences appear. When we start
 from the forementioned situation that in lexicon we have created a kind of a

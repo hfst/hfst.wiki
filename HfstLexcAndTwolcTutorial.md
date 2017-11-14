@@ -404,4 +404,4 @@ a call `hfst-compose-intersect -1 gradation-lexicon.hfst -2 gradation-rules.hfst
 
 After informative printout of compilation process, the result will be an inverted lexical transducer
 or a morphological generator. To test it you may use [[hfst-invert|HfstInvert]] and then [[hfst-lookup|HfstLookup]], or to see contents,
-use [[hfst-fst2strings|HfstFst2Strings]]. All of these tools follow the same calling conventions, detailed in HfstCommandLineTools.
+use [[hfst-fst2strings|HfstFst2Strings]]. All of these tools follow the same calling conventions, detailed in CommandLineTools.

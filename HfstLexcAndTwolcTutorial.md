@@ -56,11 +56,13 @@ done in the multicharacter-symbol list. In our example-grammar the
 multicharacter-symbol list looks like this
 
 <nowiki>
+
       Multichar_Symbols
               ^T ^K ^P
               ^A
               +SG +NOM +GEN +PAR +TRA
               ##
+
 </nowiki>
 
 The symbols `^K`, `^P` and `^T` are morpho-phonemes participating in

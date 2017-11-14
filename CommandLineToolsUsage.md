@@ -180,6 +180,7 @@ To further operate on sequences of transducers, tools hfst-head, hfst-tail and h
 For tools that take strings or AT&T text format as input or print them as output, the following special symbols are reserved:
 
 | *symbol* | *meaning* |
+| -------- | --------- |
 | "@_EPSILON_SYMBOL_@" | The epsilon. |
 | "@0@" | An alternative representation of the epsilon. |
 | "@_UNKNOWN_SYMBOL_@" | Any symbol not known to a transducer. |
@@ -199,7 +200,7 @@ The internal representation of a transition label in a transducer is a number. T
 
 ## Reporting bugs 
 
-All bugs in command line tools shall be reported to Github [[issue tracker]](https://github.com/hfst/hfst/issues). It is good to include at least steps to reproduce the error (i.e. exact command(s) used), and first line of output of command `hfst-tool --version`. E.g. include the following in your message:
+All bugs in command line tools shall be reported to Github [issue tracker](https://github.com/hfst/hfst/issues). It is good to include at least steps to reproduce the error (i.e. exact command(s) used), and first line of output of command `hfst-tool --version`. E.g. include the following in your message:
 
 <nowiki>
     

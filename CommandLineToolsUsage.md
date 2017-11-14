@@ -86,22 +86,34 @@ If the binary operator is not commutative, the `input1` or first transducer is t
 
 Binary operations are:
 
-hfst-compare, hfst-compose, hfst-concatenate, hfst-conjunct, hfst-disjunct, hfst-subtract
+[[hfst-compare|HfstCompare]], [[hfst-compose|HfstCompose]], [[hfst-concatenate|HfstConcatenate]], [[hfst-conjunct|HfstConjunct]], [[hfst-disjunct|HfstDisjunct]], [[hfst-subtract|HfstSubtract]]
 
-hfst-compose-intersect takes two transducer inputs as parameters in the same way as the rest of the binary tools, although it processes the inputs in a slightly different way.
+[[hfst-compose-intersect|HfstComposeIntersect]] takes two transducer inputs as parameters in the same way as the rest of the binary tools, although it processes the inputs in a slightly different way.
 
-Parameters for tools operating on arbitrary number of transducers 
+## Parameters for tools operating on arbitrary number of transducers 
+
 For tools that operate on arbitrary number of input transducers, the list of filenames must be given as free parameters of command line, e.g.:
 
-hfst-toolname input1.hfst input2.hfst ... input-n.hfst
+<nowiki>
+    
+    hfst-toolname input1.hfst input2.hfst ... input-n.hfst
+    
+</nowiki>
+
 HFST tools that operate on multiple input parameters are:
 
-hfst-lexc
+[[hfst-lexc|HfstLexc]]
 
-Defining the backend format 
-The tools that create transducers from scratch (hfst-sfstpl2fst, hfst-regexp2fst, hfst-strings2fst) or AT&T format (hfst-txt2fst) or perform binary format conversion (hfst-fst2fst) may specify the backend format of the resulting binary transducer(s).
+## Defining the backend format 
 
--f, --format=FORMAT	Use backend FORMAT
+The tools that create transducers from scratch ([[hfst-sfstpl2fst|HfstSfstPl2Fst]], [[hfst-regexp2fst|HfstRegexp2Fst]], [[hfst-strings2fst|HfstStrings2Fst]]) or AT&T format ([[hfst-txt2fst|HfstTxt2Fst]]) or perform binary format conversion ([[hfst-fst2fst|HfstFst2Fst]]) may specify the backend format of the resulting binary transducer(s).
+
+<nowiki>
+    
+    -f, --format=FORMAT	Use backend FORMAT
+    
+</nowiki>
+
 Legal parameters of FORMAT depend on backend library supports compiled in HFST. The default backend format, if available, is openfst-tropical. All available backend formats supported can be obtained with the command hfst-format --list. At time of HFST 3, the following strings are allowed:
 
 allowed strings	used backend	note

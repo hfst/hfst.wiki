@@ -1,6 +1,6 @@
 # Symbols in HFST
 
-A transducer maps strings into strings.Strings are tokenized (i.e. divided) into symbols. Each transition
+A transducer maps strings into strings. Strings are tokenized (i.e. divided) into symbols. Each transition
 in a transducer has an input and output symbol. If the input symbol of a transition
 matches a symbol of an input string, it is consumed and an output symbol equal to the output symbol
 of the transition is produced.
@@ -73,7 +73,7 @@ Note that unknowns and identities are expanded with the symbols that the express
     
 </nowiki>
 
-In hfst-lookup, the epsilon is printed as empty string and unknowns and identities as such and as those symbols that they are matched with:
+In [[hfst-lookup|HfstLookup]], the epsilon is printed as empty string and unknowns and identities as such and as those symbols that they are matched with:
 
  <nowiki>
     
@@ -85,7 +85,7 @@ In hfst-lookup, the epsilon is printed as empty string and unknowns and identiti
     
 </nowiki>
 
-The same goes for hfst-fst2strings:
+The same goes for [[hfst-fst2strings|HfstFst2Strings]]:
 
  <nowiki>
     

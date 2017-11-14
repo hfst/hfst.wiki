@@ -153,6 +153,35 @@ The lexicon is compiled using the command
   hfst-lexc -o grad.hfst grad.lexc
 </verbatim>
 
+File `grad.lexc` looks as follows:
+
+<nowiki>
+
+Multichar_Symbols
+          ^T ^K ^P
+          ^A
+          +SG +NOM +GEN +PAR +TRA
+          ##
+
+LEXICON Root
+  0:##  Noun    ;
+
+LEXICON Noun
+  tikka:tik^Ka  Cases   ;
+  loppu:lop^Pu  Cases   ;
+  katto:kat^To  Cases   ;
+
+LEXICON Cases
+  +SG+NOM:              Final     ;
+  +SG+GEN:n             Final     ;
+  +SG+PAR:^A            Final     ;
+  +SG+TRA:ksi           Final     ;
+
+LEXICON Final
+  0:##    #       ;
+
+</nowiki>
+
 Here =grad.hfst= is the name of the transducer-file, that is produced as output.
 
 ## Twolc (for more info visit HfstTwolC)

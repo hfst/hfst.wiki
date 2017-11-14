@@ -114,30 +114,45 @@ The tools that create transducers from scratch ([[hfst-sfstpl2fst|HfstSfstPl2Fst
     
 </nowiki>
 
-Legal parameters of FORMAT depend on backend library supports compiled in HFST. The default backend format, if available, is openfst-tropical. All available backend formats supported can be obtained with the command hfst-format --list. At time of HFST 3, the following strings are allowed:
+Legal parameters of `FORMAT` depend on backend library supports compiled in HFST. The default backend format, if available, is openfst-tropical. All available backend formats supported can be obtained with the command `hfst-format --list`. At time of HFST 3, the following strings are allowed:
 
-allowed strings	used backend	note
-sfst	SFST backend
-ofst-tropical, openfst-tropical, openfst, ofst	OpenFST standard automata with tropical semiring weights (default)
-ofst-log, openfst-log	OpenFST with log weights
-foma	foma backend
-optimized-lookup-weighted, olw, optimized-lookup, ol	HFST's lookup-optimized automata with weights	Not supported by hfst-regexp2fst or hfst-sfstpl2fst
-optimized-lookup-unweighted, olu	HFST's lookup-optimized automata without weights	Not supported by hfst-regexp2fst or hfst-sfstpl2fst
+| *allowed strings* | *used backend* | *note* |
+| ----------------- | -------------- | ------ |
+| sfst | SFST backend | |
+| ofst-tropical, openfst-tropical, openfst, ofst | OpenFST standard automata with tropical semiring weights (default) | |
+| ofst-log, openfst-log | OpenFST with log weights | |
+| foma | foma backend | |
+| optimized-lookup-weighted, olw, optimized-lookup, ol | HFST's lookup-optimized automata with weights | Not supported by hfst-regexp2fst or hfst-sfstpl2fst |
+| optimized-lookup-unweighted, olu | HFST's lookup-optimized automata without weights | Not supported by hfst-regexp2fst or hfst-sfstpl2fst |
+
 Tools that take transducer(s) as input use the backend functions of the input transducers and write output in the same format. To use the functions of a different transducer library, the user must perform explicit conversion with hfst-fst2fst. For example, if transducer.sfst is a binary transducer in SFST format and the user wishes to use foma's inversion function and get the result in SFST format, the following commands are needed:
 
-cat transducer.sfst | hfst-fst2fst --format foma | hfst-invert | hfst-fst2fst --format sfst 
+<nowiki>
+    
+    cat transducer.sfst | hfst-fst2fst --format foma | hfst-invert | hfst-fst2fst --format sfst
+    
+</nowiki>
+
 The optimized lookup backend format is not supported by most tools, as it is mainly intended for fast lookup. The tools that support it are hfst-lookup, hfst-fst2fst, hfst-txt2fst, hfst-fst2txt, hfst-strings2fst and hfst-format.
 
-Parameters for tools that support weights given on the command line 
+## Parameters for tools that support weights given on the command line (TODO???)
+
 The tools hfst-regexp2fst and hfst-strings2fst have the following option:
 
--w, --weight=NUMBER	Use NUMBER as default weight instead of semiring one
-The weight NUMBER is parsed using standard library's strtod(3) implementation. The semantics for weights depends on selected backend.
+<nowiki>
+    
+    -w, --weight=NUMBER    Use NUMBER as default weight instead of semiring one
+    
+</nowiki>
 
-Tool-specific parameters 
-For more detailed info on the parameters of a tool, see their wiki pages.
+The weight `NUMBER` is parsed using standard library's strtod(3) implementation. The semantics for weights depends on selected backend.
 
-Transducer and file formats 
+## Tool-specific parameters 
+
+For more detailed info on the parameters of a tool, see their [[wiki pages|Command-Line-Tools]].
+
+## Transducer and file formats 
+
 The software is essentially created around the concept of synchronized transducers, i.e. the input and the output symbols of a transducer are synchronized symbol pairs. In order to reduce the number of different versions of our tools, one character encoding convention must be used for the input and output text formats. Currently Unicode with UTF8 is used in all utilities and all our demo lexicons are implemented in UTF8 (even the English lexicon).
 
 In order to allow different input modes for various functionalities, it was found most convenient to separate the conversions between string, text and binary formats into separate modules. Unless otherwise specified on the command line, we assume that the input is read from the standard input and the output is directed to the standard output. The input and output may specify or contain several transducers. Transducers in text format are separated by a transducer delimiter ("--" plus a newline). A delimiter at the end of a file indicates that an empty transducer follows. A sequence of two delimiters indicates an empty transducer in between.

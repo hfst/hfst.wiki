@@ -157,12 +157,14 @@ The software is essentially created around the concept of synchronized transduce
 
 In order to allow different input modes for various functionalities, it was found most convenient to separate the conversions between string, text and binary formats into separate modules. Unless otherwise specified on the command line, we assume that the input is read from the standard input and the output is directed to the standard output. The input and output may specify or contain several transducers. Transducers in text format are separated by a transducer delimiter ("--" plus a newline). A delimiter at the end of a file indicates that an empty transducer follows. A sequence of two delimiters indicates an empty transducer in between.
 
-Transducer formats 
+## Transducer formats 
+
 HFST 3 stores automata in HFST automata container format, which consists of HFST3\0 magic sequence, HFST 3 metadata header, and the backend's own automaton in original format.
 
 For operations that input and output transducers, the output is always of same type as input(s) and this cannot be overriden (except for hfst-fst2fst). The command line tools are file-format independent, they select the function based on the input data type. All input transducers are assumed to have the same binary format (which is concluded from the first transducer in the first transducer input). In the text-to-transducer tools, the format is selected by the user with options. To convert between different transducer binary formats, the tool hfst-fst2fst is provided. Tools which operate on multiple transducers, will issue error message if fed with different types of transducers.
 
-Transducer input and output 
+## Transducer input and output 
+
 The tools support transducer files (or pipelined transducer input/output) containing a sequence of transducers.
 
 If tools that take a single transducer input are used, the tools repeat the operation for each input transducer in the input as if they had been provided in separate invocations.
@@ -173,29 +175,38 @@ The tool hfst-compose-intersect allows both transducer inputs contain one or mor
 
 To further operate on sequences of transducers, tools hfst-head, hfst-tail and hfst-split can be used.
 
-Transition symbols 
+## Transition symbols 
+
 For tools that take strings or AT&T text format as input or print them as output, the following special symbols are reserved:
 
-symbol	meaning
-"@_EPSILON_SYMBOL_@"	The epsilon.
-"@0@"	An alternative representation of the epsilon.
-"@_UNKNOWN_SYMBOL_@"	Any symbol not known to a transducer.
-"@_IDENTITY_SYMBOL_@"	Any identity symbol pair not known to a transducer.
+| *symbol* | *meaning* |
+| "@_EPSILON_SYMBOL_@" | The epsilon. |
+| "@0@" | An alternative representation of the epsilon. |
+| "@_UNKNOWN_SYMBOL_@" | Any symbol not known to a transducer. |
+| "@_IDENTITY_SYMBOL_@" | Any identity symbol pair not known to a transducer. |
+
 Some tools may take input or produce output that uses a different formalism. For instance, in SFST programming language the epsilon is always denoted as "<>". However, the resulting transducers always use the above-mentioned special symbols:
 
-$ echo "<>:a" | hfst-sfstpl2fst -f sfst | hfst-fst2txt
-@0@  a    0    1
-1
+<nowiki>
+    
+    $ echo "<>:a" | hfst-sfstpl2fst -f sfst | hfst-fst2txt
+    @0@  a    0    1
+    1
+    
+</nowiki>
+
 The internal representation of a transition label in a transducer is a number. The mapping from symbols (strings) to numbers is done internally. If the mappings differ between transducers, harmonization is carried out.
 
-Reporting bugs 
-All bugs in command line tools shall be reported to sourceforge's HFST issue tracker. It is good to include at least steps to reproduce the error (i.e. exact command(s) used), and first line of output of command hfst-tool --version. E.g. include the following in your message:
+## Reporting bugs 
 
-$ hfst-tool --version
-HFST Toolname 0.1 (hfst 3.0)
-$ hfst-toolname [PARAMETERS that fail]
-Failure output
-You may also direct email to HFST team.
+All bugs in command line tools shall be reported to Github [[issue tracker]](https://github.com/hfst/hfst/issues). It is good to include at least steps to reproduce the error (i.e. exact command(s) used), and first line of output of command `hfst-tool --version`. E.g. include the following in your message:
 
-Development and distribution 
-Source code archive contains test suite make check, which must be passed for all distributed versions, unless clearly labeled as alpha test versions.
+<nowiki>
+    
+    $ hfst-tool --version
+    HFST Toolname 0.1 (hfst 3.0)
+    $ hfst-toolname [PARAMETERS that fail]
+    Failure output
+    
+</nowiki>
+

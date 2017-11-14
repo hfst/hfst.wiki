@@ -106,7 +106,7 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 | *Tool* | *Purpose* |
 | --------- | --------- |
 | [[hfst-affix-guessify\|HfstAffixGuessify]] | Create weighted affix guesser from automaton. |
-| [[hfst-calculate\|HfstSfstPl2Fst]] | An alias for [[hfst-sfstpl2fst|HfstSfstPl2Fst]]. |
+| [[hfst-calculate\|HfstSfstPl2Fst]] | An alias for [[hfst-sfstpl2fst\|HfstSfstPl2Fst]]. |
 | [[hfst-compare\|HfstCompare]] | Compare two transducer inputs for equivalence. |
 | [[hfst-compose\|HfstCompose]] | Compose two transducer inputs pairwise. |
 | [[hfst-compose-intersect\|HfstComposeIntersect]] | Compute the intersecting composition of a lexicon transducer and rule transducers. |
@@ -116,10 +116,10 @@ Some functionalities may assume that they always get weighted or unweighted inpu
 | [[hfst-disjunct\|HfstDisjunct]] | Disjoin (calculate the union of) two transducer inputs pairwise. |
 | [[hfst-edit-metadata\|HfstEditMetadata]] | Set values of properties in transducer headers. |
 | [[hfst-format\|HfstFormat]] | Give the implementation format of transducer input. |
-| [[hfst-fst2fst\|HfstFst2Fst]] | Convert between HFST, !OpenFst, SFST and foma transducers. |
+| [[hfst-fst2fst\|HfstFst2Fst]] | Convert between HFST, OpenFst, SFST and foma transducers. |
 | [[hfst-fst2strings\|HfstFst2Strings]] | Display the strings recognized by a transducer. |
 | [[hfst-fst2txt\|HfstFst2Txt]] | Print transducer in AT&T tabular format. |
-| [[hfst-grep\|HfstGrep]] | Search for PATTERN in each FILE or standard input. |
+| [[hfst-grep\|HfstGrep]] | Search for pattern in each FILE or standard input. |
 | [[hfst-guess\|HfstGuess]] | Use a guesser (and generator) to guess analyses or inflectional paradigms of unknown words. |
 | [[hfst-guessify\|HfstGuessify]] | Compile a morphological analyzer into a guesser and generator. |
 | [[hfst-head\|HfstHead]] | Take N first transducers in transducer input. |

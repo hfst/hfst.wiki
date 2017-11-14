@@ -71,9 +71,9 @@ governed by vowel-harmony. The symbol `+SG` marks singular and `+NOM`,
 `+GEN`, `+PAR` and `+TRA` are case-markers.
 
 In addition to grammatical symbols there is the multicharacter-symbol
-`##` signifying a word-boundary. <b>In Xerox lexc word-boundaries are
+`##` signifying a word-boundary. In Xerox lexc word-boundaries are
 present in the lexicon by default, but you have to declare them in
-hfst-lexc.</b> The choice of the symbol `##` for word-boundary is
+hfst-lexc. The choice of the symbol `##` for word-boundary is
 arbitrary. The only thing that matters is that the same symbol is used in
 hfst-twolc, when referring to word-boundaries.
 
@@ -81,9 +81,12 @@ hfst-twolc, when referring to word-boundaries.
 After the list of multicharacter-symbols, one or more lexicons follow. The
 first one of these is the root-lexicon and it is compulsory. In our example
 the root-lexicon looks like
+
 <nowiki>
-  LEXICON Root
-  0:##  Noun    ;
+    
+      LEXICON Root
+      0:##  Noun    ;
+    
 </nowiki>
 
 It states, that all valid pairs of morphological and morpho-phonological
@@ -95,8 +98,11 @@ root-lexicon, but now we only have one.
 All lexicons have the same appearance. They begin with a declaration
 consisting of the key-word `LEXICON` followed by the name of the lexicon,
 which always begins with a capital letter. E.g.
+
 <nowiki>
-  LEXICON LexName
+    
+      LEXICON LexName
+    
 </nowiki>
 
 The declaration is followed by one or more entries, which consist of a
@@ -105,12 +111,15 @@ the name of a continuation-class and a semi-colon, which ends the entry.
 
 The principle is made clear in the following excerpt from the
 continuation-class `Noun`, which is itself a lexicon
+
 <nowiki>
-  LEXICON Noun
-  tikka:tik^Ka  Cases   ;
-  loppu:lop^Pu  Cases   ;
-  katto:kat^To  Cases   ;
-  ...
+    
+      LEXICON Noun
+      tikka:tik^Ka  Cases   ;
+      loppu:lop^Pu  Cases   ;
+      katto:kat^To  Cases   ;
+      ...
+    
 </nowiki>
 
 The first entry consists of the morphological form `tikka` (woodpecker),
@@ -119,18 +128,24 @@ Here the last plosive of `tikka` is subject to gradation, which we mark
 with `^K` in the morpho-phonological form of the word.
 
 The continuation-class `Cases` in turn looks like
+
 <nowiki>
-  LEXICON Cases
-  +SG+NOM:              Final     ;
-  +SG+GEN:n             Final     ;
-  +SG+PAR:^A            Final     ;
-  +SG+TRA:ksi           Final     ;
+
+      LEXICON Cases
+      +SG+NOM:              Final     ;
+      +SG+GEN:n             Final     ;
+      +SG+PAR:^A            Final     ;
+      +SG+TRA:ksi           Final     ;
+
 </nowiki>
 
 and finally `Final` is defined
+
 <nowiki>
-  LEXICON Final
-  0:##    #       ;
+    
+      LEXICON Final
+      0:##    #       ;
+        
 </nowiki>
 
 The continuation-class `#` is a special one, the empty class. It
@@ -139,14 +154,20 @@ signifies that forms end here. Note also how we take care not to use reserved wo
 A valid correspondance is one, which consists of parts from `Root`,
 `Noun`, `Cases` and `Final` in this order. An example of a valid
 correspondance is
+
 <nowiki>
-  0 t i k k a +SG +TRA 0 0 : ## t i k ^K a k s i ##
+    
+      0 t i k k a +SG +TRA 0 0 : ## t i k ^K a k s i ##
+    
 </nowiki>
 
 Here `0` signifies the empty string. In the transducer compiled from the
 lexicon-file this correspondence is represented by the path
+
 <nowiki>
-  0:## t i k k:^K a +SG:k +TRA:s 0:i 0:##
+    
+      0:## t i k k:^K a +SG:k +TRA:s 0:i 0:##
+    
 </nowiki>
 
 Hfst-lexc combines the morpholgical form and morpho-phonological form into
@@ -154,44 +175,50 @@ a string of pairs. This is done separately for each lexicon. The principle
 for combining the strings is easy. Symbols at the same positions are paired
 together and if the strings have unequal length, the shorter one is padded
 with zeros at the end. E.g.
+
 <nowiki>
-  xyx:XYZ       becomes x:X y:Y z:Z
-  xy:XYZ        becomes x:X y:Y 0:Z
-  :##           becomes 0:##
+    
+      xyx:XYZ       becomes x:X y:Y z:Z
+      xy:XYZ        becomes x:X y:Y 0:Z
+      :##           becomes 0:##
+    
 </nowiki>
 
 The lexicon is compiled using the command
+
 <nowiki>
-  hfst-lexc -o grad.hfst grad.lexc
+    
+      hfst-lexc -o grad.hfst grad.lexc
+    
 </nowiki>
 
 File `grad.lexc` looks as follows:
 
 <nowiki>
-
-Multichar_Symbols
-          ^T ^K ^P
-          ^A
-          +SG +NOM +GEN +PAR +TRA
-          ##
-
-LEXICON Root
-  0:##  Noun    ;
-
-LEXICON Noun
-  tikka:tik^Ka  Cases   ;
-  loppu:lop^Pu  Cases   ;
-  katto:kat^To  Cases   ;
-
-LEXICON Cases
-  +SG+NOM:              Final     ;
-  +SG+GEN:n             Final     ;
-  +SG+PAR:^A            Final     ;
-  +SG+TRA:ksi           Final     ;
-
-LEXICON Final
-  0:##    #       ;
-
+    
+    Multichar_Symbols
+              ^T ^K ^P
+              ^A
+              +SG +NOM +GEN +PAR +TRA
+              ##
+    
+    LEXICON Root
+      0:##  Noun    ;
+    
+    LEXICON Noun
+      tikka:tik^Ka  Cases   ;
+      loppu:lop^Pu  Cases   ;
+      katto:kat^To  Cases   ;
+    
+    LEXICON Cases
+      +SG+NOM:              Final     ;
+      +SG+GEN:n             Final     ;
+      +SG+PAR:^A            Final     ;
+      +SG+TRA:ksi           Final     ;
+    
+    LEXICON Final
+      0:##    #       ;
+    
 </nowiki>
 
 Here `grad.hfst` is the name of the transducer-file, that is produced as output.
@@ -213,10 +240,11 @@ do not undergo any variation. Thus we write the full alphabet of a
 language to our source file, for our simple Finnish example we can cope
 with lower case alphabet a through z, å, ä, ö, ¨ and ¸, which can be considered
 the alphabet one mainly uses writing Finnish.
+
 <nowiki>
-
-  Alphabet a b c d e f g h i j k l m n o p q r s t u v w x y z å ä ö ¨ ¸
-
+    
+      Alphabet a b c d e f g h i j k l m n o p q r s t u v w x y z å ä ö ¨ ¸
+    
 </nowiki>
 
 The part of alphabet that undergoes variation is second part to take in
@@ -234,10 +262,13 @@ grade we have more variants; k can become g, j or v, or &#8217; or even disappea
 for which we use digit 0 and mark thusly `%^K:&#8217; %^K:v %^K:0 %^K:g %^K:j`.
 Performing same listing for other stops we can add gradation to our set
 of feasible pairs:
+
 <nowiki>
-  Alphabet a b c d e f g h i j k l m n o p q r s t u v w x y z å ä ö ¨ ¸
-  %^K:' %^K:v %^K:0 %^K:g %^K:j
-  %^T:l %^T:r %^T:n %^T:0 %^T:d
+    
+      Alphabet a b c d e f g h i j k l m n o p q r s t u v w x y z å ä ö ¨ ¸
+      %^K:' %^K:v %^K:0 %^K:g %^K:j
+      %^T:l %^T:r %^T:n %^T:0 %^T:d
+    
 </nowiki>
 
 Now final step is to recall, that we made symbol `##` in our lexicon to
@@ -257,16 +288,19 @@ so forth. For this purpose twolc lets us define named variables called sets,
 which used thereafter apply for any of the member in named set. For Finnish
 morphophonology we now write all phonologically motivated sets of characters
 we might use in rules::
+
 <nowiki>
-  Sets
-        Cons = b c d f g h j k l m n p q r s t v w x z ' %^K %^P %^T  ;
-        Vowel = a e i o u y ä ö %^A %^O %^U ;
-        GradationMP = %^K %^P %^T ;
-        VowelHarmonyMP = %^A %^O %^U ;
-        VclessStop = k p t ;
-        Liquid = l r ;
-        HighLabial = u y ;
-        BackVowel = a o u ;
+    
+      Sets
+            Cons = b c d f g h j k l m n p q r s t v w x z ' %^K %^P %^T  ;
+            Vowel = a e i o u y ä ö %^A %^O %^U ;
+            GradationMP = %^K %^P %^T ;
+            VowelHarmonyMP = %^A %^O %^U ;
+            VclessStop = k p t ;
+            Liquid = l r ;
+            HighLabial = u y ;
+            BackVowel = a o u ;
+    
 </nowiki>
 
 For all the gradation rules, the right side context determines whether weak
@@ -275,10 +309,13 @@ and all grades, and we want to avoid rewriting this potentially complex
 context for every rule, twolc provides way to define macros. The basic rule
 is that weak grade appears in in closed syllabi, so we sketch a definition
 of closed syllable macros named ClosedOffset and ClosedCoda like so:
+
 <nowiki>
-  Definitions
-        ClosedOffset = Cons: [ Cons: | #:0 ] ;
-        ClosedCoda = Vowel ClosedOffset ;
+    
+      Definitions
+            ClosedOffset = Cons: [ Cons: | #:0 ] ;
+            ClosedCoda = Vowel ClosedOffset ;
+    
 </nowiki>
 
 The main part for selecting variant of gradation lies now in the left context,
@@ -286,31 +323,43 @@ so next thing to do is plain write the contexts. In simplest cases we have
 context of one leftwards, that is when weak grade directly assimilates to
 a nasal. Combining this left context and right context of closed syllable
 for right context we get 
+
 <nowiki>
-k:g <=> n _ ClosedCoda
+    
+    k:g <=> n _ ClosedCoda
+    
 </nowiki>
+
 <nowiki>
-p:m <=> m _ ClosedCoda
+    
+    p:m <=> m _ ClosedCoda
+    
 </nowiki>
 
 and so forth, which we can further abbreviate, because of shared contexts:
-<nowiki>
-  "Gradation after nasals"
-  Cx:Cy <=> Cz _ ClosedCoda ; where Cx in GradationMP
-                                  Cy in ( g m n )
-                                  Cz in ( n m n )
-                            matched ;
 
-   ...
+<nowiki>
+    
+      "Gradation after nasals"
+      Cx:Cy <=> Cz _ ClosedCoda ; where Cx in GradationMP
+                                      Cy in ( g m n )
+                                      Cz in ( n m n )
+                                matched ;
+    
+       ...
+    
 </nowiki>
 
 Filling in the gaps, we get complete ruleset which covers the variation needed
 for these examples. Only potential thing to do is to declare the variables used
 in rules, such as `Cx`, `Cy` and `Cz`. This is done in beginning of file
 in rule-variables declaration, that looks like this:
+
 <nowiki>
-  Rule-variables
-        Cx Cy Cz Vx Vy ;
+    
+      Rule-variables
+            Cx Cy Cz Vx Vy ;
+    
 </nowiki>
 
 When rule-variables are declared separately, the compiler can handle them
@@ -326,8 +375,11 @@ average GNU style command line tool, to name input file you use
 of the options you may call `--help`. Most typically you will always need
 only to call `hfst-twolc --input rules.twol --output rules.hfst`. For
 this Finnish gradation case it is:
+
 <nowiki>
-  hfst-twolc --input gradation-rules.twol --output gradation-rules.hfst --resolve
+    
+      hfst-twolc --input gradation-rules.twol --output gradation-rules.hfst --resolve
+    
 </nowiki>
 
 Even in this relatively simple case hfst-twolc will produce quite a lot of

@@ -39,33 +39,50 @@ If output parameter is not given, the transducer or text output will be written 
 
 If the resulting transducer is written into the standard output stream, warnings and verbose output are printed to standard error stream instead of standard output. Error messages are always printed to standard error stream.
 
-Input parameters for unary operator tools 
+## Input parameters for unary operator tools 
+
 The input filename may also be specified as free argument of command line or given through standard input, that is, the following are equivalent in terms of input file processing:
 
-hfst-toolname --input=transducer.hfst
-hfst-toolname transducer.hfst
-cat transducer.hfst | hfst-toolname
+<nowiki>
+    
+    hfst-toolname --input=transducer.hfst
+    hfst-toolname transducer.hfst
+    cat transducer.hfst | hfst-toolname
+    
+    hfst-toolname --input=text.txt
+    hfst-toolname text.txt
+    cat text.txt | hfst-toolname
+    
+</nowiki>
 
-hfst-toolname --input=text.txt
-hfst-toolname text.txt
-cat text.txt | hfst-toolname
 Unary operations are:
 
-hfst-determinize, hfst-fst2strings, hfst-fst2txt, hfst-fst2fst, hfst-head, hfst-invert, hfst-minimize, hfst-name, hfst-project, hfst-push-weights, hfst-remove-epsilons, hfst-repeat, hfst-reverse, hfst-split, hfst-strings2fst, hfst-summarize, hfst-tail, hfst-txt2fst
+[[hfst-determinize|HfstDeterminize]], [[hfst-fst2strings|HfstFst2Strings]], [[hfst-fst2txt|HfstFst2Txt]], [[hfst-fst2fst|HfstFst2Fst]], [[hfst-head|HfstHead]], [[hfst-invert|HfstInvert]], [[hfst-minimize|HfstMinimize]], [[hfst-name|HfstName]], [[hfst-project|HfstProject]], [[hfst-push-weights|HfstPushWeights]], [[hfst-remove-epsilons|HfstRemoveEpsilons]], [[hfst-repeat|HfstRepeat]], [[hfst-reverse|HfstReverse]], [[hfst-split|HfstSplit]], [[hfst-strings2fst|HfstStrings2Fst]], [[hfst-summarize|HfstSummarize]], [[hfst-tail|HfstTail]], [[hfst-txt2fst|HfstTxt2Fst]]
 
-Parameters for binary operator tools 
--1, --input1=FILENAME	Read first input transducer from FILENAME
--2, --input2=FILENAME	Read second input transducer from FILENAME
+## Parameters for binary operator tools 
+
+<nowiki>
+    
+    -1, --input1=FILENAME	Read first input transducer from FILENAME
+    -2, --input2=FILENAME	Read second input transducer from FILENAME
+    
+</nowiki>
+
 It is also possible to give one or both of the filenames as free arguments on command line, that is, all following are equivalent in terms of processing:
 
-hfst-toolname --input1=first.hfst --input2=second.hfst
-hfst-toolname first.hfst second.hfst
-hfst-toolname --input1=first.hfst second.hfst
-hfst-toolname --input2=second.hfst first.hfst
-cat first.hfst | hfst-toolname --input2=second.hfst
-cat first.hfst | hfst-toolname second.hfst
-cat second.hfst | hfst-toolname --input1=first.hfst
-If the binary operator is not commutative, the input1 or first transducer is the first or leftmost operand. E.g. for composition input1’s output level is matched against input2’s input level.
+<nowiki>
+    
+    hfst-toolname --input1=first.hfst --input2=second.hfst
+    hfst-toolname first.hfst second.hfst
+    hfst-toolname --input1=first.hfst second.hfst
+    hfst-toolname --input2=second.hfst first.hfst
+    cat first.hfst | hfst-toolname --input2=second.hfst
+    cat first.hfst | hfst-toolname second.hfst
+    cat second.hfst | hfst-toolname --input1=first.hfst
+    
+</nowiki>
+
+If the binary operator is not commutative, the `input1` or first transducer is the first or leftmost operand. E.g. for composition `input1`’s output level is matched against `input2`’s input level.
 
 Binary operations are:
 

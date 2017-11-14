@@ -253,13 +253,13 @@ of variations; the gradation concerns all stops, and it is complex, and does
 not really have a trivially definable context to tell us exactly which stops
 undergo gradation, so we have encoded this information on lexicon side by using
 special characters `^K`, `^P` and `^T`, which always gradate, leaving
-other k&#8217;s, p&#8217;s and t&#8217;s non-gradating. This leaves us to define the actual
+other k's, p's and t's non-gradating. This leaves us to define the actual
 variants gradation may cause: For strong grade k is k, p is p and t is t,
-which we mark as `%^K:k` and so forth (here&#8217;s one catch, many of the
+which we mark as `%^K:k` and so forth (here's one catch, many of the
 characters in ASCII set field apart from alphabets bear special meaning to
 twolc, so you need to always remember to prepend a % to them). For the weak
-grade we have more variants; k can become g, j or v, or &#8217; or even disappear,
-for which we use digit 0 and mark thusly `%^K:&#8217; %^K:v %^K:0 %^K:g %^K:j`.
+grade we have more variants; k can become g, j or v, or ' or even disappear,
+for which we use digit 0 and mark thusly `%^K:' %^K:v %^K:0 %^K:g %^K:j`.
 Performing same listing for other stops we can add gradation to our set
 of feasible pairs:
 

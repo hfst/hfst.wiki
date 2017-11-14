@@ -125,7 +125,7 @@ Legal parameters of `FORMAT` depend on backend library supports compiled in HFST
 | optimized-lookup-weighted, olw, optimized-lookup, ol | HFST's lookup-optimized automata with weights | Not supported by hfst-regexp2fst or hfst-sfstpl2fst |
 | optimized-lookup-unweighted, olu | HFST's lookup-optimized automata without weights | Not supported by hfst-regexp2fst or hfst-sfstpl2fst |
 
-Tools that take transducer(s) as input use the backend functions of the input transducers and write output in the same format. To use the functions of a different transducer library, the user must perform explicit conversion with hfst-fst2fst. For example, if transducer.sfst is a binary transducer in SFST format and the user wishes to use foma's inversion function and get the result in SFST format, the following commands are needed:
+Tools that take transducer(s) as input use the backend functions of the input transducers and write output in the same format. To use the functions of a different transducer library, the user must perform explicit conversion with [[hfst-fst2fst|HfstFst2Fst]]. For example, if `transducer.sfst` is a binary transducer in SFST format and the user wishes to use foma's inversion function and get the result in SFST format, the following commands are needed:
 
 <nowiki>
     
@@ -133,7 +133,7 @@ Tools that take transducer(s) as input use the backend functions of the input tr
     
 </nowiki>
 
-The optimized lookup backend format is not supported by most tools, as it is mainly intended for fast lookup. The tools that support it are hfst-lookup, hfst-fst2fst, hfst-txt2fst, hfst-fst2txt, hfst-strings2fst and hfst-format.
+The optimized lookup backend format is not supported by most tools, as it is mainly intended for fast lookup. The tools that support it are [[hfst-lookup|HfstLookup]], [[hfst-fst2fst|HfstFst2Fst]], [[hfst-txt2fst|HfstTxt2Fst]], [[hfst-fst2txt|HfstFst2Txt]], [[hfst-strings2fst|HfstStrings2Fst]] and [[hfst-format|HfstFormat]].
 
 ## Parameters for tools that support weights given on the command line (TODO???)
 
@@ -161,7 +161,7 @@ In order to allow different input modes for various functionalities, it was foun
 
 HFST 3 stores automata in HFST automata container format, which consists of HFST3\0 magic sequence, HFST 3 metadata header, and the backend's own automaton in original format.
 
-For operations that input and output transducers, the output is always of same type as input(s) and this cannot be overriden (except for hfst-fst2fst). The command line tools are file-format independent, they select the function based on the input data type. All input transducers are assumed to have the same binary format (which is concluded from the first transducer in the first transducer input). In the text-to-transducer tools, the format is selected by the user with options. To convert between different transducer binary formats, the tool hfst-fst2fst is provided. Tools which operate on multiple transducers, will issue error message if fed with different types of transducers.
+For operations that input and output transducers, the output is always of same type as input(s) and this cannot be overriden (except for [[hfst-fst2fst|HfstFst2Fst]]). The command line tools are file-format independent, they select the function based on the input data type. All input transducers are assumed to have the same binary format (which is concluded from the first transducer in the first transducer input). In the text-to-transducer tools, the format is selected by the user with options. To convert between different transducer binary formats, the tool [[hfst-fst2fst|HfstFst2Fst]] is provided. Tools which operate on multiple transducers, will issue error message if fed with different types of transducers.
 
 ## Transducer input and output 
 
@@ -171,9 +171,9 @@ If tools that take a single transducer input are used, the tools repeat the oper
 
 The tools that take two transducer inputs repeat the operation pairwise for each pair of transducers read from the inputs. The transducer inputs must contain the same number of transducers, else the program exits and prints an error message. An exception is the case where the first input contains one or more transducers and the second one exactly one transducer. In this case the operation is applied for each transducer in the first input so that the second transducer remains the same all the time.
 
-The tool hfst-compose-intersect allows both transducer inputs contain one or more transducers and the inputs can have a different number of transducers. The tool applies composing intersection for each transducer in the first input so that the set of transducers (i.e. all transducers read from the second input) remains same all the time.
+The tool [[hfst-compose-intersect|HfstComposeIntersect]] allows both transducer inputs contain one or more transducers and the inputs can have a different number of transducers. The tool applies composing intersection for each transducer in the first input so that the set of transducers (i.e. all transducers read from the second input) remains same all the time.
 
-To further operate on sequences of transducers, tools hfst-head, hfst-tail and hfst-split can be used.
+To further operate on sequences of transducers, tools [[hfst-head|HfstHead]], [[hfst-tail|HfstTail]] and [[hfst-split|HfstSplit]] can be used.
 
 ## Transition symbols 
 

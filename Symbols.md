@@ -33,7 +33,7 @@ These strings are used when referring to those symbols in individual transitions
     
 </nowiki>
 
-or reading and printing transitions in AT&T format:
+or reading and printing transitions in AT&T (or prolog) format (hfst-txt2fst, hfst-fst2txt):
 
  <nowiki>
     
@@ -44,6 +44,8 @@ or reading and printing transitions in AT&T format:
 </nowiki>
 
 There is also a shorter string for epsilon in AT&T format, `@0@`.
+
+In hfst-regexp2fst, hfst-xfst, hfst-lexc regexps:
 
 The syntax of regular expressions follows the Xerox formalism,
 where the following symbols are used instead: `0` for epsilon, and `?` for unknown and identity.
@@ -73,7 +75,7 @@ Note that unknowns and identities are expanded with the symbols that the express
     
 </nowiki>
 
-In [[hfst-lookup|HfstLookup]], the epsilon is printed as empty string and unknowns and identities as such and as those symbols that they are matched with:
+In [[hfst-lookup|HfstLookup]], the epsilon is printed as empty string and unknowns and identities as such and as those symbols that they are matched with (todo: for OL transducers, unknowns on output side are not expanded):
 
  <nowiki>
     
@@ -103,3 +105,6 @@ The same goes for [[hfst-fst2strings|HfstFst2Strings]]:
     
 </nowiki>
 
+In [[hfst-strings2fst|HfstStrings2Fst]], unknowns and identities possible, but not expanded and must be separated by spaces (this is true for all special and multi character symbols?).
+
+In [[hfst-sfstpl2fst|HfstSfstPl2Fst]] no unknowns or identities, not part of SFST formalism.

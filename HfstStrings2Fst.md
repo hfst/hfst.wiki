@@ -65,10 +65,10 @@ Below are four possible ways to create a transducer that maps ='cat'= to ='dog'=
 
 | *options used* | *input* | *explanation* |
 | -------------- | ------- | ------------- |
-| none | 'cat:dog' | as string pairs (the default representation) |
-| `--has-spaces` | 'c a t:d o g' | as string pairs with (one or more) spaces between each symbol |
-| `--pairstrings` | 'c:da:ot:g' | as symbol pair strings (as in SFST) |
-| `--has-spaces --pairstrings` | 'c:d a:o t:g' | as symbol pairs separated by (one of more) spaces |
+| none | `cat:dog` | as string pairs (the default representation) |
+| `--has-spaces` | `c a t:d o g` | as string pairs with (one or more) spaces between each symbol |
+| `--pairstrings` | `c:da:ot:g` | as symbol pair strings (as in SFST) |
+| `--has-spaces` `--pairstrings` | `c:d a:o t:g` | as symbol pairs separated by (one of more) spaces |
 
 In space separated representations, the spaces are obligatory.  A sequence of several spaces is equivalent to a single space.  Consecutive letters are then interpreted as single (multi-character) symbols.  Spaces before and after the colon ':' are optional in the string pair representation.
 
@@ -121,7 +121,7 @@ into a single transducer.
 
 ### Multichar symbols
 
-Suppose that we have a file =symbols.txt= which contains the strings which we want to tokenize as single symbols (when we are not using the spaces as separators between symbols or symbol pairs):
+Suppose that we have a file `symbols.txt` which contains the strings which we want to tokenize as single symbols (when we are not using the spaces as separators between symbols or symbol pairs):
 
 <nowiki>
     
@@ -144,7 +144,7 @@ will then create the same result as we would have got by:
 
 <nowiki>
     
-    echo &#39;@0@:foo baz:bar&#39; | hfst-strings2fst -p -S
+    echo '@0@:foo baz:bar' | hfst-strings2fst -p -S
     
 </nowiki>
 

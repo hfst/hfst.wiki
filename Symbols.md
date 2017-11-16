@@ -104,7 +104,20 @@ The same goes for [[hfst-fst2strings|HfstFst2Strings]]:
     
 </nowiki>
 
-Flag diacritics are by default neither obeyed or printed in hfst-fst2strings:
+In hfst-lookup, flag diacritics are by default _obeyed_ and _not_ _printed_:
+
+<nowiki>
+    
+    >>> echo '"@U.FOO.ON@" foo:bar "@U.FOO.ON@"' | hfst-regexp2fst > regexp_pass.hfst
+    >>> echo '"@U.FOO.ON@" foo:bar "@U.FOO.OFF@"' | hfst-regexp2fst > regexp_fail.hfst
+    >>> echo "foo" | hfst-lookup regexp_pass.hfst
+    foo     bar     0.000000
+    >>> echo "foo" | hfst-lookup regexp_fail.hfstol
+    foo     foo+?   inf
+    
+</nowiki>
+
+In hfst-fst2strings, flag diacritics are by default _neither_ _obeyed_ _or_ _printed_:
 
 <nowiki>
 

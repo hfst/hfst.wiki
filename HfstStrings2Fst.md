@@ -150,4 +150,4 @@ will then create the same result as we would have got by:
 
 ## See also
 
-HfstFst2Strings
+[[HfstFst2Strings]]

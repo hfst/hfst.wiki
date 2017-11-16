@@ -138,3 +138,5 @@ In hfst-fst2strings, flag diacritics are by default _neither_ _obeyed_ _nor_ _pr
 In [[hfst-strings2fst|HfstStrings2Fst]], epsilons, unknowns and identities must be separated by spaces. This is true for all special and other multi-character symbols.
 
 In [[hfst-sfstpl2fst|HfstSfstPl2Fst]], unknowns and identities cannot be used as they are not part of the SFST formalism. Also, the symbol for epsilon is `<>` and agreement variables must be used instead of flag diacritics.
+
+In [[hfst-substitute|HfstSubstitute]], all special symbols are supported. For epsilon, unknown and identity, the internal representations (`@_EPSILON_SYMBOL_@` etc.) are recognized. The tool just performs a simple symbol substitution without considering any semantics.

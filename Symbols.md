@@ -5,13 +5,17 @@ in a transducer has an input and output symbol. If the input symbol of a transit
 matches a symbol of an input string, it is consumed and an output symbol equal to the output symbol
 of the transition is produced.
 
-There are some special symbols: the epsilon, unknown and identity.
+There are some special symbols, including the _epsilon_, _unknown_ and _identity_.
 Epsilon on input side consumes no symbol, epsilon on output side produces no symbol.
 The unknown on input side matches any symbol, the unknown on output side produces any symbol.
 If unknown is on both sides of a transition, it matches any symbol and produces any symbol other than the one that was matched on the input side.
 The identity matches any symbol and produces the same symbol. It must always occur on both sides of a transition.
-There is also a class of special symbols, called flag diacritics. They are of form
+There is also a class of special symbols, called _flag_ _diacritics_. They are of form
 `@[PNDRCU][.][A-Z]+([.][A-Z]+)?@`
+
+Various tools differ in the way they handle special symbols, both in semantics and outward appearance.
+
+## Tools hfst-fst2txt and hfst-txt2fst
 
 The internal string representation for epsilon is `@_EPSILON_SYMBOL_@`,
 for unknown `@_UNKNOWN_SYMBOL_@` and for identity `@_IDENTITY_SYMBOL_@`.

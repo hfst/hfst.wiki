@@ -45,6 +45,6 @@ The help message:
 
 ## More information
 
-See the [[ftp://ftp.ims.uni-stuttgart.de/pub/corpora/SFST/SFST-Manual.pdf][SFST manual]] for more information
+See the [SFST manual](ftp://ftp.ims.uni-stuttgart.de/pub/corpora/SFST/SFST-Manual.pdf) for more information
 on the SFST programming language syntax.
 

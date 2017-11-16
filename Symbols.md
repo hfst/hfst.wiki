@@ -104,6 +104,22 @@ The same goes for [[hfst-fst2strings|HfstFst2Strings]]:
     
 </nowiki>
 
+Flag diacritics are by default neither obeyed or printed in hfst-fst2strings:
+
+<nowiki>
+
+    >>> echo '"@U.FOO.ON@" foo:bar "@U.FOO.ON@"' | hfst-regexp2fst > regexp_pass.hfst
+    >>> echo '"@U.FOO.ON@" foo:bar "@U.FOO.OFF@"' | hfst-regexp2fst > regexp_fail.hfst
+    >>> hfst-fst2strings regexp_pass.hfst
+    foo:bar
+    >>> hfst-fst2strings regexp_pass.hfst --xfst print-flags
+    @U.FOO.ON@foo@U.FOO.ON@:@U.FOO.ON@bar@U.FOO.ON@
+    >>> hfst-fst2strings regexp_fail.hfst
+    foo:bar
+    >>> hfst-fst2strings regexp_fail.hfst --xfst obey-flags
+    
+</nowiki>
+
 ## Other tools
 
 In [[hfst-strings2fst|HfstStrings2Fst]], epsilons, unknowns and identities must be separated by spaces. This is true for all special and other multi-character symbols.

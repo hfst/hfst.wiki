@@ -11,12 +11,7 @@ The unknown on input side matches any symbol, the unknown on output side produce
 If unknown is on both sides of a transition, it matches any symbol and produces any symbol other than the one that was matched on the input side.
 The identity matches any symbol and produces the same symbol. It must always occur on both sides of a transition.
 There is also a class of special symbols, called flag diacritics. They are of form
-
- <nowiki>
-    
-    @[PNDRCU][.][A-Z]+([.][A-Z]+)?@
-    
-</nowiki>
+`@[PNDRCU][.][A-Z]+([.][A-Z]+)?@`
 
 The internal string representation for epsilon is `@_EPSILON_SYMBOL_@`,
 for unknown `@_UNKNOWN_SYMBOL_@` and for identity `@_IDENTITY_SYMBOL_@`.
@@ -33,7 +28,7 @@ These strings are used when referring to those symbols in individual transitions
     
 </nowiki>
 
-or reading and printing transitions in AT&T (or prolog) format (hfst-txt2fst, hfst-fst2txt):
+or reading and printing transitions in AT&T (or prolog) format (tools [[hfst-txt2fst|HfstTxt2Fst]] and [[hfst-fst2txt|HfstFst2Fst]]):
 
  <nowiki>
     
@@ -45,13 +40,9 @@ or reading and printing transitions in AT&T (or prolog) format (hfst-txt2fst, hf
 
 There is also a shorter string for epsilon in AT&T format, `@0@`.
 
-In hfst-regexp2fst, hfst-xfst, hfst-lexc regexps:
+## Regular expressions
 
-The syntax of regular expressions follows the Xerox formalism,
-where the following symbols are used instead: `0` for epsilon, and `?` for unknown and identity.
-On either side of a transition, `?` means the unknown. As a single symbol, `?` means identity-to-identity transition.
-On both sides of a transition `?` means the combination of unknown-to-unknown AND identity-to-identity transitions.
-If unknown-to-unknown transition is needed, it can be given as the subtraction `[?:? - ?]`. Some examples:
+The syntax of regular expressions (tools [[hfst-regexp2fst|HfstRegexp2Fst]], [[hfst-xfst|HfstXfst]], [[hfst-lexc|HfstLexc]]) follows the Xerox formalism, where the following symbols are used instead: `0` for epsilon, and `?` for unknown and identity. On either side of a transition, `?` means the unknown. As a single symbol, `?` means identity-to-identity transition. On both sides of a transition `?` means the combination of unknown-to-unknown AND identity-to-identity transitions. If unknown-to-unknown transition is needed, it can be given as the subtraction `[?:? - ?]`. Some examples:
 
  <nowiki>
     
@@ -74,6 +65,10 @@ Note that unknowns and identities are expanded with the symbols that the express
     '? foo bar:?' # equal to [[?|foo|bar] foo [bar:?|bar:bar|bar:foo]]
     
 </nowiki>
+
+Also note that flag diacritics contain `@` so they must be escaped with quotes if used in regular expressions, e.g. `"@U.FOO.ON@"`.
+
+## Tools hfst-lookup and hfst-fst2strings
 
 In [[hfst-lookup|HfstLookup]], the epsilon is printed as empty string and unknowns and identities as such and as those symbols that they are matched with (todo: for OL transducers, unknowns on output side are not expanded):
 
@@ -105,6 +100,8 @@ The same goes for [[hfst-fst2strings|HfstFst2Strings]]:
     
 </nowiki>
 
-In [[hfst-strings2fst|HfstStrings2Fst]], unknowns and identities possible, but not expanded and must be separated by spaces (this is true for all special and multi character symbols?).
+## Other tools
 
-In [[hfst-sfstpl2fst|HfstSfstPl2Fst]] no unknowns or identities, not part of SFST formalism.
+In [[hfst-strings2fst|HfstStrings2Fst]], epsilons, unknowns and identities must be separated by spaces. This is true for all special and other multi-character symbols.
+
+In [[hfst-sfstpl2fst|HfstSfstPl2Fst]], unknowns and identities cannot be used as they are not part of the SFST formalism. Also, the symbol for epsilon is `<>` and agreement variables must be used instead of flag diacritics.

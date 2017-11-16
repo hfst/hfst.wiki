@@ -86,7 +86,7 @@ In [[hfst-lookup|HfstLookup]], the epsilon is printed as empty string and unknow
     
 </nowiki>
 
-The same goes for [[hfst-fst2strings|HfstFst2Strings]]:
+In [[hfst-fst2strings|HfstFst2Strings]], epsilon, unknown and identity are pritned as such:
 
  <nowiki>
     

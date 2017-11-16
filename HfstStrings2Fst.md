@@ -42,8 +42,8 @@ The help message:
     Option --norm precedes option --log.
     The FILE of option -m lists all multichar-symbols, each symbol
     on its own line.
-    Backslash &#39;\&#39; may be used to escape &#39;:&#39;, tab and itself. For any
-    other symbol x &#39;\x&#39; means x literally, i.e. is the same as &#39;x&#39;.
+    Backslash '\' may be used to escape ':', tab and itself. For any
+    other symbol x, '\x' means x literally, i.e. is the same as 'x'.
     The weight of a string can be given after the string separated
     by a tabulator. The weight cannot be zero.
     
@@ -66,9 +66,9 @@ Below are four possible ways to create a transducer that maps ='cat'= to ='dog'=
 | *options used* | *input* | *explanation* |
 | -------------- | ------- | ------------- |
 | none | 'cat:dog' | as string pairs (the default representation) |
-| --has-spaces | 'c a t:d o g' | as string pairs with (one or more) spaces between each symbol |
-| --pairstrings | 'c:da:ot:g' | as symbol pair strings (as in SFST) |
-| --has-spaces --pairstrings | 'c:d a:o t:g' | as symbol pairs separated by (one of more) spaces |
+| --has-spaces |Â 'c a t:d o g' | as string pairs with (one or more) spaces between each symbol |
+| --pairstrings |Â 'c:da:ot:g' | as symbol pair strings (as in SFST) |
+| --has-spaces --pairstrings |Â 'c:d a:o t:g' | as symbol pairs separated by (one of more) spaces |
 
 In space separated representations, the spaces are obligatory.  A sequence of several spaces is equivalent to a single space.  Consecutive letters are then interpreted as single (multi-character) symbols.  Spaces before and after the colon &#39;:&#39; are optional in the string pair representation.
 

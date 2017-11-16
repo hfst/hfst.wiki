@@ -44,12 +44,12 @@ The help message:
     and col 2 gives TLABEL specifications.
     
     Examples:
-      hfst-substitute -i tr.hfst -o tr_relabeled.hfst -f &#39;a&#39; -t &#39;A&#39;
-          relabel all symbols &#39;a&#39; with &#39;A&#39;
-      hfst-substitute -i tr.hfst -o tr_relabeled.hfst -f &#39;a:b&#39; -t &#39;A:B&#39;
-          relabel all arcs &#39;a:b&#39; with &#39;A:B&#39;
-      hfst-substitute -i tr.hfst -o tr_relabeled.hfst -f &#39;a:b&#39; -T repl.hfst
-          replace all arcs &#39;a:b&#39; with transducer repl.hfst
+      hfst-substitute -i tr.hfst -o tr_relabeled.hfst -f 'a' -t 'A'
+          relabel all symbols 'a' with 'A'
+      hfst-substitute -i tr.hfst -o tr_relabeled.hfst -f 'a:b' -t 'A:B'
+          relabel all arcs 'a:b' with 'A:B'
+      hfst-substitute -i tr.hfst -o tr_relabeled.hfst -f 'a:b' -T repl.hfst
+          replace all arcs 'a:b' with transducer repl.hfst
     
     Report bugs to <hfst-bugs@helsinki.fi> or directly to our bug tracker at:
     <https://sourceforge.net/tracker/?atid=1061990&group_id=224521&func=browse>

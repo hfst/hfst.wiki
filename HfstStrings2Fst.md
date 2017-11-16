@@ -66,11 +66,11 @@ Below are four possible ways to create a transducer that maps ='cat'= to ='dog'=
 | *options used* | *input* | *explanation* |
 | -------------- | ------- | ------------- |
 | none | 'cat:dog' | as string pairs (the default representation) |
-| --has-spaces | 'c a t:d o g' | as string pairs with (one or more) spaces between each symbol |
-| --pairstrings | 'c:da:ot:g' | as symbol pair strings (as in SFST) |
-| --has-spaces --pairstrings | 'c:d a:o t:g' | as symbol pairs separated by (one of more) spaces |
+| `--has-spaces` | 'c a t:d o g' | as string pairs with (one or more) spaces between each symbol |
+| `--pairstrings` | 'c:da:ot:g' | as symbol pair strings (as in SFST) |
+| `--has-spaces --pairstrings` | 'c:d a:o t:g' | as symbol pairs separated by (one of more) spaces |
 
-In space separated representations, the spaces are obligatory.  A sequence of several spaces is equivalent to a single space.  Consecutive letters are then interpreted as single (multi-character) symbols.  Spaces before and after the colon &#39;:&#39; are optional in the string pair representation.
+In space separated representations, the spaces are obligatory.  A sequence of several spaces is equivalent to a single space.  Consecutive letters are then interpreted as single (multi-character) symbols.  Spaces before and after the colon ':' are optional in the string pair representation.
 
 ## Special symbols
 
@@ -78,16 +78,16 @@ Special symbols recognized by the tool:
 
 | *symbol* | *representations recognized* | *note* |
 | -------- | ---------------------------- | ------ |
-| epsilon | ='@0@'=, ='@_EPSILON_SYMBOL_@'= | additional representations of the epsilon can be given with the option =-e EPS= |
-| space | =' '=, ='@_SPACE_@'= | an unescaped space separates the symbols or symbol pairs in space separated input |
-| colon | =':'=, ='@_COLON_@'= | an unescaped colon separates input and output strings (in string pairs) or input and output symbols (in pair strings) |
-| tab | ='@_TAB_@'= | an unescaped tabulating character separates the string and weight fields |
+| epsilon | `@0@`, `@_EPSILON_SYMBOL_@` | additional representations of the epsilon can be given with the option `-e EPS` |
+| space | ` `, `@_SPACE_@` | an unescaped space separates the symbols or symbol pairs in space separated input |
+| colon | `:`, `@_COLON_@` | an unescaped colon separates input and output strings (in string pairs) or input and output symbols (in pair strings) |
+| tab | `@_TAB_@` | an unescaped tabulating character separates the string and weight fields |
 
 ## Examples
 
 ### Weighting
 
-If we have a file =strings.txt=
+If we have a file `strings.txt`
 
  <nowiki>
     
@@ -115,8 +115,8 @@ give as output the probabilities of each word:
     
 </nowiki>
 
-Note that we use =openfst-tropical= as implementation format, because we need the weights.
-We also use =--disjunct-strings= because we want to disjunct all strings given in =strings.txt=
+Note that we use `openfst-tropical` as implementation format, because we need the weights.
+We also use `--disjunct-strings` because we want to disjunct all strings given in `strings.txt`
 into a single transducer.
 
 ### Multichar symbols

@@ -117,7 +117,7 @@ In hfst-lookup, flag diacritics are by default _obeyed_ and _not_ _printed_:
     
 </nowiki>
 
-In hfst-fst2strings, flag diacritics are by default _neither_ _obeyed_ _or_ _printed_:
+In hfst-fst2strings, flag diacritics are by default _neither_ _obeyed_ _nor_ _printed_:
 
 <nowiki>
 

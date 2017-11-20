@@ -81,9 +81,6 @@ Also copy the distribution tarball to github as well as the LGPL version contain
 Copy the release information in `NEWS` to github.
 
 
-(TODO: read through and transform to mediawiki format the rest of this page)
-
-
 ## Debian packages
 
 Debian packages for hfst and python bindings are released as part of Apertium.

@@ -99,7 +99,7 @@ Command line tools are released as part of Apertium.
 
 ## Python bindings
 
-See instructions (here)[https://packaging.python.org].
+See instructions [here](https://packaging.python.org).
 Python bindings can be released more often than there are new releases of HFST, just update the fourth digit of the release (`version` in file `python/pypi/setup.py` and `__version__` in `python/hfst/__init__.py`).
 When there is again a new release of HFST available, update also the other numbers and set the fourth number to zero.
 

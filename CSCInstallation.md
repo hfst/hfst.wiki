@@ -126,7 +126,7 @@ Go back to directory `python` and install the python bindings:
 
 ## Updating morphologies
 
-Morphologies can be fetched from http://sourceforge.net/projects/hfst/files/resources/morphological-transducers/. There is a [[HfstInstallMorphologiesScript][script]] for that. By default, the script installs morphologies to the same place where hfst command line tools are located (determined by calling `which hfst-lookup`). If you want to install to a different location, edit the script.
+Morphologies can currently be fetched from [Sourceforge](http://sourceforge.net/projects/hfst/files/resources/morphological-transducers/). There is a [[script|InstallMorphologiesScript]] for that. By default, the script installs morphologies to the same place where hfst command line tools are located (determined by calling `which hfst-lookup`). If you want to install to a different location, edit the script.
 Currently, the following morphologies are installed on Hippu: `english`,  `finnish`,  `french`,  `german`, `italian`, `omorfi`, `swedish`, and `turkish`. (Should `english-bnc` be added?) All morphologies come in two variants, `analyze` and `generate`.
 
 ## Installing other tools

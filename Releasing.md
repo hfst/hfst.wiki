@@ -99,7 +99,7 @@ Command line tools are released as part of Apertium.
 
 ## Python bindings
 
-See instructions [[https://packaging.python.org][here]].
+See instructions (here)[https://packaging.python.org].
 Python bindings can be released more often than there are new releases of HFST, just update the fourth digit of the release (`version` in file `python/pypi/setup.py` and `__version__` in `python/hfst/__init__.py`).
 When there is again a new release of HFST available, update also the other numbers and set the fourth number to zero.
 
@@ -198,7 +198,7 @@ Check that it works
     
 </nowiki>
 
-Windows x86-64 executable installers for different python versions can be fetched from [[https://www.python.org/downloads/windows/][python official pages]].
+Windows x86-64 executable installers for different python versions can be fetched from (python official pages)[https://www.python.org/downloads/windows/).
 You have to upgrade pip, setuptools and wheel:
 
 <nowiki>
@@ -207,14 +207,14 @@ You have to upgrade pip, setuptools and wheel:
     
 </nowiki>
 
-C++ compilers and toolkits can also be fetched from [[https://wiki.python.org/moin/WindowsCompilers][python official pages]].
+C++ compilers and toolkits can also be fetched from (python official pages)[https://wiki.python.org/moin/WindowsCompilers).
 For python 3.5: install 'Microsoft Visual C++ Build Tools 2015' (update: 2017), check 'Win 8.1 SDK' and 'Win 10 SDK'.
 (VC15++: header files `OAIdl.h:473` and `propidlbase.h:319` contain variables named `bool`, they must be changed to `bool_`.)
 
-Python 2.7: First install [[https://www.microsoft.com/en-us/download/details.aspx?id=2092][Microsoft Visual C++ 2008 SP1 Redistributable Package (x64)]] and then
-[[https://www.microsoft.com/en-us/download/details.aspx?id=44266][Microsoft Visual C++ Compiler for Python 2.7]]. NOTE: the compiler does not support C++11 standard! (Basically it is possible to [[http://www.p-nand-q.com/python/building-python-27-with-visual_studio.html][compile python 2.7 interpreter from scratch]] with a newer VC compiler...)
+Python 2.7: First install [Microsoft Visual C++ 2008 SP1 Redistributable Package (x64)](https://www.microsoft.com/en-us/download/details.aspx?id=2092) and then
+[Microsoft Visual C++ Compiler for Python 2.7](https://www.microsoft.com/en-us/download/details.aspx?id=44266). NOTE: the compiler does not support C++11 standard!
 
-Twine (via /c/PythonNN/python.exe -m pip install twine, installed by default to /c/PythonNN/Scripts/twine.exe). See instructions about creating a `.pypirc` file above.
+Twine (via `/c/PythonNN/python.exe -m pip install twine`, installed by default to `/c/PythonNN/Scripts/twine.exe`). See instructions about creating a `.pypirc` file above.
 
 #### Generating the distribution
 

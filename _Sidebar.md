@@ -14,6 +14,8 @@
 
 [[Using hfst with backends|UsingHfstWithOpenfstFomaAndSfst]]
 
+[[For developers|DeveloperPages]]
+
 ## Tutorials
 
 [[A quick start to command line tools|Quick-Start-to-Tools]]

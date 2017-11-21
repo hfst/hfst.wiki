@@ -8,3 +8,4 @@
   * [[Binary morphologies etc.|BinaryMorphologiesEtc]]
   * [[Editing webpages|EditingWebpages]]
   * [[Optimized lookup format|OptimizedLookupFormat]]
+  * [[Web demos|WebDemos]]

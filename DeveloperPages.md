@@ -3,3 +3,4 @@
   * [[Making a release|Releasing]]
   * [[Installation to CSC server|CSCInstallation]]
   * [[Symbol handling|SymbolHandling]]
+  * [[Transducer formats|TransducerFormats]]

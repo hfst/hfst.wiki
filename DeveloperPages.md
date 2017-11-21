@@ -5,3 +5,4 @@
   * [[Symbol handling|SymbolHandling]]
   * [[Transducer formats|TransducerFormats]]
   * [[Transducer header|TransducerHeader]]
+  * [[Binary morphologies etc.|BinaryMorphologiesEtc]]

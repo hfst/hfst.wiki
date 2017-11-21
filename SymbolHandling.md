@@ -1,10 +1,6 @@
 This page is for discussing proposals for handling special symbols and alphabet-affecting operations in HFST.
 
-<nowiki>
-    
-    I have only few general ideas to record: * The user-facing tools should work on _principle of least surprise_, e.g. if you ask to remove symbol <emph>a</emph> totally from an automaton, there should be no way for automaton to match that 'a' anymore * The internal symbols should not be end-user's (as in, command-line user's) concern, Internal characters that work magically need to be supported under the hood and prevented from leaking into automata that are ever visible... with the unfortunate exception of flag diacritics * The flag diacritic logic should still be transparented from the user: for each operation OP(t) working on automaton t, it must be that eliminate-flags(OP(t)) == OP(eliminate-flags(t)), and equally for binary operators etc.. Specifically OP := lookdown needs to be like such.
-
-</nowiki>
+"I have only few general ideas to record: * The user-facing tools should work on _principle of least surprise_, e.g. if you ask to remove symbol 'a' totally from an automaton, there should be no way for automaton to match that 'a' anymore * The internal symbols should not be end-user's (as in, command-line user's) concern, Internal characters that work magically need to be supported under the hood and prevented from leaking into automata that are ever visible... with the unfortunate exception of flag diacritics * The flag diacritic logic should still be transparented from the user: for each operation OP(t) working on automaton t, it must be that eliminate-flags(OP(t)) == OP(eliminate-flags(t)), and equally for binary operators etc.. Specifically OP := lookdown needs to be like such."
 
 ## Harmonize 
 
@@ -26,8 +22,11 @@ on it. We then substitute "b" with epsilon, prune "b" from the alphabet and mini
 Then substituting `b` with `0` yields the transducer `[0* [?|0] 0*]` which is equivalent to the minimal transducer `[?|0]`. 
 So, because freely inserting always harmonizes the transducer in XFST, it is possible that for a transducer `Transducer` and symbol `symbol`:
 
-
-`\`[ [ Transducer / symbol ] , symbol , 0 ]`
+<nowiki>
+    
+    `[ [ Transducer / symbol ] , symbol , 0 ]
+    
+</nowiki>
 
 is not equivalent to `Transducer`.
 
@@ -35,12 +34,16 @@ is not equivalent to `Transducer`.
 
 XFST's substitution is defined as follows
 
-`\`[ [A] , s , L ]`
+<nowiki>
+    
+    `[ [A] , s , L ]
+    
+</nowiki>
 
 which denotes the language of relation derived from `A` by substituting every symbol `x` in the list `L`, for every occurrence of the symbol `s`. 
-For example, `\`[ [a -> b] , b , x y z ]` denotes the same relation as `[a -> [x | y | z]]`. 
+For example, `´[ [a -> b] , b , x y z ]` denotes the same relation as `[a -> [x | y | z]]`. 
 If the list `L` is empty, all the strings and pair of strings containing the symbol are eliminated. 
-For example, `\`[ [a | b:c | c] , b , ]` is equivalent to `[a | c]`.
+For example, `´[ [a | b:c | c] , b , ]` is equivalent to `[a | c]`.
 
 
 *Question:* Should substitute always cause the symbol being replaced to be removed from the alphabet? 
@@ -51,7 +54,7 @@ For example, `\`[ [a | b:c | c] , b , ]` is equivalent to `[a | c]`.
 
 For example:
 
-`\`[ [?:a] , m , k ]`
+`´[ [?:a] , m , k ]`
 
 which tries to replace symbol `m` with symbol `k` in the transducer `[?:a]`.
 
@@ -66,7 +69,7 @@ which tries to replace symbol `m` with symbol `k` in the transducer `[?:a]`.
    * Else, remove =s= from the alphabet and add all symbols in =L= to the alphabet.
    * For all transitions, substitute =s= with each symbol in =L=. Do not perform any expansion of unknown or identity symbols. (If =L= is empty, remove all transitions where =s= is either input or output symbol or both.)
 
-Explanation on how this behaviour is achieved in the HFST regexp parser (`\`[ A , s, L ]`).
+Explanation on how this behaviour is achieved in the HFST regexp parser (`´[ A , s, L ]`).
 
 removed: (1. To avoid harmonization of transducer `A` with list `L`, add all the symbols from the list `L` to the alphabet of the transducer `A`.)
 

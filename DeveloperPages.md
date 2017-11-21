@@ -7,3 +7,4 @@
   * [[Transducer header|TransducerHeader]]
   * [[Binary morphologies etc.|BinaryMorphologiesEtc]]
   * [[Editing webpages|EditingWebpages]]
+  * [[Optimized lookup format|OptimizedLookupFormat]]

@@ -23,7 +23,7 @@ Ready-compiled versions of the morphologies listed here are currently available 
 | [it] Italian | [Morph-It](http://dev.sslmit.unibo.it/linguistics/morph-it.php) | LGPL | | needs preprocessing, then `hfst-strings2fst` |
 | [fr] French | [Morphalou](http://www.cnrtl.fr/lexiques/morphalou/) | Restricted non-free | | needs preprocessing, then `hfst-strings2fst` |
 | [se,smj,sma,smn,sms,sjd] Sámi (Northern, Lule, Southern, Inari, Skolt, Kildin) | [Giellatekno svn](http://giellatekno.uit.no/doc/infra/anonymous-svn.html]) | GPL | | `make hfst` works, otherwise Xerox tools will be used |
-| [fi] Finnish | [Omoefi homepages](http://home.gna.org/omorfi/) | GPLv3 | [Omorfi downloads](http://download.gna.org/omorfi/) | [[HfstFinnish]] | 
+| [fi] Finnish | [Omorfi homepages](http://home.gna.org/omorfi/) | GPLv3 | [Omorfi downloads](http://download.gna.org/omorfi/) | [[HfstFinnish]] | 
 | [de] German | [Morphisto homepages](http://code.google.com/p/morphisto/) | GNU lesser GPL | | `hfst-sfstpl2fst` |
 | [kl] Greenlandic | [University of Tromsø SVN](https://victorio.uit.no/langtech/trunk/st/kal/src/) | Unknown | | Replace xfst with `foma` or `hfst-xfst` |
 | [myv] Erzyan | [Giellatekno svn](https://victorio.uit.no/langtech/trunk/kt/myv/) | Unknown | | [[HfstErzya]] |

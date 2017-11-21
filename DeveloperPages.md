@@ -9,3 +9,4 @@
   * [[Editing webpages|EditingWebpages]]
   * [[Optimized lookup format|OptimizedLookupFormat]]
   * [[Web demos|WebDemos]]
+  * [[Creating spell checkers|CreatingSpellCheckers]]

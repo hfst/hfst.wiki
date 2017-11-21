@@ -9,7 +9,7 @@ Ideally, all language related information is encoded in the transducers:
 *OmorXXAnalyser*, *OmorXXGuesser* and *OmorXXGenerator* 
 (where XX is the language code) run with the *hfst* software. 
 However, the lexicographer may have created language-specific components for some other purpose 
-that can be reused, in which case the [[HAnalyseMethod][HAnalyse]], [[HGuessMethod][HGuess]] and [[HGenerateMethod][HGenerate]] methods may be implemented 
+that can be reused, in which case the HAnalyse, HGuess and HGenerate methods may be implemented 
 as language dependent shell scripts transforming the existing output to the required format. 
 In this case, the shell scripts are better named e.g. _OmorXXAnalyse_, _OmorXXGuess_ and _OmorXXGenerate_, 
 but they are still expected to take the same input and produce output in the same format as the generic methods. 
@@ -25,14 +25,20 @@ Input: kokeilla
 
 Output:
 
-| base form =paradigm tags= | _analysis tags_ |
-| koe =48-d= | _nominal, plural, adessive_ |
-| kokeilla =67= | _verb, active, a-infintive, singular, lative_ |
-| kokeilla =67= | _verb, passive, indicative, present, 4th person, negative_ |
-| kokki =5-a=  | _nominal, plural, adessive_ |
+| *base form + paradigm tags* | *analysis tags* |
+| --------------------------- | --------------- |
+| koe `48-d` | _nominal, plural, adessive_ |
+| kokeilla `67` | _verb, active, a-infintive, singular, lative_ |
+| kokeilla `67` | _verb, passive, indicative, present, 4th person, negative_ |
+| kokki `5-a`  | _nominal, plural, adessive_ |
 
-Method:  <verbatim>
-HAnalyse(Word,OmorXXAnalyser)</verbatim>
+Method:
+
+<nowiki>
+    
+    HAnalyse(Word,OmorXXAnalyser)
+    
+</nowiki>
 
 See: [[HAnalyseMethod][HAnalyse]]
 
@@ -42,14 +48,20 @@ Input: kokeilla
 
 Output:
 
-| base form =paradigm tags= | _model forms_ |
-| kokeilla =67= | _kokeilla, kokeilen, kokeili, kokeilisi, kokeillee, kokeilkoon, kokeillut, kokeiltiin_ |
+| *base form + paradigm tags* | *model forms* |
+| --------------------------- | ------------- |
+| kokeilla `67` | _kokeilla, kokeilen, kokeili, kokeilisi, kokeillee, kokeilkoon, kokeillut, kokeiltiin_ |
 
-Method:  <verbatim>
-for Analysis in HAnalyse(Word,OmorXXAnalyser): 
-    if Analysis.baseform=Word.baseform and not [Analysis.baseform, Analysis.paradigm] in Output: 
-        Output = Output + [[Analysis.baseform, Analysis.paradigm]]
-        HGenerate(Analysis,OmorXXGenerator)</verbatim>
+Method:
+
+<nowiki>
+    
+    for Analysis in HAnalyse(Word,OmorXXAnalyser): 
+        if Analysis.baseform=Word.baseform and not [Analysis.baseform, Analysis.paradigm] in Output: 
+            Output = Output + [[Analysis.baseform, Analysis.paradigm]]
+            HGenerate(Analysis,OmorXXGenerator)
+    
+</nowiki>
 
 NOTE. A word form may have several analyses with an identical base form and paradigm combination, for which only one model word is output 
 
@@ -63,17 +75,23 @@ Input: xkokeilla
 
 Output:
 
-| base form =paradigm tags= | _analysis tags_ |
-| xkoe =48-d= | _nominal, plural, adessive_ |
-| xkokeilla =67= | _verb, active, a-infintive, singular, lative_ |
-| xkokeilla =67= | _verb, passive, indicative, present, 4th person, negative_ |
-| xkokki =5-a=  | _nominal, plural, adessive_ |
+| *base form + paradigm tags* | *analysis tags* |
+| --------------------------- | --------------- |
+| xkoe `48-d` | _nominal, plural, adessive_ |
+| xkokeilla `67` | _verb, active, a-infintive, singular, lative_ |
+| xkokeilla `67` | _verb, passive, indicative, present, 4th person, negative_ |
+| xkokki `5-a`  | _nominal, plural, adessive_ |
 | ... | |
 
-Method:  <verbatim>
-Analyses = HAnalyse(Word,OmorXXAnalyser)
-if not Analyses: 
-    HGuess(Word,OmorXXGuesser)</verbatim>
+Method:
+
+<nowiki>
+    
+    Analyses = HAnalyse(Word,OmorXXAnalyser)
+    if not Analyses: 
+        HGuess(Word,OmorXXGuesser)
+    
+</nowiki>
 
 See: [[HGuessMethod][HGuess]], [[HAnalyseMethod][HAnalyse]]
 
@@ -83,21 +101,27 @@ Input: xkokeilla
 
 Output:
 
-| base form =paradigm tags= | _model forms_ |
-| xkokeilla =67= | _xkokeilla, xkokeilen, xkokeili, xkokeilisi, xkokeillee, xkokeilkoon, xkokeillut, xkokeiltiin_ |
+| *base form + paradigm tags* | *model forms* |
+| --------------------------- | ------------- |
+| xkokeilla `67` | _xkokeilla, xkokeilen, xkokeili, xkokeilisi, xkokeillee, xkokeilkoon, xkokeillut, xkokeiltiin_ |
 
-Method:  <verbatim>
-Analyses = HAnalyse(Word,OmorXXAnalyser)
-if not Analyses : 
-    for Analysis in HGuess(Word,OmorXXGuesser): 
-        if Analysis.baseform=Word.baseform and not [Analysis.baseform, Analysis.paradigm] in Output: 
-            Output = Output + [[Analysis.baseform, Analysis.paradigm]]
-            HGenerate(Analysis,OmorXXGenerator)
-else:
-    for Analysis in Analyses: 
-        if Analysis.baseform=Word.baseform and not [Analysis.baseform, Analysis.paradigm] in Output: 
-            Output = Output + [[Analysis.baseform, Analysis.paradigm]]
-            HGenerate(Analysis,OmorXXGenerator)</verbatim>
+Method:
+
+<nowiki>
+    
+    Analyses = HAnalyse(Word,OmorXXAnalyser)
+    if not Analyses : 
+        for Analysis in HGuess(Word,OmorXXGuesser): 
+            if Analysis.baseform=Word.baseform and not [Analysis.baseform, Analysis.paradigm] in Output: 
+                Output = Output + [[Analysis.baseform, Analysis.paradigm]]
+                HGenerate(Analysis,OmorXXGenerator)
+    else:
+        for Analysis in Analyses: 
+            if Analysis.baseform=Word.baseform and not [Analysis.baseform, Analysis.paradigm] in Output: 
+                Output = Output + [[Analysis.baseform, Analysis.paradigm]]
+                HGenerate(Analysis,OmorXXGenerator)
+    
+</nowiki>
 
 NOTE. A word form may have several analyses with an identical base form and paradigm combination, for which only one model word is output 
 
@@ -109,62 +133,74 @@ The demo only prints unique Output lines for unique base form and paradigm combi
 
 A lexicon may give several analyses for a word form, e.g. "talonpojan":
 
-<verbatim>
-talon<wb>poika<noun><10><d><sg><gen>
-talonpoika<noun><10><d><sg><gen>
-talo<sg><gen>poika<noun><10><d><sg><gen>
-talonpoika<noun><10><d><sg><acc>
-</verbatim>
+<nowiki>
+    
+    talon<wb>poika<noun><10><d><sg><gen>
+    talonpoika<noun><10><d><sg><gen>
+    talo<sg><gen>poika<noun><10><d><sg><gen>
+    talonpoika<noun><10><d><sg><acc>
+    
+</nowiki>
 
 If the lexicographer wishes these to be considered equivalent, the lexicon output should be unified in [[HAnalyseMethod][HAnalyse]] (or in that case preferably _OmorXXAnalyse_), outputting e.g.
 
-<verbatim>
-<base>talonpoika</base> <par><10><d></par> <anl><noun><sg><gen></anl>
-<base>talonpoika</base> <par><10><d></par> <anl><noun><sg><acc></anl>
-</verbatim>
+<nowiki>
+    
+    <base>talonpoika</base> <par><10><d></par> <anl><noun><sg><gen></anl>
+    <base>talonpoika</base> <par><10><d></par> <anl><noun><sg><acc></anl>
+    
+</nowiki>
 
 The lines will be interpreted by !HDemo as:
 
-<verbatim>
-Analysis.baseform='talonpoika'  Analysis.paradigm='<10><d>'  Analysis.tags='<noun><sg><gen>'
-Analysis.baseform='talonpoika'  Analysis.paradigm='<10><d>'  Analysis.tags='<noun><sg><acc>'
-</verbatim>
+<nowiki>
+    
+    Analysis.baseform='talonpoika'  Analysis.paradigm='<10><d>'  Analysis.tags='<noun><sg><gen>'
+    Analysis.baseform='talonpoika'  Analysis.paradigm='<10><d>'  Analysis.tags='<noun><sg><acc>'
+    
+</nowiki>
 
 It is possible to indicate word and morpheme boundaries in [[HAnalyseMethod][HAnalyse]] with a '|' without affecting the interpretation of the analysis:
 
-<verbatim>
-<base>talon|poika</base> <par><10><d></par> <anl><noun><sg><gen></anl>
-</verbatim>
+<nowiki>
+    
+    <base>talon|poika</base> <par><10><d></par> <anl><noun><sg><gen></anl>
+    
+</nowiki>
 
 This line will also be interpreted by !HDemo as:
 
-<verbatim>
-Analysis.baseform='talonpoika'  Analysis.paradigm='<10><d>'  Analysis.tags='<noun><sg><gen>'
-</verbatim>
+<nowiki>
+    
+    Analysis.baseform='talonpoika'  Analysis.paradigm='<10><d>'  Analysis.tags='<noun><sg><gen>'
+    
+</nowiki>
 
 ## Web Demo API Interface
 
 The following code is used for calling the web interface:
 
-<verbatim>
-#! /usr/bin/env python
-# -*- coding: utf8 -*-
-
-from omorcgidemo import *
-
-def main():
-    initialize_variables(
-        analyser         = './OMorFiAnalyser',
-        generator        = './OMorFiGenerator',
-        guesser          = './OMorFiGuesser',
-        language         = 'Finnish',
-        lang_code        = 'fi',
-        title            = 'Omorfi - Demo of Finnish Morphology',
-        lexicon_source   = 'http://kaino.kotus.fi/sanat/nykysuomi/',
-        lexicon_name     = 'Nykysuomen sanalista',
-        script           = 'omorfi-cgi-demo.py')
-    interact()
-
-main()
-</verbatim>
+<nowiki>
+    
+    #! /usr/bin/env python
+    # -*- coding: utf8 -*-
+    
+    from omorcgidemo import *
+    
+    def main():
+        initialize_variables(
+            analyser         = './OMorFiAnalyser',
+            generator        = './OMorFiGenerator',
+            guesser          = './OMorFiGuesser',
+            language         = 'Finnish',
+            lang_code        = 'fi',
+            title            = 'Omorfi - Demo of Finnish Morphology',
+            lexicon_source   = 'http://kaino.kotus.fi/sanat/nykysuomi/',
+            lexicon_name     = 'Nykysuomen sanalista',
+            script           = 'omorfi-cgi-demo.py')
+        interact()
+    
+    main()
+    
+</nowiki>
 

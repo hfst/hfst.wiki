@@ -1,4 +1,17 @@
-# University pages
+## Github pages
+
+Webpages at http://hfst.github.io can be edited via [Github repo](https://github.com/hfst/hfst.github.io).
+
+## Old Sourceforge pages
+
+Project page is at https://sourceforge.net/projects/hfst/.
+
+Pages at https://sourceforge.net/projects/hfst/files/?source=navbar can be accessed via e.g. `scp` by connecting to 
+`username,hfst@frs.sourceforge.net:/home/frs/project/h/hf/hfst/` (todo: check the folder).
+
+Webpages at http://hfst.sourceforge.net/ can be accessed by connecting to `username,hfst@web.sourceforge.net:` (todo: which folder).
+
+## University pages
 
 How to edit the HFST webpages at http://www.ling.helsinki.fi/kieliteknologia/tutkimus/hfst/:
 

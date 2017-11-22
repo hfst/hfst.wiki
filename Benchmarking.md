@@ -1,7 +1,7 @@
 # Benchmarking HFST on Morphologies and Other Linguistic Applications
 
 
-## HFST version `3.3.3`
+## HFST version 3.3.3
 
 ### Morphologies
 
@@ -16,7 +16,7 @@
 
 ### The results on different backends
 
-Compilation times given as `[min:sec]`:
+Compilation times given as `min:sec`.
 
 | *morphology/backend* | *SFST* | *OpenFst* | *foma* |
 | -------------------- | ------ | --------- | ------ |

@@ -1,5 +1,7 @@
 # HFST Application tutorial
 
+*(TODO: check if this works with the current python API and command line tools)*
+
 ## Introduction
 
 This tutorial has two aims: to demonstrate different approaches to constructing and utilizing a morphology (corpus-based, dictionary-based, paradigm-based, etc.) for different languages (English, Finnish, Swedish, Sámi, etc.), and in the process to acquint the reader with HFST tools and APIs. The end result should be a flexible base for building more advanced resources, of which we will give some simple demonstrations.

@@ -10,5 +10,6 @@
   * [[Optimized lookup format|OptimizedLookupFormat]]
   * [[Web demos|WebDemos]]
   * [[Creating spell checkers|CreatingSpellCheckers]]
+  * [[Application tutorial|ApplicationTutorial]]
   * [[How migration from Sourceforge was done|FromSourceforgeToGithub]]
   * [[Old benchmarking results|Benchmarking]]

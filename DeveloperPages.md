@@ -1,5 +1,6 @@
 # Developer pages
 
+  * [[Licensing|License]]
   * [[Symbol handling|SymbolHandling]]
   * [[Transducer formats|TransducerFormats]]
   * [[Transducer header|TransducerHeader]]
@@ -11,7 +12,6 @@
   * [[Application tutorial|ApplicationTutorial]]
   * [[How migration from Sourceforge was done|FromSourceforgeToGithub]]
   * [[Old benchmarking results|Benchmarking]]
-  * [[Licensing|License]]
   * [[Terminology|Terminology]]
   * [[Making a release|Releasing]]
   * [[Installation to CSC server|CSCInstallation]]

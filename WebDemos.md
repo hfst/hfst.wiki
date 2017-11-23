@@ -152,7 +152,7 @@ If the lexicographer wishes these to be considered equivalent, the lexicon outpu
     
 </nowiki>
 
-The lines will be interpreted by !HDemo as:
+The lines will be interpreted by HDemo as:
 
 <nowiki>
     
@@ -169,7 +169,7 @@ It is possible to indicate word and morpheme boundaries in [[HAnalyseMethod][HAn
     
 </nowiki>
 
-This line will also be interpreted by !HDemo as:
+This line will also be interpreted by HDemo as:
 
 <nowiki>
     

@@ -1,6 +1,6 @@
 # Demo Outline
 
-*(TODO: migrate demos to Korp annotation lab and taito server and check that they work as intended.)*
+*(TODO: migrate demos to Korp annotation lab and taito server and check that they work as intended. When this is done, you can link to Korp from this page and show this page on wiki sidebar.)*
 
 The analyzer and generator [demos on the internet](http://www.ling.helsinki.fi/cgi-bin/omor/omordemo.bash) 
 are intended to demonstrate our capabilities to morphologically analyze and generate various languages.

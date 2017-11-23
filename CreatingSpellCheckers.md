@@ -44,7 +44,7 @@ N.B: hunspell compilation is preliminary
 
 When using hunspell compilers, you can use hunspell's own error models instead of basic edit distance.
 
-  * Use [[hfst-*|CommandLineTools]] tools to compile and combine models.
+  * Use [[hfst-*|Command-Line-Tools]] tools to compile and combine models.
 
 ## Wrapping up spell-checker
 

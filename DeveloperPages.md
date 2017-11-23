@@ -1,6 +1,5 @@
 # Developer pages
 
-  * [[Licensing|License]]
   * [[Symbol handling|SymbolHandling]]
   * [[Transducer formats|TransducerFormats]]
   * [[Transducer header|TransducerHeader]]
@@ -15,3 +14,4 @@
   * [[Terminology|Terminology]]
   * [[Making a release|Releasing]]
   * [[Installation to CSC server|CSCInstallation]]
+  * [[Licensing|License]]

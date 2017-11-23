@@ -50,8 +50,8 @@ When using hunspell compilers, you can use hunspell's own error models instead o
 
 Version 0.1.1 of [hfst-ospell](https://github.com/hfst/hfst-ospell/wiki) and relative versions of voikko require a directory _$prefix/lib/voikko/2/mor-hfst-$LL/_ containing:
 
-  * spl.hfstol: The dictionary to check correct spelling from; use [[hfst-fst2fst to generate this from dictionary
-  * err.hfstol: The error model applied in correction; use hfst-fst2fst to generate this from error model
-  * alphabet.hfstol: letters used in words of the language in dictionary; use hfst-fst2fst to generate this from error model
-  * sug.hfstol: The dictionary for suggestions; use hfst-fst2fst to generate this from dictionary 
+  * spl.hfstol: The dictionary to check correct spelling from; use [[hfst-fst2fst|HfstFst2FSt]] to generate this from dictionary
+  * err.hfstol: The error model applied in correction; use [[hfst-fst2fst|HfstFst2Fst]] to generate this from error model
+  * alphabet.hfstol: letters used in words of the language in dictionary; use [[hfst-fst2fst|HfstFst2Fst]] to generate this from error model
+  * sug.hfstol: The dictionary for suggestions; use [[hfst-fst2fst|HfstFst2Fst]] to generate this from dictionary 
   * voikko-fi_FI.pro: some metadata; use attached template

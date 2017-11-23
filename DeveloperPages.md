@@ -13,3 +13,5 @@
   * [[Application tutorial|ApplicationTutorial]]
   * [[How migration from Sourceforge was done|FromSourceforgeToGithub]]
   * [[Old benchmarking results|Benchmarking]]
+  * [[Licensing|License]]
+  * [[Terminology|Terminology]]

@@ -16,9 +16,9 @@ Conventionally, Generative Phonology has written the deep level on top and the s
 
 <nowiki>
     
-    | deep level:    | *kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) |
-    | lexical level: | kaupPA 0                    | kaupPA n                          |
-    | surface level: | kauppa                      | kaupan                            |
+    | deep level:    | *kauppa+Nom (store) | kauppa+Gen (of the store) |
+    | lexical level: | kaupPA 0            | kaupPA n                  |
+    | surface level: | kauppa              | kaupan                    |
     
 </nowiki>
 
@@ -34,8 +34,8 @@ Note 2: The lexicon form (in Lexicography) is different from the lexical level (
 
 <nowiki>
     
-    | grammatical words: | kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) | ... |
-    | lexeme:            | kauppa (base form)         | kaupan (inflected form)           | ... | 
+    | grammatical words: | kauppa+Nom (store) | kauppa+Gen (of the store) | ... |
+    | lexeme:            | kauppa (base form) | kaupan (inflected form)   | ... |
     
 </nowiki>
 
@@ -51,11 +51,11 @@ When adapting a morphological lexicon to the world of transducers, we have progr
 
 <nowiki>
     
-    | generator input:  | kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) | ... |
-    | generator output: | kauppa                     | kaupan                            | ... | 
+    | generator input:  | kauppa+Nom (store)  | kauppa+Gen (of the store) | ... |
+    | generator output: | kauppa              | kaupan                    | ... |
     
-    | analyzer output: | kauppa+Nom (grocery store)  | kauppa+Gen (of the grocery store) | ... |
-    | analyzer input:  | kauppa                      | kaupan                            | ... |
+    | analyzer output:  | kauppa+Nom (store)  | kauppa+Gen (of the store) | ... |
+    | analyzer input:   | kauppa              | kaupan                    | ... |
     
 </nowiki>
 
@@ -63,14 +63,14 @@ However, if we represent the transducers horizontally, we are free from the conv
 
 <nowiki>
     
-    | generator input:                   | generator output: |
-    | kauppa+Nom (grocery store)         | kauppa            |  
-    | kauppa+Gen (of the grocery store)  | kaupan            | 
-    | ...                                | ...               | 
+    | generator input:           | generator output: |
+    | kauppa+Nom (store)         | kauppa            |
+    | kauppa+Gen (of the store)  | kaupan            |
+    | ...                        | ...               |
     
-    | analyzer input: | analyzer output:                   |
-    | kauppa          | kauppa+Nom (grocery store)         | 
-    | kaupan          | kauppa+Gen (of the grocery store)  | 
-    | ...             | ...                                |
+    | analyzer input: | analyzer output:           |
+    | kauppa          | kauppa+Nom (store)         |
+    | kaupan          | kauppa+Gen (of the store)  |
+    | ...             | ...                        |
     
 </nowiki>

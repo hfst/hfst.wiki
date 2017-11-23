@@ -14,9 +14,10 @@ Note: In two-level morphology, the deep level is represented by what Koskenniemi
 
 Conventionally, Generative Phonology has written the deep level on top and the surface level at the bottom, which today might be perceived as somewhat counter-intuitive, but at the time was probably dictated by typewriter conventions and the lack of modern tools for visual graphics. As most cultures fill the writing surface from the top, the order of the levels can also be seen to reflect the dogma that the hypothetical deep level is primary and the surface level is always generated from the deep level.
 
-| deep level |  *kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) |
-| lexical level | kaupPA 0 | kaupPA n |
-| surface level | kauppa | kaupan |
+| deep level: | *kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) |
+| ---------- | --------------------------- | --------------------------------- |
+| lexical level: | kaupPA 0 | kaupPA n |
+| surface level: | kauppa | kaupan |
 
 ## Lexicography
 
@@ -28,8 +29,9 @@ Note 2: The lexicon form (in Lexicography) is different from the lexical level (
 
 ### Graphically
 
-| grammatical words |  kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) | ...  |
-| lexeme | kauppa (base form) | kaupan (inflected form) | ... | 
+| grammatical words: | kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) | ... |
+| ----------------- | -------------------------- | --------------------------------- | --- |
+| lexeme: | kauppa (base form) | kaupan (inflected form) | ... | 
 
 Note: The base form and the inflected forms together constitute the full paradigm of the word forms of the lexeme.
 
@@ -41,20 +43,24 @@ Transducers have an *input* and an *output* tape. The input tape is always the t
 
 When adapting a morphological lexicon to the world of transducers, we have programs that analyze word forms into grammatical words and generate inflected forms from grammatical words. In this case, we still keep the vertical graphical order introduced by generative phonology, but we may switch what is seen as the input and output tapes as needed.
 
-| generator input |  kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) | ...  |
-| generator output | kauppa | kaupan | ... | 
+| generator input: | kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) | ... |
+| ---------------- | -------------------------- | --------------------------------- | --- |
+| generator output: | kauppa | kaupan | ... | 
 
-| analyzer output |  kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) | ...  |
-| analyzer input | kauppa | kaupan | ... | 
+| analyzer output: | kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) | ... |
+| ---------------- | -------------------------- | --------------------------------- | --- |
+| analyzer input: | kauppa | kaupan | ... | 
 
 However, if we represent the transducers horizontally, we are free from the conventions of Generative Phonology and may write the input to the left and the output to the right:  
 
-| generator input | generator output | 
+| generator input | generator output |
+| --------------- | ---------------- |
 | kauppa+Nom (grocery store) | kauppa |  
 | kauppa+Gen (of the grocery store) | kaupan | 
 | ...  | ... | 
 
-| analyzer input | analyzer output | 
+| analyzer input | analyzer output |
+| -------------- | --------------- |
 | kauppa | kauppa+Nom (grocery store) | 
 | kaupan | kauppa+Gen (of the grocery store) | 
 | ...  | ... | 

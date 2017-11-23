@@ -54,8 +54,8 @@ When adapting a morphological lexicon to the world of transducers, we have progr
     | generator input:  | kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) | ... |
     | generator output: | kauppa                     | kaupan                            | ... | 
     
-    | analyzer output: | kauppa+Nom (grocery store) | kauppa+Gen (of the grocery store) | ... |
-    | analyzer input:  | kauppa                     | kaupan                            | ... |
+    | analyzer output: | kauppa+Nom (grocery store)  | kauppa+Gen (of the grocery store) | ... |
+    | analyzer input:  | kauppa                      | kaupan                            | ... |
     
 </nowiki>
 
@@ -63,14 +63,14 @@ However, if we represent the transducers horizontally, we are free from the conv
 
 <nowiki>
     
-    | generator input                   | generator output |
-    | kauppa+Nom (grocery store)        | kauppa           |  
-    | kauppa+Gen (of the grocery store) | kaupan           | 
-    | ...                               | ...              | 
+    | generator input:                   | generator output: |
+    | kauppa+Nom (grocery store)         | kauppa            |  
+    | kauppa+Gen (of the grocery store)  | kaupan            | 
+    | ...                                | ...               | 
     
-    | analyzer input | analyzer output                   |
-    | kauppa         | kauppa+Nom (grocery store)        | 
-    | kaupan         | kauppa+Gen (of the grocery store) | 
-    | ...            | ...                               |
+    | analyzer input: | analyzer output:                   |
+    | kauppa          | kauppa+Nom (grocery store)         | 
+    | kaupan          | kauppa+Gen (of the grocery store)  | 
+    | ...             | ...                                |
     
 </nowiki>

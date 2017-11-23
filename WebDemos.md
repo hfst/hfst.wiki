@@ -1,9 +1,10 @@
 # Demo Outline
 
-The analyzer and generator demos on the internet are intended to demonstate 
-our capabilities to morphologically analyze and generate various languages.
-Some of the languages also contain a component for guessing paradigms 
-of unknown words in the language.
+*(TODO: migrate demos to Korp annotation lab and taito server and check that they work as intended.)*
+
+The analyzer and generator [demos on the internet](http://www.ling.helsinki.fi/cgi-bin/omor/omordemo.bash) 
+are intended to demonstrate our capabilities to morphologically analyze and generate various languages.
+Some of the languages also contain a component for guessing paradigms of unknown words in the language.
 
 Ideally, all language related information is encoded in the transducers: 
 *OmorXXAnalyser*, *OmorXXGuesser* and *OmorXXGenerator* 

@@ -39,8 +39,8 @@ The help message:
 
 ## Examples
 
-If we create a simple transducer that maps ='a'= to ='b'= and want to see
-how many states it has, we can use the tools =hfst-summarize= and =grep=
+If we create a simple transducer that maps 'a' to 'b' and want to see
+how many states it has, we can use the tools hfst-summarize and grep
 to get the piece of information that we are interested of:
 
  <nowiki>

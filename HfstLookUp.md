@@ -107,10 +107,10 @@ different input formats.
 
 ### Output format
 
-Output format can be chosen with the option =--output-format= from ={ xerox, cg, apertium }=
-=xerox= being the default. 
-For example, if we have a weighted transducer =cat2chat.hfst= that maps ='cat'= to ='chat'= with weight =3= 
-and a following file named =words.txt= that contains words to look up,
+Output format can be chosen with the option `--output-format` from `{ xerox, cg, apertium }`
+`xerox` being the default. 
+For example, if we have a weighted transducer `cat2chat.hfst` that maps `'cat'` to `'chat'` with weight `3` 
+and a following file named `words.txt` that contains words to look up,
 
  <nowiki>
     
@@ -127,30 +127,30 @@ the command
     
 </nowiki>
 
-gives us the following results with different values of =output_format=:
+gives us the following results with different values of `output_format`:
 
 (TODO)
 
 ### Xfst variables
 
-See [[HfstFst2Strings#HfstFst2StringsXfst][hfst-fst2strings]]. 
-However, =-X= =quote-special= works differently in =hfst-lookup=, see below. 
+See [[hfst-fst2strings|HfstFst2Strings]].
+However, `-X` `quote-special` works differently in `hfst-lookup`, see below. 
 
 ### Special symbols
 
-Special symbols are printed as follows unless options =-X= or =-e= are used:
+Special symbols are printed as follows unless options `-X` or `-e` are used:
 
 | *symbol* | *printed as* | *note* |
 | -------- | ------------ | ------ |
-| epsilon | =''= | can be changed to =EPS= with =-e EPS= |
-| colon | =':'= | printed as ='\:'= if =-X quote-special= is requested |
-| tabulator | as such | printed as ='\        '= if =-X quote-special= is requested |
-| space | =' '= | printed as ='\ '= if =-X quote-special= is requested |
-| flag diacritics | =''= | printed if =-X print-flags= is requested |
+| epsilon | `''` | can be changed to `EPS` with `-e EPS` |
+| colon | `':'` | printed as `'\:'` if `-X quote-special` is requested |
+| tabulator | as such | printed as `'\        '` if `-X quote-special` is requested |
+| space | `' '` | printed as `'\ '` if `-X quote-special` is requested |
+| flag diacritics | `''` | printed if `-X print-flags` is requested |
 
 ## Examples
 
-We first create a simple transducer =singular2plural.hfst= 
+We first create a simple transducer `singular2plural.hfst` 
 that maps words in singular to their plural forms:
 
  <nowiki>
@@ -188,14 +188,16 @@ We get the following results:
     
 </nowiki>
 
-We see that the transducer =singular2plural.hfst= gives one result for the
+We see that the transducer `singular2plural.hfst` gives one result for the
 strings 'cat' and 'mouse', two results for the string 'cactus' and no results
 for the string 'dog'.
 
 ## Shortcomings
 
-Hfst-lookup is very fast if the transducer is in optimized lookup (OL) format. In other cases (=openfst-tropical=, =sfst=, =foma=) the transducer is converted into generic HFST basic transducer format whose lookup is relatively slow. It is advisable to first convert a non-ol transducer into ol format with [[HfstFst2Fst][hfst-fst2fst]] to achieve better performance with hfst-lookup.
+Hfst-lookup is very fast if the transducer is in optimized lookup (OL) format. In other cases (`openfst-tropical`, `sfst`, `foma`)
+the transducer is converted into generic HFST basic transducer format whose lookup is relatively slow. It is advisable to first convert
+a non-ol transducer into ol format with [[hfst-fst2fst|HfstFst2Fst]] to achieve better performance with hfst-lookup.
 
 ## See also
 
-HfstFst2Strings, HfstOptimizedLookup
+[[hfst-fst2strings|HfstFst2Strings]], [[hfst-optimized-lookup|HfstOptimizedLookup]]

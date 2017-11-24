@@ -60,10 +60,10 @@ The help message:
     Todo:
       For optimized lookup format, only strings that pass flag diacritic checks
       are printed and flag diacritic symbols are not printed.
-      Support VARIABLE &#39;print-space&#39; for optimized lookup format
+      Support VARIABLE 'print-space' for optimized lookup format
     
     Known bugs:
-      &#39;quote-special&#39; quotes spaces that come from &#39;print-space&#39;
+      'quote-special' quotes spaces that come from 'print-space';
     
     Report bugs to <hfst-bugs@helsinki.fi> or directly to our bug tracker at:
     <https://sourceforge.net/tracker/?atid=1061990&group_id=224521&func=browse>
@@ -72,9 +72,9 @@ The help message:
 
 ## Input
 
-The option =--input= defines the transducer where strings are looked up.
+The option `--input` defines the transducer where strings are looked up.
 The free argument can also be used to give the transducer.
-The option =--input-strings= defines where lookup strings are read.
+The option `--input-strings` defines where lookup strings are read.
 If either option is not defined, the standard input is used. The following are equivalent
 commands:
 
@@ -89,21 +89,19 @@ commands:
 
 *NOTE:* If the transducer is not in optimized lookup format, the tool will give a warning
 that the lookup will be slow. You can convert a transducer into optimized lookup format
-with the tool [[HfstFst2Fst][hfst-fst2fst]].
+with the tool [[hfst-fst2fst|HfstFst2Fst]].
 
-The option =--input-format= defines the format of the strings that are looked up.
-The formats are ={ text, spaced, apertium }=, =text= being the default unless =apertium= is used
-as output format (then the default is =apertium= for input format as well).
-If we want to look up words ='cat'= and ='dog'=, we would use the following inputs with
+The option `--input-format` defines the format of the strings that are looked up.
+The formats are `{ text, spaced, apertium }`, `text` being the default unless `apertium` is used
+as output format (then the default is `apertium` for input format as well).
+If we want to look up words 'cat' and 'dog', we would use the following inputs with
 different input formats.
 
 | *input format* | *input* | *more information* |
 | -------------- | ------- | ------------------ |
-| =text= |  <nowiki>cat
-dog</nowiki> |
-| =spaced= |  <nowiki></nowiki> |
-| =apertium= |  <nowiki>cat
-dog</nowiki> | http://wiki.apertium.org/wiki/Apertium_stream_format |
+| `text` | todo |
+| `spaced` | todo |
+| `apertium` | todo | http://wiki.apertium.org/wiki/Apertium_stream_format |
 
 ## Output
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Determinize a transducer, i.e. create an equivalent, [[HfstRemoveEpsilons][epsilon-free]] transducer
+Determinize a transducer, i.e. create an equivalent, [[epsilon-free|HfstRemoveEpsilons]] transducer
 that has no state with two or more transitions that have the same input and output symbols.
 
 ## Usage
@@ -43,7 +43,7 @@ the transducers are treated as automata. After determinization, the encoded symb
 are transformed back to the original input and output symbols. 
 
 It is also possible to encode both transition symbols and weights as a single symbol with option
---encode-weights. There are some cases where a weighted transducer is not strictly speaking
+`--encode-weights`. There are some cases where a weighted transducer is not strictly speaking
 determinizable, but with this option it is possible to get an almost deterministic result. If hfst-determinize
-is used on such transducers without --encode-weights, the determinization algorithm will not terminate 
-(until it will eventually run out of memory). For more information, see e.g. [[http://www.cs.nyu.edu/~mohri/pub/twins.pdf][Allauzen & Mohri]].
+is used on such transducers without `--encode-weights`, the determinization algorithm will not terminate 
+(until it will eventually run out of memory). For more information, see e.g. [Allauzen & Mohri](http://www.cs.nyu.edu/~mohri/pub/twins.pdf).

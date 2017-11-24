@@ -60,17 +60,17 @@ The message consists of
 
    * the filename where the first stream is read
    * the number of transducer read from the first stream between angle brackets
-   * between spaces, an operator <literal>==</literal> if the transducers are equivalent, or <literal>!=</literal> if they are not equivalent
+   * between spaces, an operator `==` if the transducers are equivalent, or `!=` if they are not equivalent
    * the filename where the second stream is read
    * the number of transducer read from the second stream between angle brackets.
 
-If either stream is read from standard input, =&lt;stdin&gt;= is given as filename.
+If either stream is read from standard input, <stdin> is given as filename.
 For the first transducer read from a stream, no number is printed.
 
 
 ## Examples
 
-We first create three transducers that all map the string ='cat'= to ='chat'=. 
+We first create three transducers that all map the string 'cat' to 'chat'.
 The first and second transducers place the epsilon in the second transition and
 the third one to the fourth transition. The first and third transducers perform the
 mapping with weight 0.5 and the second one with weight 0.3.
@@ -98,7 +98,7 @@ When we compare the transducers, we get the following results:
 
 None of the transducers are equivalent since either their alignments or weights differ.
 
-We create two transducers that both map ='cat'= to ='chat'= with the
+We create two transducers that both map 'cat' to 'chat' with the
 same alignments with weight 2.5 but the location of the weights differs:
 
  <nowiki>

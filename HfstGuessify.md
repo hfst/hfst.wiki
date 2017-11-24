@@ -137,11 +137,11 @@ We demonstrate transforming an Erzya morphological analyzer to a guesser. For th
 \x{043a}\x{0430}\x{0442}\x{043a}\x{0430}&lt;N&gt;&lt;Sg&gt;&lt;Nom&gt;&lt;Indef&gt;
 </pre>
 
-The analyses consist of a word class marker ( =&lt;N&gt;= , =&lt;V&gt;= , ...) followed by inflectional tags ( =&lt;Ind&gt;= , =&lt;Nom&gt;= , ...). There are no declension class markers. In order to transform the analyzer into a guesser, we thus first have to add dummy declension class markers after the word class markers. The lack of declension class markers is not a problem for guessing, but when generating model forms using HfstGuess, there may be a lot of ambiguity if declension classes aren&#39;t separated.
+The analyses consist of a word class marker ( `<N>` , `<V>` , ...) followed by inflectional tags ( `<Ind>` , `<Nom>` , ...). There are no declension class markers. In order to transform the analyzer into a guesser, we thus first have to add dummy declension class markers after the word class markers. The lack of declension class markers is not a problem for guessing, but when generating model forms using [[hfst-guess|HfstGuess]], there may be a lot of ambiguity if declension classes aren't separated.
 
-Erzya has extensive derivational morphology. It is possible that derivational affixes are added to inflected forms, which can then be further inflected and/or subjected to more derivational morphology. We add the delcension class marker after the *last* word class marker, since were not interested in derivational information for guesses, because it is bound to be quite unreliable.
+Erzya has extensive derivational morphology. It is possible that derivational affixes are added to inflected forms, which can then be further inflected and/or subjected to more derivational morphology. We add the declension class marker after the *last* word class marker, since were not interested in derivational information for guesses, because it is bound to be quite unreliable.
 
-This can be accomplished by composing the analyzer with a regular expression, which findst the first word-class symbol and adds a =[GUESS_CATEGROY=1]= tag after it. Schematically the regular expression looks like:
+This can be accomplished by composing the analyzer with a regular expression, which finds the first word-class symbol and adds a `[GUESS_CATEGORY=1]` tag after it. Schematically the regular expression looks like:
 
  <nowiki>
 
@@ -149,9 +149,9 @@ This can be accomplished by composing the analyzer with a regular expression, wh
 
 </nowiki>
 
-The sub-expressions =TAG= and =DER= are replaced by expressions matching all tags and derivational tags respectively. The expression inserts tha dummy declension class symbol after the first tag following the last derivational symbol. In practice this is the same as the last word class symbol. _[The expression could be more straightforward, if the I knew for sure which of the tags denote word classes...]_
+The sub-expressions `TAG` and `DER` are replaced by expressions matching all tags and derivational tags respectively. The expression inserts tha dummy declension class symbol after the first tag following the last derivational symbol. In practice this is the same as the last word class symbol. _[The expression could be more straightforward, if the I knew for sure which of the tags denote word classes...]_
 
-We compile the expression into a transducer =exp=, compose it with the Erzya morphological analyzer =myv-mor.hfst= and minimize the result
+We compile the expression into a transducer `exp`, compose it with the Erzya morphological analyzer `myv-mor.hfst` and minimize the result
 
  <nowiki>
 

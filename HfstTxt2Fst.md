@@ -44,7 +44,7 @@ Convert AT&T tabular format into a binary transducer.
 
 ## Examples
 
-Compile =cat.att= to an hfst transducer using SFST as backend format:
+Compile 'cat.att' to an hfst transducer using SFST as backend format:
 
  <nowiki>
     
@@ -71,7 +71,7 @@ The same with prolog file:
     
 </nowiki>
 
-The file =cat.prolog=
+The file 'cat.prolog'
 
  <nowiki>
     
@@ -85,17 +85,17 @@ The file =cat.prolog=
 
 ###  Input formats
 
-###+ AT&T format
+#### AT&T format
 
-The AT&T input format for this tool is same as in !OpenFst tools;  tab  separated  values where lines of 2 fields are used to represent final state number and its weight, and lines of 5  fields  are  used  to  represent transitions  from state number to state number with given input symbol,output symbol and weight. The state number is integer as parsed by strtoul(3)  The  symbols  are  strings. The weight is a float as parsed by strtod(3) and can be omitted.
+The AT&T input format for this tool is same as in OpenFst tools;  tab  separated  values where lines of 2 fields are used to represent final state number and its weight, and lines of 5  fields  are  used  to  represent transitions  from state number to state number with given input symbol,output symbol and weight. The state number is integer as parsed by strtoul(3)  The  symbols  are  strings. The weight is a float as parsed by strtod(3) and can be omitted.
 
-###+ Prolog format
+#### Prolog format
 
-The prolog input format consists of an obligatory compound =network= followed by any number of compounds =symbol= followed by any number of compounds =arc= followed by any number of compounds =final=. The compounds are separated by newlines.
+The prolog input format consists of an obligatory compound `network` followed by any number of compounds `symbol` followed by any number of compounds `arc` followed by any number of compounds `final`. The compounds are separated by newlines.
 
-A common an obligatory first argument to all compounds is the name of the network, called =NAME= in the following explanations. =NAME= cannot contain commas. Compounds =arc= and =final= have an optional last argument called =WEIGHT= which specifies the weight of that arc or final state. A weight represented as a float, i.e. an optional plus or minus sign followed by at least one digit, optionally followed by a comma and at least one digit.
+A common an obligatory first argument to all compounds is the name of the network, called `NAME` in the following explanations. `NAME` cannot contain commas. Compounds `arc` and `final` have an optional last argument called `WEIGHT` which specifies the weight of that arc or final state. A weight represented as a float, i.e. an optional plus or minus sign followed by at least one digit, optionally followed by a comma and at least one digit.
 
-The compound =network= just specifies that we are dealing with a network. Its format is the following:
+The compound `network` just specifies that we are dealing with a network. Its format is the following:
 
  <nowiki>
     
@@ -103,7 +103,7 @@ The compound =network= just specifies that we are dealing with a network. Its fo
     
 </nowiki>
 
-The compound =symbol= declares a symbol that is included in the network&#39;s alphabet but not present in any of the transitions. Its format is the following where argument =SYMBOL= is the name of the symbol:
+The compound `symbol` declares a symbol that is included in the network's alphabet but not present in any of the transitions. Its format is the following where argument `SYMBOL` is the name of the symbol:
 
  <nowiki>
     
@@ -111,7 +111,7 @@ The compound =symbol= declares a symbol that is included in the network&#39;s al
     
 </nowiki> 
 
-The compound =arc= declares a transition, possibly having a weight. Its format is one of the following where =SOURCE= and =TARGET= are the source and target state numbers, =SYMBOL= the transition symbol (if input and output are the same), =INPUT_SYMBOL= and =OUTPUT_SYMBOL= the input and output symbols (if not the same).
+The compound `arc` declares a transition, possibly having a weight. Its format is one of the following where `SOURCE` and `TARGET` are the source and target state numbers, `SYMBOL` the transition symbol (if input and output are the same), `INPUT_SYMBOL` and `OUTPUT_SYMBOL` the input and output symbols (if not the same).
 
  <nowiki>
     
@@ -122,7 +122,7 @@ The compound =arc= declares a transition, possibly having a weight. Its format i
     
 </nowiki>
 
-The compound =final= declares a final state, possibly with a final weight. Its format is one of the following where =STATE= is the final state number:
+The compound `final` declares a final state, possibly with a final weight. Its format is one of the following where `STATE` is the final state number:
 
  <nowiki>
     

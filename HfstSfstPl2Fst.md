@@ -36,7 +36,7 @@ The help message:
       echo 'a:b (a:<>)+' > ab.sfst-pl ; hfst-sfstpl2fst -f openfst-tropical \
        -i ab.sfst-pl -o ab.tropical
         create a tropical OpenFst transducer that accepts two or more
-        consecutive &#39;a&#39;s and maps them into string 'b'
+        consecutive 'a's and maps them into string 'b'
     
     Report bugs to <hfst-bugs@helsinki.fi> or directly to our bug tracker at:
     <https://sourceforge.net/tracker/?atid=1061990&group_id=224521&func=browse>

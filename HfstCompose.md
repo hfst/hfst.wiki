@@ -56,8 +56,8 @@ The help message:
 
 ## Examples
 
-We create a transducer =cat2chat.hfst= that maps 'cat' to 'chat'. Then we create
-a transducer that maps 'chat' to 'gato' and compose =cat2chat.hfst= with it. We then
+We create a transducer cat2chat.hfst that maps 'cat' to 'chat'. Then we create
+a transducer that maps 'chat' to 'gato' and compose cat2chat.hfst with it. We then
 print the string pair that the composed transducer recognizes. The commands below:
 
  <nowiki>

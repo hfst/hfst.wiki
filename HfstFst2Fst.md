@@ -50,7 +50,7 @@ The help message:
 
 ### Converting to efficient lookup format
 
-We have a transducer =big_transducer.hfst=, say in !OpenFst format, and would like
+We have a transducer `big_transducer.hfst`, say in OpenFst format, and would like
 to lookup hundreds of thousands of words in it. In that case we would probably want to
 use the HFST optimized lookup format, so we have to convert the transducer:
 
@@ -70,9 +70,9 @@ Then we can perform efficient lookup:
 
 ### Using other tools with HFST
 
-If we are used to writing simple one-path transducers using the formalism =input:output=
+If we are used to writing simple one-path transducers using the formalism `input:output`
 and would like to use the commandline tools of, say SFST, we can convert HFST transducers
-into SFST by using the option =--use-backend-format=:
+into SFST by using the option `--use-backend-format`:
 
  <nowiki>
     
@@ -80,7 +80,7 @@ into SFST by using the option =--use-backend-format=:
     
 </nowiki>
 
-and then use SFST&#39;s own tools:
+and then use SFST's own tools:
 
  <nowiki>
     
@@ -91,9 +91,9 @@ and then use SFST&#39;s own tools:
 
 ### Testing different backend implementations
 
-We have a morphology =morphology.sfstpl= written in SFST programming language
+We have a morphology `morphology.sfstpl` written in SFST programming language
 and we want to test whether we get the same result by compiling it with the different
-backend implementations. We can use the tool =hfst-fst2fst= to convert all results
+backend implementations. We can use the tool [[hfst-fst2fst|HfstFst2Fst]] to convert all results
 into a common format, say foma and testing whether they are equivalent:
 
  <nowiki>
@@ -112,7 +112,7 @@ into a common format, say foma and testing whether they are equivalent:
 
 Foma writes its binary transducers in gzipped format using the gz tools. However, we experienced problems when trying to write to standard output or read from standard in with gz tools (foma tools do not write to or read from standard streams). So we choose to write, and accordingly read, foma transducers unzipped when writing or reading binary HFST transducers that use foma as back-end format. As a result, when we write an HFST transducer in its plain backend format, the user must zip it themselves before it can be used by foma tools. Similarily, a foma transducer must be unzipped before it can be read by HFST tools.
 
-The following commands will create a file &#39;ab.foma.gz&#39; that can be used by foma tools:
+The following commands will create a file 'ab.foma.gz' that can be used by foma tools:
 
  <nowiki>
     
@@ -122,7 +122,7 @@ The following commands will create a file &#39;ab.foma.gz&#39; that can be used 
     
 </nowiki>
 
-Suppose we have a foma transducer =transducer.foma= and want to use it with HFST tools. The name of the file must be appended a =.gz= extension so that the program =gunzip= knows it is a zipped file:
+Suppose we have a foma transducer `transducer.foma` and want to use it with HFST tools. The name of the file must be appended a `.gz` extension so that the program `gunzip` knows it is a zipped file:
 
  <nowiki>
     

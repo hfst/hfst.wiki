@@ -52,7 +52,7 @@ Compile 'cat.att' to an hfst transducer using SFST as backend format:
     
 </nowiki>
 
-The file =cat.att=:
+The file 'cat.att':
 
  <nowiki>
     
@@ -137,24 +137,25 @@ The special symbols recognised by the tool when using AT&T format:
 
 | *symbol* | *representations recognised* | *note* |
 | -------- | ---------------------------- | ------ |
-| epsilon | ='@0@'=, ='@_EPSILON_SYMBOL_@'= | option =-e EPS= allows the representation =EPS= | 
-| space | ='@_SPACE_@'= | an unescaped space is used as a field separator |
-| colon | =':'=, ='@_COLON_@'= | the escaped ='@_COLON_@'= is also supported as it is sometimes used by tools =hfst-fst2strings= and =hfst-lookup= |
-| tabulator | ='@_TAB_@'= | an unescaped tabulator is used as a field separator |
+| epsilon | '@0@', '@_EPSILON_SYMBOL_@' | option `-e EPS` allows the representation `EPS` |
+| space | '@_SPACE_@' | an unescaped space is used as a field separator |
+| colon | ':', '@_COLON_@' | the escaped '@_COLON_@' is also supported as it is sometimes used by tools [[hfst-fst2strings|HfstFst2Strings]] and [[hfst-lookup|HfstLookUp]] |
+| tabulator | '@_TAB_@' | an unescaped tabulator is used as a field separator |
 
 The special symbols recognized by the tool when using prolog format:
 
 | *symbol* | *representation recognized* | *note* |
 | -------- | --------------------------- | ------ |
-| epsilon | ='0'= |
-| zero | ='%0'= | zero as a part of symbol does not need to be escaped, e.g. ='100'= |
-| identity | ='?'= | when used as only symbol, see also =unknown= below |
-| unknown | ='?'= | when used in expressions of form ='?':'foo'=, ='foo':'?'= and ='?':'?'= |
-| question mark | ='%?'= |
-| double quote | ='%''= |
-| percent sign | ='%%'= |
+| epsilon | '0' |
+| zero | '%0' | zero as a part of symbol does not need to be escaped, e.g. '100' |
+| identity | '?' | when used as only symbol, see also _unknown_ below |
+| unknown | '?' | when used in expressions of form '?:foo', 'foo:?' and '?:?' |
+| question mark | '%?' |
+| double quote | '%'' |
+| percent sign | '%%' |
 | tabulator | none | not supported |
 
 ## See also
 
-HfstFst2Txt
+[[hfst-fst2txt|HfstFst2Txt]]
+

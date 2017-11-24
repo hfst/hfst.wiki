@@ -36,8 +36,8 @@ The help message:
 
 ## Examples
 
-We create a simple transducer with consecutive transitions =a:a= with no weight 
-and =b:b= with weight 3. These transitions lead to a final state that has weight 5.
+We create a simple transducer with consecutive transitions `a:a` with no weight 
+and `b:b` with weight 3. These transitions lead to a final state that has weight 5.
 This transducer accepts the string 'ab' with a weight of 3 + 5 = 8:
 
  <nowiki>

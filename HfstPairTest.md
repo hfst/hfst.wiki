@@ -63,12 +63,12 @@ The help message
     
     In Xerox mode, the input should be a twolc file. Tests consist of
     two lines: an input form and an output form. The test cases are
-    specialized comments prefixed with either &#39;!€&#39; or &#39;!$&#39; depeding on
+    specialized comments prefixed with either &#39;!â‚¬&#39; or &#39;!$&#39; depeding on
     whether the pair should succeed or fail. An example of a positive
     test:
     
-    !€ earlYer
-    !€ earlier
+    !â‚¬ earlYer
+    !â‚¬ earlier
     
     An example of a negative test:
     
@@ -85,7 +85,7 @@ The help message
 
 ## Examples
 
-Take the rule file =i-rules.twolc=
+Take the rule file `i-rules.twolc`
 
  <nowiki>
 
@@ -93,12 +93,12 @@ Take the rule file =i-rules.twolc=
     
     Alphabet
     
-    a e i o u y å ä ö
+    a e i o u y Ã¥ Ã¤ Ã¶
     <I>:i <I>:j ;
     
     Sets
     
-    vowel = a e i o u y å ä ö ;
+    vowel = a e i o u y Ã¥ Ã¤ Ã¶ ;
     
     Rules
     
@@ -107,7 +107,7 @@ Take the rule file =i-rules.twolc=
 
 </nowiki>
 
-Now =&lt;I&gt;= should be realized as =j= between vowels and as =i= everywhere else. In order to test the rules, we can write a positive test file =i-rules.test=
+Now `<I>` should be realized as `j` between vowels and as `i` everywhere else. In order to test the rules, we can write a positive test file `i-rules.test`
 
  <nowiki>
 
@@ -124,7 +124,7 @@ Now =&lt;I&gt;= should be realized as =j= between vowels and as =i= everywhere e
 
 </nowiki>
     
-and negative test file =i-rules.neg.test=. 
+and negative test file `i-rules.neg.test`. 
     
  <nowiki>
 

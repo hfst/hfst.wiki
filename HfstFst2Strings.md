@@ -78,8 +78,8 @@ The help message:
 
 ### String separator
 
-The option =--print-separator= can be useful for example in the following case.
-We have a transducer =fi2en.hfst= that maps Finnish words into English ones and
+The option `--print-separator` can be useful for example in the following case.
+We have a transducer `fi2en.hfst` that maps Finnish words into English ones and
 want to look up words in it by using the following pipeline of HFST command line tools:
 
  <nowiki>
@@ -105,38 +105,38 @@ look as follows on the screen:
 
 ### Xfst compatibility options
 
-These options are toggled with the command line tool option =--xfst=.
+These options are toggled with the command line tool option `--xfst`.
 
 | *option* | *explanation* | *note* |
 | -------- | ------------- | ------ |
-| =obey-flags= | Obey the flag diacritics, i.e. do not print strings that violate them. | Defaults to =true=. |
-| =print-flags= | Print the flag diacritics. | Defaults to =false=. |
-| =print-pairs= | For each transition in the path, print the input and output symbol separated by a colon. | Defaults to =false=. |
-| =print-space= | Print a space between each transition in the path. | Defaults to =false=. |
-| =quote-special= | Print special characters quoted. See [[#HfstFst2StringsOutput][Output]].  | Defaults to =false=. |
+| `obey-flags` | Obey the flag diacritics, i.e. do not print strings that violate them. | Defaults to true. |
+| `print-flags` | Print the flag diacritics. | Defaults to false. |
+| `print-pairs` | For each transition in the path, print the input and output symbol separated by a colon. | Defaults to false. |
+| `print-space` | Print a space between each transition in the path. | Defaults to false. |
+| `quote-special` | Print special characters quoted. See [] .  | Defaults to false. |
 
 ### Ignore path options
 
 | *option* | *explanation* |
 | -------- | ------------- |
-| -l, --max-in-length=MIL | Do not print paths having input string longer than =MIL=. |
-| -L, --max-out-length=MOL | Do not print paths having output string longer than =MOL=. |
-| -p, --in-prefix=OPREFIX | Print only paths whose input string begins with =IPREFIX=. |
-| -P, --out-prefix=OPREFIX | Print only paths whose output string begins with =OPREFIX=. |
-| -u, --in-exclude=IXSTR | Do not print paths whose input string contains =IXSTR=. |
-| -U, --out-exclude=OXST | Do not print paths whose output string contains =OXSTR=. |
+| -l, --max-in-length=MIL | Do not print paths having input string longer than `MIL`. |
+| -L, --max-out-length=MOL | Do not print paths having output string longer than `MOL`. |
+| -p, --in-prefix=OPREFIX | Print only paths whose input string begins with `IPREFIX`. |
+| -P, --out-prefix=OPREFIX | Print only paths whose output string begins with `OPREFIX`. |
+| -u, --in-exclude=IXSTR | Do not print paths whose input string contains `IXSTR`. |
+| -U, --out-exclude=OXST | Do not print paths whose output string contains `OXSTR`. |
 
 ## Output
 
-Special symbols are printed as follows unless options =-e= or =-X= are used:
+Special symbols are printed as follows unless options `-e` or `-X` are used:
 
 | *symbol* | *printed as* | *note* |
 | -------- | ------------ | ------ |
-| epsilon | =''= | can be changed to =EPS= with =-e EPS= |
+| epsilon | `''` | can be changed to `EPS` with `-e EPS` |
 | colon | as such | printed as ='@_COLON_@'= if =-X quote-special= is requested |
 | tabulator | as such | printed as ='@_TAB_@'= if =-X quote-special= is requested |
 | space | as such | printed as ='@_SPACE_@'= if =-X quote-special= is requested |
-| flag diacritics | =''= | printed as such if =-X print-flags= is requested |
+| flag diacritics | `''` | printed as such if =-X print-flags= is requested |
 
 ### Limiting output
 

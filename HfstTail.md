@@ -40,7 +40,7 @@ The help message:
 
 We create three transducers that accept the strings 'cat', 'dog' and 'mouse'.
 Then we take two transducers from the end of the stream and print the strings that they recognize.
-Note that =--= signifies the end of one transducer and the beginning of another one.
+Note that `--` signifies the end of one transducer and the beginning of another one.
 
  <nowiki>
     
@@ -55,4 +55,4 @@ Note that =--= signifies the end of one transducer and the beginning of another 
 
 ## See also
 
-HfstHead
+[[hfst-head|HfstHead]]

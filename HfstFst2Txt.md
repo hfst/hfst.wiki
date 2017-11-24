@@ -39,7 +39,7 @@ The help message:
 
 ## Examples
 
-Print tabular representation of =cat.hfst=:
+Print tabular representation of `cat.hfst`:
 
  <nowiki>
     
@@ -60,7 +60,7 @@ The output:
 
 ### Output formatting
 
-The  output format for this tool is same as in !OpenFst tools; tab separated values where lines of 2 fields are used to represent final  state number  and  its  weight,  and  lines of 5 fields are used to represent transitions from state number to state number with given input  symbol, output  symbol  and  weight.  The  state  number is integer whose range depends on underlying backend  used.  The  symbols  are  strings.   The weight is a float formatted by printf(3) operator %d, and optional. The output format can be toggled with -w and -D
+The  output format for this tool is same as in OpenFst tools; tab separated values where lines of 2 fields are used to represent final  state number  and  its  weight,  and  lines of 5 fields are used to represent transitions from state number to state number with given input  symbol, output  symbol  and  weight.  The  state  number is integer whose range depends on underlying backend  used.  The  symbols  are  strings.   The weight is a float formatted by printf(3) operator %d, and optional. The output format can be toggled with -w and -D
 
  <nowiki>
     
@@ -80,10 +80,10 @@ Special symbols are printed as follows:
 
 | *symbol* | *print form* | *note* |
 | -------- | ------------ | ------ |
-| epsilon | =@0@= |
-| space | =@_SPACE_@= | an unescaped space is a field delimiter |
-| tabulator | =@_TAB_@= | an unescaped tabulator is a field delimiter |
+| epsilon | `@0@` |
+| space | `@_SPACE_@` | an unescaped space is a field delimiter |
+| tabulator | `@_TAB_@` | an unescaped tabulator is a field delimiter |
 
 ## See also
 
-HfstTxt2Fst
+[[hfst-txt2fst|HfstTxt2Fst]]

@@ -47,7 +47,7 @@ The help message:
 
 ## Examples
 
-Shuffle transducers that recognize the strings ='cat'= and ='dog'= and print some random
+Shuffle transducers that recognize the strings 'cat' and 'dog' and print some random
 strings recognized by the shuffled transducer:
 
  <nowiki>

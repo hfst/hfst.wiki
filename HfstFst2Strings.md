@@ -72,9 +72,9 @@ The help message:
 | -r, --random=NRAND | Print at most `NRAND` random strings. | This option tries to get an even distribution from all strings, i.e. the result should have both short and long strings containing different symbols. | 
 | -c, --cycles=NCYC | Follow cycles at most `NCYC` times. | Defaults to infinity. Overriden by `NBEST`. Intended to limit the number of strings in the result for cyclic transducers. For acyclic transducers, the option is ignored. |  
 | -w, --print-weights | Display the weight for each string. |
-| -S, --print-separator | Print separator `--` after each transducer is processed. | See a use example [[below|#HfstFst2StringsOptionPrintSeparator]]. |
+| -S, --print-separator | Print separator `--` after each transducer is processed. | See a use example [below](https://github.com/hfst/hfst/wiki/HfstFst2Strings#string-separator). |
 | -e, --epsilon-format=EPS | Print epsilon as `EPS`. | The default is the empty string. |
-| -X, --xfst=VARIABLE | Toggle xfst compatibility option `VARIABLE`. | Variables supported are `{ obey-flags, print-flags, print-pairs, print-space, quote-special }`. See [[compatibility options|HfstFst2StringsXfst]]. |
+| -X, --xfst=VARIABLE | Toggle xfst compatibility option `VARIABLE`. | Variables supported are `{ obey-flags, print-flags, print-pairs, print-space, quote-special }`. See [compatibility options](https://github.com/hfst/hfst/wiki/HfstFst2Strings#xfst-compatibility-options). |
 
 ### String separator
 
@@ -113,7 +113,7 @@ These options are toggled with the command line tool option `--xfst`.
 | `print-flags` | Print the flag diacritics. | Defaults to false. |
 | `print-pairs` | For each transition in the path, print the input and output symbol separated by a colon. | Defaults to false. |
 | `print-space` | Print a space between each transition in the path. | Defaults to false. |
-| `quote-special` | Print special characters quoted. See [] .  | Defaults to false. |
+| `quote-special` | Print special characters quoted. See [below](https://github.com/hfst/hfst/wiki/HfstFst2Strings#output) .  | Defaults to false. |
 
 ### Ignore path options
 

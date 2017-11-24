@@ -1,6 +1,6 @@
 # hfst-guessify
 
-The guesser compiler is part of HFST (University of Helsinki Finite State Transducer interface) finite state toolkit distribution; a tool that creates weighted transducer for suffix based guessing. This tool is licenced under GNU GPL version 3 (other licences may be available at request). The licence can be found from file =COPYING=.
+The guesser compiler is part of HFST (University of Helsinki Finite State Transducer interface) finite state toolkit distribution; a tool that creates weighted transducer for suffix based guessing. This tool is licenced under GNU GPL version 3 (other licences may be available at request). The licence can be found from file `COPYING`.
 
 ## Downloading
 
@@ -52,7 +52,7 @@ No external dependencies
     
 </nowiki>
 
-The class marker `X` in `[GUESS_CATEGROY=X]` can be any sequence of utf-8 characters.
+The class marker `X` in `[GUESS_CATEGORY=X]` can be any sequence of utf-8 characters.
 
 Option `p` specifies a penalty for skipping symbols during guessing.
 
@@ -66,7 +66,7 @@ We first demonstrate compiling a guesser from the Omorfi morphology for Finnish.
 
  <nowiki>
 
-    [BOUNDARY=LEXITEM][LEMMA=&#39;kissa&#39;][POS=NOUN][KTN=9][NUM=SG][CASE=NOM][BOUNDARY=LEXITEM][CASECHANGE=NONE]
+    [BOUNDARY=LEXITEM][LEMMA='kissa'][POS=NOUN][KTN=9][NUM=SG][CASE=NOM][BOUNDARY=LEXITEM][CASECHANGE=NONE]
 
 </nowiki>
 
@@ -86,9 +86,9 @@ In order to transform Omorfi into a guesser, the declension class markers, e.g. 
     grep -A1 'sigma set:' |                                              # one per line.
     tail -1 | 
     
-    sed &#39;s/, /\n/g&#39; | grep '\[KTN=' |                                    # select declension class symbols.
+    sed 's/, /\n/g' | grep '\[KTN=' |                                    # select declension class symbols.
     
-    sed &#39;s/\[KTN=\(.*\)/&     [GUESS_CATEGORY=\1/&#39; > decl_substitutions  # Append a tab and '[GUESS_CATEGORY=X]' to every
+    sed 's/\[KTN=\(.*\)/&     [GUESS_CATEGORY=\1/' > decl_substitutions  # Append a tab and '[GUESS_CATEGORY=X]' to every
                                                                          # line '[KTN=X]'. Store the resulting two column
                                                                          # list in the file decl_substitutions.
     </nowiki>
@@ -105,7 +105,7 @@ For the word 'kissa', [[hfst-lookup|HfstLookUp]] now gives
 
  <nowiki>
 
-    [BOUNDARY=LEXITEM][LEMMA=&#39;kissa&#39;][POS=NOUN][GUESS_CATEGORY=9][NUM=SG][CASE=NOM][BOUNDARY=LEXITEM][CASECHANGE=NONE]
+    [BOUNDARY=LEXITEM][LEMMA='kissa'][POS=NOUN][GUESS_CATEGORY=9][NUM=SG][CASE=NOM][BOUNDARY=LEXITEM][CASECHANGE=NONE]
 
 </nowiki>
 
@@ -132,10 +132,14 @@ All that remains now is converting the modified morphology into a guesser:
 
 ### Erzya
 
-We demonstrate transforming an Erzya morphological analyzer to a guesser. For the word '\x{043a}\x{0430}\x{0442}\x{043a}\x{0430}' (cat) the analyzer gives two analyses:
-<pre>\x{043a}\x{0430}\x{0442}\x{043a}\x{0430}&lt;N&gt;&lt;Sg&gt;&lt;Nom&gt;&lt;Indef&gt;&lt;Pred&gt;&lt;Ind&gt;&lt;NonPast&gt;+ScSg3
-\x{043a}\x{0430}\x{0442}\x{043a}\x{0430}&lt;N&gt;&lt;Sg&gt;&lt;Nom&gt;&lt;Indef&gt;
-</pre>
+We demonstrate transforming an Erzya morphological analyzer to a guesser. For the word 'катка' (cat) the analyzer gives two analyses:
+
+ <nowiki>
+    
+    катка<N><Sg><Nom><Indef><Pred><Ind><NonPast>+ScSg3
+    катка<N><Sg><Nom><Indef>
+    
+</nowiki>
 
 The analyses consist of a word class marker ( `<N>` , `<V>` , ...) followed by inflectional tags ( `<Ind>` , `<Nom>` , ...). There are no declension class markers. In order to transform the analyzer into a guesser, we thus first have to add dummy declension class markers after the word class markers. The lack of declension class markers is not a problem for guessing, but when generating model forms using [[hfst-guess|HfstGuess]], there may be a lot of ambiguity if declension classes aren't separated.
 

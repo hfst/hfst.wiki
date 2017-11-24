@@ -121,6 +121,6 @@ The strings `@0@` and `@_EPSILON_SYMBOL_@` can be used to denote the epsilon sym
  <nowiki>
 
     hfst-substitute -f c -t f -i cat.hfst -o fat.hfst
-              rewrite c&#39;s in cat.hfst with f&#39;s
+              rewrite c:s in cat.hfst with f:s
 </nowiki>
 

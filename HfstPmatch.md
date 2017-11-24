@@ -69,5 +69,5 @@ A pipeline version of the same looks as follows:
 
 ## See also
 
-HfstPmatch2Fst
+[[hfst-pmatch2fst|HfstPmatch2Fst]]
 

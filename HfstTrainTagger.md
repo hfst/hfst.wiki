@@ -4,11 +4,11 @@ The tagger programs are part of HFST (University of Helsinki Finite State Transd
 
 ## Installation
 
-Configure hfst using =--enable-tagger=.
+Configure hfst using `--enable-tagger`.
 
 ## Usage
 
-Note: currently =hfst-train-tagger= is called =hfst-train-tagger.bat= on Windows.
+Note: currently `hfst-train-tagger` is called `hfst-train-tagger.bat` on Windows.
 
  <nowiki>
 
@@ -31,11 +31,11 @@ Note: currently =hfst-train-tagger= is called =hfst-train-tagger.bat= on Windows
     
 </nowiki>
 
-[[HfstTrainTagger][hfst-train-tagger]] uses a training data file and a tagger configuration file to train a tagger. The taggers resemble HMM models. The probabilities of the possible tags given a word is decided on basis of surrounding tag and word context.  
+[[hfst-train-tagger|HfstTrainTagger]] uses a training data file and a tagger configuration file to train a tagger. The taggers resemble HMM models. The probabilities of the possible tags given a word is decided on basis of surrounding tag and word context.  
 
 Each tagger consists of submodels, whose combined effect determines the probability for tags. The submodels are specified in a configuration file.
 
-Tagging is accomplished using [[HfstTag][hfst-tag]].
+Tagging is accomplished using [[hfst-tag|HfstTag]].
 
 ## Specifying a submodel
 
@@ -43,16 +43,16 @@ Hfst taggers consist of submodels each of which assigns some weight for every po
 
 Both surrounding words and tags can be used when determining the probabilities. E.g. a basic second order HMM tagger consists of three submodels:
 
-   1. Tag given the two preceeding tags %$P(t_2 | t_1,\ t_0)$%
-   1. Tag given preceeding tag %$P(t_1 | t_0)$%
-   1. Tag regardless of context %$P()$%
+   1. Tag given the two preceeding tags `%$P(t_2 | t_1,\ t_0)$%`
+   1. Tag given preceeding tag `%$P(t_1 | t_0)$%`
+   1. Tag regardless of context `%$P()$%`
 
 
-In an hfst tagger, the conditional probability %$P(t_2 | t_1,\ t_0)$% is specified as the quotient of two counts %$C(NONE,\ t_0,\ NONE,\ t_1,\ NONE,\ t_2)$% and %$C(NONE,\ t_0,\ NONE\, t_1,\ NONE,\ NONE)$% computed from a training corpus. %$NONE$% is an abstract symbol, which implies that the word form or the tag in a give position is disregarded.
+In an hfst tagger, the conditional probability `%$P(t_2 | t_1,\ t_0)$%` is specified as the quotient of two counts `%$C(NONE,\ t_0,\ NONE,\ t_1,\ NONE,\ t_2)$%` and `%$C(NONE,\ t_0,\ NONE\, t_1,\ NONE,\ NONE)$%` computed from a training corpus. `%$NONE$%` is an abstract symbol, which implies that the word form or the tag in a give position is disregarded.
 
 ## Training data format
 
-The training data format consists of lines with a word (or other token such as a comma) and a tag separated by a tab. Sentences are separated by separator lines consistin of two =||= symbols separated by a tab. If your model is of order n, you need n separator lines. E.g. a second order HMM model, needs two separator lines between sentences. 
+The training data format consists of lines with a word (or other token such as a comma) and a tag separated by a tab. Sentences are separated by separator lines consistin of two `||` symbols separated by a tab. If your model is of order n, you need n separator lines. E.g. a second order HMM model, needs two separator lines between sentences. 
 
 An example of training data from the Penn Treebank:
 
@@ -88,7 +88,7 @@ An example of training data from the Penn Treebank:
 
 ## Configuration file format
 
-Configuration files are always named =hfst_tagger_config=. When =hfst-train-tagger= is run in a given directory, that directory is searched for a configuration file.
+Configuration files are always named `hfst_tagger_config`. When `hfst-train-tagger` is run in a given directory, that directory is searched for a configuration file.
 
 Configuration files consist of lines with four fields
 

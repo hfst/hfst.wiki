@@ -133,15 +133,15 @@ Special symbols are printed as follows unless options `-e` or `-X` are used:
 | *symbol* | *printed as* | *note* |
 | -------- | ------------ | ------ |
 | epsilon | `''` | can be changed to `EPS` with `-e EPS` |
-| colon | as such | printed as ='@_COLON_@'= if =-X quote-special= is requested |
-| tabulator | as such | printed as ='@_TAB_@'= if =-X quote-special= is requested |
-| space | as such | printed as ='@_SPACE_@'= if =-X quote-special= is requested |
-| flag diacritics | `''` | printed as such if =-X print-flags= is requested |
+| colon | as such | printed as `'@_COLON_@'` if `-X quote-special` is requested |
+| tabulator | as such | printed as `'@_TAB_@'` if `-X quote-special` is requested |
+| space | as such | printed as `'@_SPACE_@'` if `-X quote-special` is requested |
+| flag diacritics | `''` | printed as such if `-X print-flags` is requested |
 
 ### Limiting output
 
 For transducers containing an infinite number of strings, it is useful to limit the number of strings generated. 
-Following examples can be generated from the transducer =ab_star.hfst= that contains the language =a:b*=.
+Following examples can be generated from the transducer `ab_star.hfst` that contains the language `a:b*`.
 The command
 
  <nowiki>
@@ -154,16 +154,16 @@ yields the following results with different options:
 
 | *options* | *output* | *note* |
 | --------- | -------- | ------ |
-| =--max-strings 3= | =a : b%BR%aa : bb%BR%aaa : bbb= | |
-| =--nbest 4= | =a : b%BR%aa : bb%BR%aaa : bbb= | Epsilon path is counted as one path but is not printed. |
-| =--cycles 5= | =a : b%BR%aa : bb%BR%aaa : bbb%BR%aaaa : bbbb%BR%aaaaa : bbbbb= | |
+| `--max-strings 3` | `a : b%BR%aa : bb%BR%aaa : bbb` | |
+| `--nbest 4` | `a : b%BR%aa : bb%BR%aaa : bbb` | Epsilon path is counted as one path but is not printed. |
+| `--cycles 5` | `a : b%BR%aa : bb%BR%aaa : bbb%BR%aaaa : bbbb%BR%aaaaa : bbbbb` | |
 
 
 ### Formatting output
 
 The paths of a transducer can be formatted in many ways, most of which have been copied from another systems, such as Xerox&#39;s XFST utility. 
-The output format is controlled with command line parameter =-X=. The way epsilons are printed can be controlled with the option =-e=. 
-Following examples use a transducer =cat2mouse.hfst= that contains the language =[c:m a:o t:u 0:s 0:e]=.
+The output format is controlled with command line parameter `-X`. The way epsilons are printed can be controlled with the option `-e`. 
+Following examples use a transducer `cat2mouse.hfst` that contains the language `[c:m a:o t:u 0:s 0:e]`.
 
  <nowiki>
     
@@ -200,11 +200,11 @@ or
     
 </nowiki>
 
-Display all string pairs recognized by the transducer =cat.hfst=.
+Display all string pairs recognized by the transducer `cat.hfst`.
 
 ## Shortcomings
 
-The option =nbest= does not work if the transducer has cycles with negative weights.
+The option `nbest` does not work if the transducer has cycles with negative weights.
 
 ## See also
 

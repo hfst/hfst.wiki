@@ -209,7 +209,7 @@ E.g. given the diacritics-declaration above and the set `Vowel` given in the nex
 
 allows the correspondence `v i i k .:0 k o .:0 I:j a` despite the intervening pair `.:0`.
 
-%ICON{'warning'}% You shouldn't declare flag diaritics used in [[hfst-lexc|HfstLexc]] lexicons as diacritics. These are handled using a different mechanism and needn't be mentioned in the hfst-twolc grammar.
+Warning: *You shouldn't declare flag diaritics used in [[hfst-lexc|HfstLexc]] lexicons as diacritics. These are handled using a different mechanism and needn't be mentioned in the hfst-twolc grammar.*
 
 ### Rule-variables
 

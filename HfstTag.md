@@ -4,7 +4,7 @@ The tagger programs are part of HFST (University of Helsinki Finite State Transd
 
 ## Installation
 
-Configure hfst using =--enable-tagger=.
+Configure hfst using `--enable-tagger`.
 
 ## Usage
 
@@ -25,9 +25,9 @@ Configure hfst using =--enable-tagger=.
 
 </nowiki>
 
-The tool is used to tag text from STDIN with a tagger, which has been compiled using the tool HfstTrainTagger.
+The tool is used to tag text from STDIN with a tagger, which has been compiled using the tool [[hfst-train-tagger|HfstTrainTagger]].
 
-HfstTrainTagger produces two files from its training data file =some_tagger_name.lex= and =some_tagger_name.seq= (currently it also produces an auxiliary file =some_tagger_name=). Usage of HfstTag is 
+[[hfst-train-tagger|HfstTrainTagger]] produces two files from its training data file `some_tagger_name.lex` and `some_tagger_name.seq` (currently it also produces an auxiliary file `some_tagger_name`). Usage of hfst-tag is 
 
  <nowiki>
 
@@ -36,6 +36,7 @@ HfstTrainTagger produces two files from its training data file =some_tagger_name
 </nowiki>
 
 The input data should consist of words one word or (other token such as comma) per line. Sentences should be separated by empty lines. E.g.
+
  <nowiki>
 
     This
@@ -70,7 +71,7 @@ The program prints the tagged input to STDOUT. Words and tags are separated by t
 
 </nowiki>
  
-+++ Help message
+## Help message
 
  <nowiki>
 

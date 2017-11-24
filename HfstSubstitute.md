@@ -62,46 +62,47 @@ The help message:
 ### --from-label=FLABEL
 
 Defines a label that is substituted in all transitions of the input transducer.
-=FLABEL= must be a single symbol or a pair of symbols separated by a colon.
-The substituting label or transducer is given with =--to-label= or =--to-transducer=.
+`FLABEL` must be a single symbol or a pair of symbols separated by a colon.
+The substituting label or transducer is given with `--to-label` or `--to-transducer`.
 
 ### --to-label=TLABEL
 
-Defines how the label =FLABEL= given with =--from-label= is substituted with another label.
-=TLABEL= must be a single symbol if =FLABEL= is a single symbol. =TLABEL= must be 
-a pair of symbols separated by a colon if =FLABEL= is a pair.
+Defines how the label `FLABEL` given with `--from-label` is substituted with another label.
+`TLABEL` must be a single symbol if `FLABEL` is a single symbol. `TLABEL` must be 
+a pair of symbols separated by a colon if `FLABEL` is a pair.
 
 ### --to-transducer=TFILE
 
-Defines how the label =FLABEL= given with =--from-label= is substituted with a transducer.
-Only one transducer may be given in =TFILE=.
+Defines how the label `FLABEL` given with `--from-label` is substituted with a transducer.
+Only one transducer may be given in `TFILE`.
 
 ### --from-file=LABELFILE
 
 Defines a set of substitutions that are carried out on the input transducer.
-Both labels and label pairs may be given in =LABELFILE=. 
+Both labels and label pairs may be given in `LABELFILE`. 
 All label-to-label substitutions and label pair-to-label pair substitutions 
 are performed at the same time, making the substitutions faster than doing them separately.  
 
 The label-to-label substitutions are by default done before the symbol pair-to-symbol pair substitutions,
-both in the order that they are given in =LABELFILE=.
-If the substitutions must be done in the same order as they are listed in =LABELFILE=, 
-use option =--in-order=. 
+both in the order that they are given in `LABELFILE`.
+If the substitutions must be done in the same order as they are listed in `LABELFILE`, 
+use option `--in-order`. 
 
 ### --in-order
 
-Perform substitutions given with =--from-file= in the same order as they are
-listed in =LABELFILE=. This is slower than using the default order since substitutions are
+Perform substitutions given with `--from-file` in the same order as they are
+listed in `LABELFILE`. This is slower than using the default order since substitutions are
 done one by one, but gives more control over the order of the substitutions.
 
 
 ### Input formats
-=hfst-substitute= supports rewriting a list of symbols or arcs with the =--from-file= =LABELFILE= option.  
-The substitution file consists of tab separated lines containing two fields, the =FLABEL= field and the =TLABEL= field. 
-When used with the option =--in-order=, the =-F= option basically performs =hfst-substitute= multiple times in a row, 
-giving each time the first field as the =-f= parameter and the second field as the =-t= parameter.
-If =--in-order= is not used, the symbol-to-symbol substitutions are carried out before the symbol pair-to-symbol pair
-substitutions, both in the order that they are given in =LABELFILE=.
+
+hfst-substitute supports rewriting a list of symbols or arcs with the `--from-file= =LABELFILE` option.  
+The substitution file consists of tab separated lines containing two fields, the `FLABEL` field and the `TLABEL` field. 
+When used with the option `--in-order`, the `-F` option basically performs hfst-substitute multiple times in a row, 
+giving each time the first field as the `-f` parameter and the second field as the `-t` parameter.
+If `--in-order` is not used, the symbol-to-symbol substitutions are carried out before the symbol pair-to-symbol pair
+substitutions, both in the order that they are given in `LABELFILE`.
 
  <nowiki>
 
@@ -112,7 +113,7 @@ substitutions, both in the order that they are given in =LABELFILE=.
 
 
 ###  Special symbols
-The  strings  =@0@=  and =@_EPSILON_SYMBOL_@= can be used to denote the epsilon symbol.
+The strings `@0@` and `@_EPSILON_SYMBOL_@` can be used to denote the epsilon symbol.
 
 
 ## Examples

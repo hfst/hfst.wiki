@@ -76,7 +76,7 @@ The help message:
 | -e, --epsilon-format=EPS | Print epsilon as `EPS`. | The default is the empty string. |
 | -X, --xfst=VARIABLE | Toggle xfst compatibility option `VARIABLE`. | Variables supported are `{ obey-flags, print-flags, print-pairs, print-space, quote-special }`. See [[compatibility options|HfstFst2StringsXfst]]. |
 
-#HfstFst2StringsOptionPrintSeparator
+### String separator
 
 The option =--print-separator= can be useful for example in the following case.
 We have a transducer =fi2en.hfst= that maps Finnish words into English ones and
@@ -103,7 +103,6 @@ look as follows on the screen:
     
 </nowiki>
 
-#HfstFst2StringsXfst
 ### Xfst compatibility options
 
 These options are toggled with the command line tool option =--xfst=.
@@ -127,7 +126,6 @@ These options are toggled with the command line tool option =--xfst=.
 | -u, --in-exclude=IXSTR | Do not print paths whose input string contains =IXSTR=. |
 | -U, --out-exclude=OXST | Do not print paths whose output string contains =OXSTR=. |
 
-#HfstFst2StringsOutput
 ## Output
 
 Special symbols are printed as follows unless options =-e= or =-X= are used:
@@ -139,25 +137,6 @@ Special symbols are printed as follows unless options =-e= or =-X= are used:
 | tabulator | as such | printed as ='@_TAB_@'= if =-X quote-special= is requested |
 | space | as such | printed as ='@_SPACE_@'= if =-X quote-special= is requested |
 | flag diacritics | =''= | printed as such if =-X print-flags= is requested |
-
-## Examples
-
- <nowiki>
-    
-    hfst-fst2strings cat.hfst
-    
-</nowiki>
-
-or
-
- <nowiki>
-    
-    cat cat.hfst | hfst-fst2strings
-    
-</nowiki>
-
-Display all string pairs recognized by the transducer =cat.hfst=.
-
 
 ### Limiting output
 
@@ -205,10 +184,28 @@ Following examples use a transducer =cat2mouse.hfst= that contains the language 
     
 </nowiki>
 
+### Examples
+
+ <nowiki>
+    
+    hfst-fst2strings cat.hfst
+    
+</nowiki>
+
+or
+
+ <nowiki>
+    
+    cat cat.hfst | hfst-fst2strings
+    
+</nowiki>
+
+Display all string pairs recognized by the transducer =cat.hfst=.
+
 ## Shortcomings
 
 The option =nbest= does not work if the transducer has cycles with negative weights.
 
 ## See also
 
-HfstStrings2Fst HfstLookUp
+[[hfst-strings2fst|HfstStrings2Fst]], [[hfst-lookup|HfstLookUp]]

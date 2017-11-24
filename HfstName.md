@@ -55,4 +55,4 @@ will print
 
 ## See also
 
-HfstEditMetadata
+[[hfst-edit-metadata|HfstEditMetadata]]

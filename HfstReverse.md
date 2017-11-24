@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Reverse a transducer. Iff the original transducer accepts string =[s0 s1 s2 ... sN]=,
-the reversed transducer will accept string =[sN s(N-1) s(N-2) ... s0]=.
+Reverse a transducer. Iff the original transducer accepts string `[s0 s1 s2 ... sN]`,
+the reversed transducer will accept string `[sN s(N-1) s(N-2) ... s0]`.
 
 ## Usage
 

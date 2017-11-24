@@ -36,11 +36,11 @@ A tool for performing morphological analysis and generation with finite-state tr
 | -X, --raw | Do not perform any case changes or unescaping |
 | -h, --help | Display this help. |
 
-=transducer_file= The input transducer compiled into HFST's optimized lookup format.
+`transducer_file` The input transducer compiled into HFST's optimized lookup format.
 
-=input_file= The source of the input text. If not given, <stdin> is used.
+`input_file` The source of the input text. If not given, <stdin> is used.
 
-=output_file= Where to print the output. If not given, <stdout> is used.
+`output_file` Where to print the output. If not given, <stdout> is used.
 
 ## The help message
 

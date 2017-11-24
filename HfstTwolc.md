@@ -123,7 +123,7 @@ By default the binary operations bind *from the left*. Hence `a - a - a` is equi
 
 #### Operator Precedence
 
-The operators in HfstTwolC have different precedence. A rule of thumb for precedence: unary operators have the strongest  bind, then concatenation and finally binary operators. The constructions `[ ... ]` and `( ... )` override other precedences.
+The operators in hfst-twolc have different precedence. A rule of thumb for precedence: unary operators have the strongest  bind, then concatenation and finally binary operators. The constructions `[ ... ]` and `( ... )` override other precedences.
 
 Operators ordered by precedence from strongest to weakest:
 
@@ -140,6 +140,7 @@ E.g. `~a^3 b | c d*` is interpreted as
 </nowiki>
 
 When in doubt about, which operator binds the strongest, use brackets $[ ... ]$
+
 ### The Alphabet
 
 The first part specifies the alphabet of the rules. The alphabet consists of pairs of an input-character and an output-character like `a:a` or `N:m`. If the input-character and output-character are the same, it is customary to denote the pair by the input-symbol, so `a:a` is usually written `a`. The alphabet is one statement so it is terminated by a semi-colon.
@@ -159,16 +160,18 @@ An example of an alphabet is
 </nowiki>
 
 #### The null symbol (epsilon) `0`
+
 Two-level rules express deletions using a null symbol, e.g. by `e:0`.  A zero denotes the null symbol.  Epenthesis (or insertion) is denoted, likewise, by e.g. `0:o`. In two-level rules such pairs with a null symbol behave much like any other pairs. 
 
 Sometimes one needs to refer to the digit zero instead of the null symbol. The digit zero should be quoted, i.e. written as `%0` in the alphabet declaration and in rules etc. 
 
-(HfstTwolC represents the null symbol (epsilon) internally as `@0@`, e.g. when using HfstFst2Txt, the null symbol will be displayed as `@0@` and the digit zero is displayed as a plain `0`.  Note that the null symbol here is not the quite the same epsilon which is used in replace rules in a cascade.  In two-level rules, it is a place-holder which mapped into an epsilon after the virtual intersecting of the rules.)
+(hfst-twolc represents the null symbol (epsilon) internally as `@0@`, e.g. when using [[hfst-fst2txt|HfstFst2Txt]], the null symbol will be displayed as `@0@` and the digit zero is displayed as a plain `0`.  Note that the null symbol here is not the quite the same epsilon which is used in replace rules in a cascade.  In two-level rules, it is a place-holder which mapped into an epsilon after the virtual intersecting of the rules.)
  
 #### Implicit word-boundary `.#.`
-Word boundaries `.#.` are understood to occur at the beginning and at the end of the lexical level of each string.  Thus, the rules may refer to the beginning and the end of each word by writing `.#.` as the first or the last item in a context.  These implicit boundaries are not written in the entries of HfstLexC lexicons.  Note thet `.#.` doesn't refer to any specific symbol in HfstLexc lexicons. It signifies the absolute beginning and end of a string. You can declare your own word boundaries in HfstLexc and HfstTwolc (e.g. `#`), but these are just symbols.
 
-(The implicit word boundary is represented as  `@#@` in rule transducers and the quoted symbol hash sign `%#` is represented as `#` in rule transducers as displayed by HfstFst2Txt. When HfstComposeIntersect combines a lexicon transducer and set of two-level rules, it inserts a `@#@` at the very beginning and end of the lexicon before doing the combined operation of intersecting and composing. Thus, you do not write it explicitly it in your lexicon.)
+Word boundaries `.#.` are understood to occur at the beginning and at the end of the lexical level of each string.  Thus, the rules may refer to the beginning and the end of each word by writing `.#.` as the first or the last item in a context.  These implicit boundaries are not written in the entries of [[hfst-lexc|HfstLexc]] lexicons.  Note thet `.#.` doesn't refer to any specific symbol in hfst-lexc lexicons. It signifies the absolute beginning and end of a string. You can declare your own word boundaries in hfst-lexc and hfst-twolc (e.g. `#`), but these are just symbols.
+
+(The implicit word boundary is represented as  `@#@` in rule transducers and the quoted symbol hash sign `%#` is represented as `#` in rule transducers as displayed by [[hfst-fst2txt|HfstFst2Txt]]. When [[hfst-compose-intersect|HfstComposeIntersect]] combines a lexicon transducer and set of two-level rules, it inserts a `@#@` at the very beginning and end of the lexicon before doing the combined operation of intersecting and composing. Thus, you do not write it explicitly it in your lexicon.)
 
 ### Diacritics
 
@@ -206,10 +209,11 @@ E.g. given the diacritics-declaration above and the set `Vowel` given in the nex
 
 allows the correspondence `v i i k .:0 k o .:0 I:j a` despite the intervening pair `.:0`.
 
-%ICON{'warning'}% You shouldn't declare flag diaritics used in HfstLexC lexicons as diacritics. These are handled using a different mechanism and needn't be mentioned in the HfstTwolC grammar.
+%ICON{'warning'}% You shouldn't declare flag diaritics used in [[hfst-lexc|HfstLexc]] lexicons as diacritics. These are handled using a different mechanism and needn't be mentioned in the hfst-twolc grammar.
 
 ### Rule-variables
-This section exists, so that grammars which compiled under HfstTwolC 1.0 also compile under HfstTwolC 2.0. In HfstTwolC 1.0 rule variables had to be declared, but this isn't mandatory in HfstTwolC 2.0.
+
+This section exists, so that grammars which compiled under hfst-twolc 1.0 also compile under hfst-twolc 2.0. In hfst-twolc 1.0 rule variables had to be declared, but this isn't mandatory in hfst-twolc 2.0.
 
 Rules may contain variables. Any variable used, can be declared in the Rule-variables section. 
 
@@ -460,30 +464,30 @@ In a description of the phonology of the Kyrgyz language, the preceding surface 
 <nowiki>
     
     'Vowel harmony for archiphoneme {A}'
-    {A}:Vy  <=> [ :LastVowel :Cns* [ :Cns - &#1081;: ] ] \[ :0 | %>: ] _ [ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ] ;
+    {A}:Vy  <=> [ :LastVowel :Cns* [ :Cns - й: ] ] \[ :0 | %>: ] _ [ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ] ;
                                                   [ %{A%}:LastVowel ] _ [ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ] ;
     
-            where LastVowel in (  &#1080;  &#1199;  &#1077;  &#1101;  ө  &#1103;  &#1072; )
-                  Vy in        (  &#1077;  ө  &#1077;  &#1077;  ө  &#1072;  &#1072; )
+            where LastVowel in (  и  ү  е  э  ө  я  а )
+                  Vy in        (  е  ө  е  е  ө  а  а )
             matched ;
     
 </nowiki>
 
-The right context `[ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ]` states the restriction, that the rule applies only when `{A}` is not followed by (an optional) `>:` and `{U}:`. The right context is quite tricky, because we have to take into account the possibility that `{A}` is followed by two morpheme boundaries (which could happen in some marginal cases) and that `{A}:` may be the last pair in a word. This context is so tricky, that it can easily be formulated incorrectly. In cases where the prohibited right context is more complicated, it will be very difficult to find the correct way to prevent it. Hence HfstTwolC allows for using negative contexts to restrict the application of twol-level rules. 
+The right context `[ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ]` states the restriction, that the rule applies only when `{A}` is not followed by (an optional) `>:` and `{U}:`. The right context is quite tricky, because we have to take into account the possibility that `{A}` is followed by two morpheme boundaries (which could happen in some marginal cases) and that `{A}:` may be the last pair in a word. This context is so tricky, that it can easily be formulated incorrectly. In cases where the prohibited right context is more complicated, it will be very difficult to find the correct way to prevent it. Hence hfst-twolc allows for using negative contexts to restrict the application of twol-level rules. 
 
 Using negative contexts, the rule `'Vowel harmony for archiphoneme {A}'` can be formulated by referring directly to the prohibited right context `[ ( %>: ) %{U%}: ]`
 
 <nowiki>
     
     'Vowel harmony for archiphoneme {A}'
-    {A}:Vy  <=> [ :LastVowel :Cns* [ :Cns - &#1081;: ] ] \[ :0 | %>: ] _ ;
+    {A}:Vy  <=> [ :LastVowel :Cns* [ :Cns - й: ] ] \[ :0 | %>: ] _ ;
                 [ %{A%}:LastVowel ] _  ;
     
             except 
                 _ ( %>: ) %{U%}: ;
     
-            where LastVowel in (  &#1080;  &#1199;  &#1077;  &#1101;  ө  &#1103;  &#1072; )
-                  Vy in        (  &#1077;  ө  &#1077;  &#1077;  ө  &#1072;  &#1072; )
+            where LastVowel in (  и  ү  е  э  ө  я  а )
+                  Vy in        (  е  ө  е  е  ө  а  а )
             matched ;
     
 </nowiki>
@@ -938,7 +942,7 @@ These rules together prohibit the occurrence of the pair `a:b` anywhere, since `
 
 The words and constructs may be used in rules by quoting with `%`. E.g. `%?` means question-mark, not any character-pair defined in the alphabet and `%Sets` is an ordinary name `Sets` not a declaration, that definitions of sets will follow. In the previous example `%Sets` could be used as a character in the alphabet, the name of a regular expression in the definition section of the grammar or the name of a set.
 
-Warning: *HfstTwolC reserves symbol-names beginning with two underscores for internal use.*
+Warning: *hfst-twolc reserves symbol-names beginning with two underscores for internal use.*
 
 ## Known bugs
 
@@ -947,8 +951,7 @@ Warning: *HfstTwolC reserves symbol-names beginning with two underscores for int
 
 ## References
 
-  * L. Karttunen, K. Koskenniemi, R. Kaplan, *A Compiler for Two-level phonological rules*, CSLI, 1987, http://www2.parc.com/istl/members/karttune/publications/archive/twolcomp.pdf
-  * L. Karttunen, *Two-Level Rule Compiler*, Technical Report ISTL-92-2, 1992, Xerox Palo Alto Research Center,
-   http://www.xrce.xerox.com/competencies/content-analysis/fssoft/docs/twolc-92/twolc92.html
+  * L. Karttunen, K. Koskenniemi, R. Kaplan, *A Compiler for Two-level phonological rules*, CSLI, 1987, [link](http://www2.parc.com/istl/members/karttune/publications/archive/twolcomp.pdf)
+  * L. Karttunen, *Two-Level Rule Compiler*, Technical Report ISTL-92-2, 1992, Xerox Palo Alto Research Center, [link](http://www.xrce.xerox.com/competencies/content-analysis/fssoft/docs/twolc-92/twolc92.html)
   * A. Yli-Jyrä, K. Koskenniemi, *Compiling Generalized Two-Level Rules and Grammars*, Advances in Natural Language Processing, Springer Berlin/Heidelberg, pages 174-185, 2006
   * M. Attia, P. Pecina, A. Toral, L. Tounsi and J. Van Genabith, *A Lexical Database for Modern Standard Arabic Interoperable with a Finite State Morphological Transducer*, Proceedings of the Second Workshop on Systems and Frameworks for Computational Morphology, Springer, 2011.

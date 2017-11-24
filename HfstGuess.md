@@ -47,6 +47,7 @@ The guesser is part of HFST (University of Helsinki Finite State Transducer inte
     <https://sourceforge.net/tracker/?atid=1061990&group_id=224521&func=browse>
     
 </nowiki>
+
 ## Example
 
 Say, the guesser and paradigm generator were compiled from a morphological analyzer, which contains the paths
@@ -74,7 +75,7 @@ Given this guesser for English, hfst-guess gives the following guesses for the w
     
 </nowiki>
 
-We can also generate a paradigm of word forms for each of the guesses. The paradigms are given in a model form file. The model form file should consist of lines which denote the protion of analyses that succeed the declension class marker symbols =[CATEGORY_SYMBOL=X]=. A possible model form file would thus be
+We can also generate a paradigm of word forms for each of the guesses. The paradigms are given in a model form file. The model form file should consist of lines which denote the protion of analyses that succeed the declension class marker symbols `[CATEGORY_SYMBOL=X]`. A possible model form file would thus be
 
  <nowiki>
 

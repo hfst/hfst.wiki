@@ -41,9 +41,9 @@ The help message:
 
 ## The input
 
-The regular expression formalism is the same as in [[HfstXfst#The_XFST_formalism][hfst-xfst]] with some added pmatch operations. 
+The regular expression formalism is the same as in [[hfst-xfst|HfstXfst]] with some added pmatch operations. 
 
 ## Examples
 
-See HfstPmatch.
+See [[hfst-pmatch|HfstPmatch]].
 

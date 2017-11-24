@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A tool for performing morphological analysis and generation with finite-state transducers in HFST optimized lookup format. This program is intended to clone functionality of apertium&#39;s lt-toolbox&#39;s lt-proc and vislcg3&#39;s cg-proc and is best used in conjunction with those softwares because of certain idiosyncracies in i/o format; limited support for general corpus processing mode is available.
+A tool for performing morphological analysis and generation with finite-state transducers in HFST optimized lookup format. This program is intended to clone functionality of apertium's lt-toolbox's lt-proc and vislcg3's cg-proc and is best used in conjunction with those softwares because of certain idiosyncracies in i/o format; limited support for general corpus processing mode is available.
 
 ## Usage
 
@@ -17,9 +17,10 @@ A tool for performing morphological analysis and generation with finite-state tr
 ## Parameters
 
 | *Parameter* | *Explanation* |
-| -a,--analysis | Tokenizes the text in surface forms (lexical units as they appear in texts) and delivers, for each surface form, one or more lexical forms consisting of lemma, lexical category and morphological inflection information. Multi-word surface forms are analysed in a left-to-right, longest-match fashion. Multi-word surface forms may be invariable (such as a multi-word preposition or conjunction) or inflected (for example, in es, 'echaban de menos', 'they missed', is a form of the imperfect indicative tense of the verb 'echar de menos', 'to miss'). Single-word surface forms analysis produces output like the one in these examples: <p> </p> <p> 'cantar' -&gt; `^cantar/cantar&lt;vblex&gt;&lt;inf&gt;$&#39; </p> <p> or </p> <p> `'daba' -&gt; `^daba/dar&lt;vblex&gt;&lt;pii&gt;&lt;p1&gt;&lt;sg&gt;/dar&lt;vblex&gt;&lt;pii&gt;&lt;p3&gt;&lt;sg&gt;$&#39;. </p> |
+| ----------- | ------------- |
+| -a,--analysis | Tokenizes the text in surface forms (lexical units as they appear in texts) and delivers, for each surface form, one or more lexical forms consisting of lemma, lexical category and morphological inflection information. Multi-word surface forms are analysed in a left-to-right, longest-match fashion. Multi-word surface forms may be invariable (such as a multi-word preposition or conjunction) or inflected (for example, in es, 'echaban de menos', 'they missed', is a form of the imperfect indicative tense of the verb 'echar de menos', 'to miss'). Single-word surface forms analysis produces output like the one in these examples: <p> </p> <p> 'cantar' -> `^cantar/cantar<vblex><inf>$' </p> <p> or </p> <p> `'daba' -> `^daba/dar<vblex><pii><p1><sg>/dar<vblex><pii><p3><sg>$'. </p> |
 | -g, --generation | Delivers a target-language surface form for each target-language lexical form, by suitably inflecting it. |
-| -n, --non-marked-gen | Morphological generation (like -g) but without unknown word marks (asterisk `*&#39;). |
+| -n, --non-marked-gen | Morphological generation (like -g) but without unknown word marks (asterisk `*'). |
 | -d, --debugged-gen | Morphological generation (like -g) but retaining part-of-speech tags. |
 | -t, --tokenize | Split the input stream into the symbols which would be fed into the transducer during analysis or generation, as well as showing which characters are unrecognized by the transducer. This is mainly used for debugging. |
 | -p, --apertium | Print the results of analysis in conformance with the Apertium stream format (default). |
@@ -35,13 +36,13 @@ A tool for performing morphological analysis and generation with finite-state tr
 | -X, --raw | Do not perform any case changes or unescaping |
 | -h, --help | Display this help. |
 
-=transducer_file= The input transducer compiled into HFST&#39;s optimized lookup format.
+=transducer_file= The input transducer compiled into HFST's optimized lookup format.
 
-=input_file= The source of the input text. If not given, &lt;stdin&gt; is used.
+=input_file= The source of the input text. If not given, <stdin> is used.
 
-=output_file= Where to print the output. If not given, &lt;stdout&gt; is used.
+=output_file= Where to print the output. If not given, <stdout> is used.
 
---- ++ The help message
+## The help message
 
  <nowiki>
 
@@ -58,7 +59,7 @@ A tool for performing morphological analysis and generation with finite-state tr
       -p  --apertium          Apertium output format for analysis (default)
       -C  --cg                Constraint Grammar output format for analysis
       -x, --xerox             Xerox output format for analysis
-      -e, --do-compounds      Treat &#39;+&#39; and &#39;#&#39; as compound boundaries
+      -e, --do-compounds      Treat '+' and '#' as compound boundaries
       -k, --keep-compounds    Retain compound analyses even when analyses with fewer
                               compound-boundaries are available
       -W, --show-weights      Print final analysis weights (if any)
@@ -73,11 +74,11 @@ A tool for performing morphological analysis and generation with finite-state tr
                               surface case
       -z  --null-flush        Flush output on the null character
       -v, --verbose           Be verbose
-      -q, --quiet             Don&#39;t be verbose (default)
+      -q, --quiet             Don't be verbose (default)
       -V, --version           Print version information
       -h, --help              Print this help message
       -X, --raw               Do not perform any mangling to:
-                              case, ``superblanks&#39;&#39; or anything else!!!
+                              case, ``superblanks'' or anything else!!!
     
     Report bugs to hfst-bugs@helsinki.fi
     
@@ -85,7 +86,7 @@ A tool for performing morphological analysis and generation with finite-state tr
 
 ## Details
 
-Perform morphological analysis and generation on a stream of running text using a finite-state transducer in HFST&#39;s optimized-lookup format (conventional file extension: .hfstol) as generated by hfst-lookup-optimize. The default output format and to a large extent the command-line options are equivalent to those of lt-proc, a component of Apertium&#39;s lttoolbox. The input text must conform to the [[http://wiki.apertium.org/wiki/Apertium_stream_format][Apertium stream format]]. The output of this command with the -x option should in most cases be equivalent to the output of the hfst-lookup command (and xerox tools with certain settings). The output of --cg option should be compatible with vislcg3.
+Perform morphological analysis and generation on a stream of running text using a finite-state transducer in HFST's optimized-lookup format (conventional file extension: `.hfstol`) as generated by hfst-lookup-optimize. The default output format and to a large extent the command-line options are equivalent to those of lt-proc, a component of Apertium's lttoolbox. The input text must conform to the [Apertium stream format](http://wiki.apertium.org/wiki/Apertium_stream_format). The output of this command with the -x option should in most cases be equivalent to the output of the hfst-lookup command (and xerox tools with certain settings). The output of --cg option should be compatible with vislcg3.
 
 ## Examples
 

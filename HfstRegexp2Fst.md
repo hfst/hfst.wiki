@@ -32,7 +32,7 @@ The help message:
                                     symbols in composition (default is false).
       -X, --xfst=VARIABLE       Toggle xfst compatibility option VARIABLE.
     Harmonization:
-      -H, --do-not-harmonize    Do not expand &#39;?&#39; symbols.
+      -H, --do-not-harmonize    Do not expand ? and ?:? symbols.
       -F, --harmonize-flags     Harmonize flag diacritics.
       -E, --encode-weights      Encode weights when minimizing (default is false).
 

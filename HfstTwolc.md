@@ -236,13 +236,21 @@ The second part of the grammar specifies named character-sets like
 Sets may be used in rules as a short-hand for collections of character-pairs. 
 
 Perhaps one might want to write a rule, which states, that the phoneme `t` is realised as its voiceless fricative counter-part `ө` between two phonemes, which are realised as vowels. This could be accomplished by the rule
+
  <nowiki>
-t:ө <= :Vowel _ :Vowel ;</nowiki>
+    
+    t:ө <= :Vowel _ :Vowel ;
+    
+</nowiki>
 
 The construction `:Vowel` will match any pair, used in some rule, where the output symbol is a vowel. Please, note that also pairs which result from repolacinf variables with their values in rules add to set constructions. Consider the following  vowel-harmony rule regarding the archiphonemes `%^A`, `%^O` and `%^U`
+
  <nowiki>
+
 VMP:Vx <=> BackVowel :* _ ; where VMP in (%^A %^O %^U) Vx in (a o u) matched; 
+
 </nowiki>
+
 The pairs `%^A:a`, `%^O:o` and  `%^U:u` will match `:Vowel` regardless of whether the the pairs have been declared in the alphabet. 
  
 It is possible to define a set having the same name as an alphabet character. There is no guarantee what will happen, if this is done.
@@ -250,8 +258,11 @@ It is possible to define a set having the same name as an alphabet character. Th
 ### Definitions
 
 The third part of the grammar specifies named regular expressions, which may be used as a part of definitions of rules, e.g.
- <nowiki>
+
+<nowiki>
+
 ClosedSyllable = Vowel+ [ ~Vowel ]+ ;
+
 </nowiki>
 
 The regular-expression syntax is the same as the syntax used in the two-level rules of the grammar. All sets may be used in definitions and all definitions, which have been made before a particular definition, may be used as a part of that definition. 
@@ -270,11 +281,16 @@ The center-language (`C`) is a
    * or a disjunction of such centers (e.g. `a:b | b: | c:d | a:S`). (Note that the list may not be enclosed in brackets which were allowed when using the Xerox twolc.)
 
 A context consists of two regular expressions (`Li` and `Ri`) separated by an underscore. Schematically
- <nowiki>
+
+<nowiki>
+
 C OP L1 _ R1 ;
      L2 _ R1 ;
        ...
-     Ln _ Rn ;</nowiki>
+     Ln _ Rn ;
+
+</nowiki>
+
 A rule has to have at least one context and it may have as many as are needed. 
 
 A rule with variables, is a rule, where some of the characters in character-pairs are variables, not actual alphabetical characters. A rule with variables has to have an additional so called where-part, which shows how the variables in the rule should be instantiated.
@@ -282,93 +298,156 @@ A rule with variables, is a rule, where some of the characters in character-pair
 #### Ordinary Two-Level Rules
 
 Two-level rules are constraints, regulating the distribution of the pairs in their center-language according to the rule-operator and contexts given. Four different kinds of rules-operators may be used in hfst-twolc
- <nowiki><=, =>, <=> and /<=</nowiki> 
+
+<nowiki>
+
+<=, =>, <=> and /<=
+
+</nowiki> 
+
 The final context, which is compiled into the transducer representing the two-level rule is the union of the contexts given.
 
 Right-arrow rules constrain the distribution of a symbol-pair by specifying, that it may only occur in a specific context (or some specific contexts). Let the set `V` be the set of vowels in some language. An example of a right-arrow rule is
- <nowiki>
+
+<nowiki>
+
 I:j => :V _ :V ;
+
 </nowiki>
+
 It states, that the input-character `I` can be realised as `j` only in a contex, where it is surrounded by output vowels. The rule doesn't constrain the distribution of any other pairs `I:X`, nor does it constrain the distribution of pairs `X:j`, where `X` is something other than `I`. It simply states, that if the pair `I:j` occurs, it has to occur between two output vowels.
 
 The context `:V` `_` `:V` in the example is automatically extended to a so called total context, by hfst-twolc. This means that, when the rule is compiled, the context will become `?*` `:V` `_` `:V` `?*`. This applies to all kinds of rule-operators. 
 
 Left-arrow rules constrain the set of output-characters corresponding to an input-character in some context. An example of a left-arrow rule is
- <nowiki>
+
+<nowiki>
+
 N:m <= _ p: ;
+
 </nowiki>
+
 It states, that an input-character `N` has to be realized as the output-character `m` if it is followed by some pair with input-character `p`. The rule doesn't constrain the realizations of the input-character `N` in any other context, than the one specified, so it never disallows any occurrences of the pair `N:m`. It does disallow all other pairs `N:X` in the context `_ :p`, though. 
 
 Left-arrow rules differ from right-arrow rules, because they are asymmetric with regard to the input- and output-level of pair-strings. The left-arrow example above, doesn't limit the input-character of a pair preceding `p:`, it only limits the output-character, if the input-character is `N`. Such an asymmetry is not present in left-arrow rules, which limit a particular pair into a particular kind of context.
 
 Left/right -arrow rules, give a necessary and sufficient conditions for the realization of an input-character as some output-character. An example of a left/right -arrow rule is
- <nowiki>
+
+<nowiki>
+
 K:' <=> :Vowel :a _ :a ClosedOffSet;
+
 </nowiki>
+
 which states, that the morpho-phoneme `K` is realized as `'` exactly in contexts where a vowel and an output `a` precede and one output `a` and a closed syllable-offset follows (this describes a convention of Finnish orthography stemming from consonant gradation). Any left/right arrow rule is equivalent to the joined effect of the corresponding left- and right-arrow rules. Hence the example is equivalent to the pair of rules
- <nowiki>
+
+<nowiki>
+
 K:' <= :Vowel :a _ :a ClosedOffSet;
+
 </nowiki>
+
 and
- <nowiki>
+
+<nowiki>
+
 K:' => :Vowel :a _ :a ClosedOffSet;
+
 </nowiki>
+
 Actually the alternation `K:'` isn't constrained to a context, where two `a`:s precede. It happens between any two like vowels. To describe this nicely, without using five very similar rules, one needs rule-variables, which will be presented shortly. 
 
 Prohibition rules disallow the realization of an input-character as some output-character in some contexts. Let again `V` denote the set of vowels. An example of a prohibition rule is
- <nowiki>
+
+<nowiki>
+
 I:i /<= :V _ :V ;
+
 </nowiki>
+
 which states, that the input-character `I` may not be realized as `i` between output-vowels.
 
 Like right-arrow rules, prohibition rules are symmetric with respect to the input- and output-level of pair-strings. In fact it is often possible to state a particular constraint both as a prohibition rule concerning some pair and a left-arrow rule concerning an other. If the input-character `I` may only be realized as `i` or `j`, then the rules 
- <nowiki>
+
+<nowiki>
+
 I:i /<= :V _ :V ;
+
 </nowiki>
+
 and
- <nowiki>
+
+<nowiki>
+
 I:j => :V _ :V ;
+
 </nowiki>
+
 state the exactly same constraint. Still, if the number of realizations is greater, it may be much easier to state the constraint using one of the operators than the other.
 
 #### Rules with variables
 
 As an easy short-hand for defining (a possibly large) set of similar two-level rules, rule-variables have been included to hfst-twolc. Consider the following rule, which is needed for gradation of stops in Finnish 
- <nowiki>
+
+<nowiki>
+
 'Gradation of k to ''
-K:' <=> Vowel Vx _ Vx ClosedOffset ; where Vx in Vowel ;</nowiki>
+K:' <=> Vowel Vx _ Vx ClosedOffset ; where Vx in Vowel ;
+
+</nowiki>
+
 It deals with the realization of the morpho-phoneme `K`, when it is the onset of a closed syllable, which is preceded by an open syllable with a two-vowel nucleus. The rule states, that `K` is realized as `'` (a glottal stop), if the nucleus of the preceding syllable ends with the *same* vowel, which figures as the nucleus of the closed syllable.
 
 The rule above couldn't be stated as a single rule, without variables, since there are no other mechanisms for specifying dependences between parts of the contexts of two-level rules. The use of the variable `Vx` is said to match the occurrences of the set `Vowel`.
 
 It is possible to match occurrences of variables from different sets, as well. Consider the following rule, which also deals with gradation of stops in finnish
- <nowiki>
+
+<nowiki>
+
 'Geminate gradation'
 Cx:0 <=> :Cy _ ClosedCoda ; where Cx in ( K P T )
                                   Cy in ( k p t )
-                            matched;</nowiki>
+                            matched;
+
+</nowiki>
+
 The rule states, that the morpho-phonemes `K`, `P`, `T` vanish, when they serve as the onset of a closed syllable and are preceded by a surface `k`, `p` or `t` respectively. Here the occurrences of the variable `Cx` are matched with those of `Cy`. For instance, nothing is said about an input `K` preceded by an output `p`. The rule is only concerned with input-level characters `K` preceded by output-level characters `k`.
 
 Occurences of variables aren't matched by default. If you want them to be matched, you have to use the keyword `matched`. Other possible keywords are `freely` and mixed. These are most easily explained using examples.
 
 The rule
- <nowiki> a:b => X _ Y; where X in (a b) Y in (a b) freely;
+
+<nowiki>
+
+a:b => X _ Y; where X in (a b) Y in (a b) freely;
+
 </nowiki>
 
 corresponds to the joint effect of the simple two-level rules
- <nowiki>a:b => a _ a ;
+
+<nowiki>
+
+a:b => a _ a ;
 a:b => a _ b ;
 a:b => b _ a ;
 a:b => b _ b ;
+
 </nowiki> 
 
 The rule
- <nowiki> a:b => X _ Y; where X in (a b) Y in (a b) mixed;
+
+<nowiki>
+a:b => X _ Y; where X in (a b) Y in (a b) mixed;
+
 </nowiki>
 
 corresponds to the joint effect of the simple two-level rules
- <nowiki>a:b => a _ b ;
+
+<nowiki>
+
+a:b => a _ b ;
 a:b => b _ a ;
+
 </nowiki> 
 
 #### Rules with negative contexts
@@ -376,18 +455,26 @@ a:b => b _ a ;
 Sometimes it is easier to formulate rule contexts as the difference of two contexts. In such cases it's possible to use negative contexts.
 
 In a description of the phonology of the Kyrgyz language, the preceding surface vowel determines the realization of the archiphoneme `{A}`, but the realization also depends on whether an archiphoneme `{U}` and an optional morpheme boundary follow. The two level rule which governs the realization of archiphoneme `{A}`, when there is no following archiphoneme `{U}`, looks like this
- <nowiki> 'Vowel harmony for archiphoneme {A}'
+
+<nowiki>
+
+'Vowel harmony for archiphoneme {A}'
 {A}:Vy  <=> [ :LastVowel :Cns* [ :Cns - &#1081;: ] ] \[ :0 | %>: ] _ [ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ] ;
                                               [ %{A%}:LastVowel ] _ [ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ] ;
 
         where LastVowel in (  &#1080;  &#1199;  &#1077;  &#1101;  ө  &#1103;  &#1072; )
               Vy in        (  &#1077;  ө  &#1077;  &#1077;  ө  &#1072;  &#1072; )
         matched ;
+
 </nowiki>
+
 The right context `[ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ]` states the restriction, that the rule applies only when `{A}` is not followed by (an optional) `>:` and `{U}:`. The right context is quite tricky, because we have to take into account the possibility that `{A}` is followed by two morpheme boundaries (which could happen in some marginal cases) and that `{A}:` may be the last pair in a word. This context is so tricky, that it can easily be formulated incorrectly. In cases where the prohibited right context is more complicated, it will be very difficult to find the correct way to prevent it. Hence HfstTwolC allows for using negative contexts to restrict the application of twol-level rules. 
 
 Using negative contexts, the rule `'Vowel harmony for archiphoneme {A}'` can be formulated by referring directly to the prohibited right context `[ ( %>: ) %{U%}: ]`
- <nowiki>'Vowel harmony for archiphoneme {A}'
+
+<nowiki>
+
+'Vowel harmony for archiphoneme {A}'
 {A}:Vy  <=> [ :LastVowel :Cns* [ :Cns - &#1081;: ] ] \[ :0 | %>: ] _ ;
             [ %{A%}:LastVowel ] _  ;
 
@@ -397,19 +484,22 @@ Using negative contexts, the rule `'Vowel harmony for archiphoneme {A}'` can be 
         where LastVowel in (  &#1080;  &#1199;  &#1077;  &#1101;  ө  &#1103;  &#1072; )
               Vy in        (  &#1077;  ө  &#1077;  &#1077;  ө  &#1072;  &#1072; )
         matched ;
+
 </nowiki>
 
 Often negative rule contexts and conflict reolution will produce the same result, but conflict resolution requires that the conflicting rules can be formulated in such a way that they form a chain of subcases. If this is not the case, an unresolvable conflict arises and conflict resolution cannot apply. In such cases negative contexts can be used to restrict one or more of the rules so that their context becomes disjoint from the context of the conflicting rule, which means that no rule conflict arises.
 
 *The list of negative contexts should follow the list of positive contexts. The list of negative contexts has to start with the keyword `except`.*
 
- <nowiki>
+<nowiki>
+
 'Example of rule syntax. x:y in LEFT _ RIGHT except when the context is L1 _ R1 or L2 _ R2'
 x:y <=> LEFT _ RIGHT ;
         
     except
         L1   _ R1    ;
         L2   _ R2    ;
+
 </nowiki> 
 
 #### Regular expression center rules
@@ -417,7 +507,10 @@ x:y <=> LEFT _ RIGHT ;
 Some languages incorporate alternations, which are difficult to describe using regular twolc rules, which only concern a single symbol pair. It can e.g. be cumbersome to describe a choice of affix which is conditioned on phonological context, when the the affixes consist of multiple symbols. Such penomena are more conveniently described using rules with regular expression centers.
 
 The following grammar describes the choice of the prefix signifying 1st person present form of a verb in Ojibwe. 
- <nowiki>Alphabet
+
+<nowiki>
+
+Alphabet
 
 a b c d e f g h i j k l m
 n o p q r t u v w x y z zh ;
@@ -466,18 +559,28 @@ Rules
 
 '1st person person present prefix before a vowel is ind.'
 <[ IND ]> <==> _ Vowel ;
+
 </nowiki>
+
 The grammar will generate the following 1st person present forms out of the verb baseforms `nibaa` (to sleep), `anokii` (to work), `dagoshin` (to arrive) and `bakade` (to be hungry).
- <nowiki>
+
+<nowiki>
+
 <PRES> <PRES> <PRES> n i b a a       --> n i 0 n i b a a
 <PRES> <PRES> <PRES> a n o k i i     --> i n d a n o k i i
 <PRES> <PRES> <PRES> d a g o s h i n --> i n 0 d a g o s h i n
 <PRES> <PRES> <PRES> b a k a d e     --> i m 0 b a k a d e
+
 </nowiki>
 
 The syntax for regular expression center rules is similar to the syntax of ordinary rules, but the center needs to be enclosed in brackets `<[ ... ]>` and the rule operators look slightly different
- <nowiki>==>, <==, <==>, /<==
+
+<nowiki>
+
+==>, <==, <==>, /<==
+
 </nowiki>
+
 Their semantics is the same as for ordinary twolc rules.
 
 Regular expression center rules can be used to describe non-concatenative phenomena such as derivation of words from consonant stems in Arabic by adding vowels between the consonants. The following grammar derives two noun and two verb forms from roots consisting of three consonants. The grammar implements the example in Table 1. in Attia et al. 2011:
@@ -488,7 +591,10 @@ Regular expression center rules can be used to describe non-concatenative phenom
 | *Stem*     | darasa     | darrasa        | daaris       | mudarris     |
 | *ENG*      | 'study'    | 'teach'        | 'student'    | 'teacher'    |
 
- <nowiki>Alphabet
+
+<nowiki>
+
+Alphabet
 
 !! Special symbols, which mark different derivations 
 !! using root and pattern interdigitation.
@@ -561,23 +667,29 @@ Rules
 !! preceding consonant.
 
 %<C%>:CNS => CNS _ ; where CNS in cns ;
+
 </nowiki>
 
 The grammar will generate the following forms from their underlying representations
- <nowiki>         d <V> <V> r <C> <V> s <V> <NOUN1>  -->       d a a r 0 i s 0 0
+
+<nowiki>
+
+         d <V> <V> r <C> <V> s <V> <NOUN1>  -->       d a a r 0 i s 0 0
 m u <MU> d <V> <V> r <C> <V> s <V> <NOUN2>  --> m u 0 d a 0 r r i s 0 0
          d <V> <V> r <C> <V> s <V> <VERB1>  -->       d a a r 0 a s a 0
          d <V> <V> r <C> <V> s <V> <VERB2>  -->       d a 0 r r i s 0 0
-</nowiki>
-%ICON{'warning'}% *Regular expression center rules do not participate in conflict resolution. Rule conflicts resulting from regular expression center rules are  not detected by hfst-twolc.*
 
-%ICON{'warning'}% *If you use regular expressions with stars, plusses or pairs `0:x` in the center, the rules become very difficult to understand, so it's probably best to use relatively simple center languages.*
+</nowiki>
+
+Warning: *Regular expression center rules do not participate in conflict resolution. Rule conflicts resulting from regular expression center rules are  not detected by hfst-twolc.*
+
+Warning: *If you use regular expressions with stars, plusses or pairs `0:x` in the center, the rules become very difficult to understand, so it's probably best to use relatively simple center languages.*
  
 #### Weighted rules (NOT FULLY IMPLEMENTED YET)
 
 It may become possible to add weights to rules, which determine the relative importance of a rule in a conflict-situation. At this time it is only possible to compile weighted rules with zero weights.
   
-## Error-Messages and Warnings
+## Error Messages and Warnings
 
 If the grammar given to hfst-twolc contains statements, which 
   
@@ -586,32 +698,37 @@ If the grammar given to hfst-twolc contains statements, which
    * result in rule-transducer, whose intersection might be empty or
    * over-shadow other statements.
 
-error messages or warnings will be issued. Statements, which make it impossible to complete the compilation of the grammar lead to error-messages and disruption of the compilation-process. Statements, that over-shadow other statements, or may lead to rule-sets whose intersection is empty lead to warning-messages.
+Error messages or warnings will be issued. Statements, which make it impossible to complete the compilation of the grammar lead to error-messages and disruption of the compilation-process. Statements, that over-shadow other statements, or may lead to rule-sets whose intersection is empty lead to warning-messages.
  
-### Error-Messages
+### Error Messages
 
 Errors in hfst-twolc are divided into two cathegories. Syntax-errors and logical errors. 
 
 #### Syntax Errors
 
 A syntax-error is given, when the input-file violaes the syntax-specifications in this manual. When this happens, hfst-twolc gives an error-message and the compilation-process seizes, without writing to the output-file. An example of an syntax-related error-message is
- <nowiki>
+
+<nowiki>
+
 ERROR ON LINE 79:
 syntax error, unexpected CENTER_MARKER, expecting DIFFERENCE or INTERSECTION or UNION or RIGHT_SQUARE_BRACKET
-Aborted.</nowiki>
+Aborted.
+
+</nowiki>
 
 An error-message consists of 
 
    * the number of the line, where the error occurred, 
-   * a statemetn of which token caused the compilation to halt and what kind of token was expected,
+   * a statement of which token caused the compilation to halt and what kind of token was expected,
    * the line, which contaied the error and
    * a marker, which points out the place, where the error occurred.
 
-Note, that it is not always possible to say exactly where the actual error was. Sometimes even the line on which the error occurs can't be signled out.
+Note, that it is not always possible to say exactly where the actual error was. Sometimes even the line on which the error occurs can't be singled out.
 
 The correspondences between tokens and token-names should be pretty clear, but here's a list
 
-| Token-name | Token |
+| *Token-name* | *Token* |
+| ------------ | ------- |
 | `ALPHABET_DECLARATION` | `Alphabet` |
 | `DIACRITICS_DECLARATION` | `Diacritics` |
 | `VARIABLE_DECLARATION` | `Rule-Variables` |
@@ -664,18 +781,28 @@ hfst-twolc currently only gives two kinds of logical error.
 Symbols, which are used in rules, but not declared in the alphabet, give a logical error.
 
 Let a grammar contain the following rule
- <nowiki>
+
+<nowiki>
+
 'Geminate gradation'
 Cx:0 <=> :Cy _ ClosedCoda ; where Cx in ( K P T )
                                   Cy in ( k p )
-                            matched;</nowiki>
+                            matched;
+
+</nowiki>
+
 Here the sets `( K P T )` and `( k p )` are of unequal length, so it is impossible to match the variables `Cx` and `Cy`. An error-meesge is issued
- <nowiki>
+
+
+<nowiki>
+
 ERROR ON LINE 87:
 Cx and Cy can't be matched since they correspond to lists of un-equal lengths!
                             matched;
                                     ^ HERE
-Aborted.</nowiki>
+Aborted.
+
+</nowiki>
 
  
 ## Resolution of Conflicts between the Rules
@@ -691,36 +818,49 @@ The examples given below of right-arrow and left-arrow conflicts are very simila
 ### Right-Arrow Conflicts
 
 Right-arrow conflicts occur between right-arrow rules (or left-right-arrow rules) with identical centers. Consider the rules 
- <nowiki>
+
+<nowiki>
+
 'Rule 1'
 a:b => c _ ;
 
 'Rule 2'
 a:b => d _ ;
+
 </nowiki>
 
 Since `Rule 1` requires, that all pairs `a:b` have to be preceeded by `c` and `Rule 2`, that they have to be preceeded by `d`, their intersection disallows all occurrences of `a:b`. This may be considered to be an accident.
 
 When `hfst-twolc` encounters rules, that are in right-arrow-conflict, it reports and resolves the conflict
-<verbose>
+
+<nowiki>
+
 There is a => conflict between the rules Rule1 and Rule2
         with respect to the center a:b.
         Resolving the conflict by joining contexts.
-</verbose>
+
+</nowiki>
+
 by collapsing the rules into a single rule
-<verbose>
+
+<nowiki>
+
 a:b => c _ ; d _ ;
-</verbose>
+
+</nowiki>
 
 ### Left-Arrow Conflicts
 
 Left-arrow conflicts occur between left-arrow rules, that deal with the same center-input-character, but different center-output-characters and non-disjoint contexts. Let `X` denote the set `c d`. Consider the rules 
- <nowiki>
+
+<nowiki>
+
 'Rule 3'
 a:b <= c _ ;
 
 'Rule 4'
 a <= X _ ;
+
 </nowiki>
 
 `Rule 3` requires, that an input `a` be realised as a `b` following `c`. The problem is that `Rule 4` requires, that it be realised as `a` following any pair in `X:X`, among others `c`. Hence the total effect of the rules is to disallow the occurrence of a pair with input-character `a` before the pair `c`.
@@ -728,8 +868,11 @@ a <= X _ ;
 In the example, `Rule 3` may be regarded as a special case of `Rule 4`, since the context `c _` is a sub-context of  the more general `X _`. This might not be the case though. The contexts might be such, that neither is a sub-context of the other. This makes left-arrow-conflicts more complicated than right-arrow-conflicts.
 
 The approach taken in hfst-twolc is to warn about all left-arrow conflicts, but only fix those left-arrow conflicts, where one of the rules is a special case of the other. The conflict is fixed by modifying the more general rule so, that it only applies in contexts, where the more specific rule doesn't apply. In the example above, the resolution-process doesn't effect `Rule 3`, but changes `Rule 4`, so that it becomes equivalent with the rule
- <nowiki> 
+
+<nowiki> 
+
 a <= d _ ;
+
 </nowiki>
   
 ### Left/Right -Arrow Conflicts
@@ -739,30 +882,48 @@ Besides left- and right-arrow conflicts, there are other kinds of unfortunate in
 #### Rules with Identical Centers
 
 Consider the rules
- <nowiki>
+
+<nowiki>
+
 a:b => c _ ;
+
 </nowiki>
+
 and
- <nowiki>
+
+<nowiki>
+
 a:b <= d _ ;
+
 </nowiki>
+
 The first rule requires, that the `a:b` pair is immediately preceded by the pair `c`. The second rule requires, that `a` be realised as `b` always when it is preceded by `d`. Together the rules prohibit the occurrence of an input-character `a` before the input-character `d`.
 
 #### Rules with Different Centers.
 
 Consider the rules
- <nowiki>
+
+<nowiki>
+
 a:b => c _ ;
+
 </nowiki>
+
 and
- <nowiki>
+
+<nowiki>
+
 a <= c _ ;
+
 </nowiki>
+
 These rules together prohibit the occurrence of the pair `a:b` anywhere, since `a` has to be realized as `a` after `c`, but this is the only position, where `a` could be realised as `b`.
 
 ## List of Reserved Words
 
- <nowiki>
+
+<nowiki>
+
 Alphabet  Definitions  Rules  Sets 
 !         ;            ?      :        
 _         |            =>     <=        
@@ -772,24 +933,23 @@ $         $.           ~      <
 >         -            '      \
 =         0           ^       #
 %
+
 </nowiki>
+
 The words and constructs may be used in rules by quoting with `%`. E.g. `%?` means question-mark, not any character-pair defined in the alphabet and `%Sets` is an ordinary name `Sets` not a declaration, that definitions of sets will follow. In the previous example `%Sets` could be used as a character in the alphabet, the name of a regular expression in the definition section of the grammar or the name of a set.
 
-%ICON{'warning'}% HfstTwolC reserves symbol-names beginning with two underscores for internal use.
+Warning: *HfstTwolC reserves symbol-names beginning with two underscores for internal use.*
 
 ## Known bugs
 
-   * Warnings for unequal value lists in variable-rules with keyword matched and mixed aren't working correctly. This may result in the compiler getting stuck in an endless loop. This is going to get fixed.
-   * The word-boundary symbol `#` needs to be declared separately in the alphabet (or as a diacritic). This is going to get fixed.
+  * Warnings for unequal value lists in variable-rules with keyword matched and mixed aren't working correctly. This may result in the compiler getting stuck in an endless loop. This is going to get fixed.
+  * The word-boundary symbol `#` needs to be declared separately in the alphabet (or as a diacritic). This is going to get fixed.
 
 ## References
 
-   * L. Karttunen, K. Koskenniemi, R. Kaplan, *A Compiler for Two-level phonological rules*, CSLI, 1987, http://www2.parc.com/istl/members/karttune/publications/archive/twolcomp.pdf
-
-   * L. Karttunen, *Two-Level Rule Compiler*, Technical Report ISTL-92-2, 1992, Xerox Palo Alto Research Center,
+  * L. Karttunen, K. Koskenniemi, R. Kaplan, *A Compiler for Two-level phonological rules*, CSLI, 1987, http://www2.parc.com/istl/members/karttune/publications/archive/twolcomp.pdf
+  * L. Karttunen, *Two-Level Rule Compiler*, Technical Report ISTL-92-2, 1992, Xerox Palo Alto Research Center,
    http://www.xrce.xerox.com/competencies/content-analysis/fssoft/docs/twolc-92/twolc92.html
-
-   * A. Yli-Jyrä, K. Koskenniemi, *Compiling Generalized Two-Level Rules and Grammars*, Advances in Natural Language Processing, Springer Berlin/Heidelberg, pages 174-185, 2006
-
-   * M. Attia, P. Pecina, A. Toral, L. Tounsi and J. Van Genabith, *A Lexical Database for Modern Standard Arabic Interoperable with a Finite State Morphological Transducer*, Proceedings of the Second Workshop on Systems and Frameworks for Computational Morphology, Springer, 2011.
+  * A. Yli-Jyrä, K. Koskenniemi, *Compiling Generalized Two-Level Rules and Grammars*, Advances in Natural Language Processing, Springer Berlin/Heidelberg, pages 174-185, 2006
+  * M. Attia, P. Pecina, A. Toral, L. Tounsi and J. Van Genabith, *A Lexical Database for Modern Standard Arabic Interoperable with a Finite State Morphological Transducer*, Proceedings of the Second Workshop on Systems and Frameworks for Computational Morphology, Springer, 2011.
 

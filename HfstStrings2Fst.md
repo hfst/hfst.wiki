@@ -60,8 +60,8 @@ The help message:
 
 ## Input
 
-The strings can be given in various formats using options =--pairstrings= and =--has-spaces=.
-Below are four possible ways to create a transducer that maps ='cat'= to ='dog'=.
+The strings can be given in various formats using options `--pairstrings` and `--has-spaces`.
+Below are four possible ways to create a transducer that maps 'cat' to 'dog'.
 
 | *options used* | *input* | *explanation* |
 | -------------- | ------- | ------------- |

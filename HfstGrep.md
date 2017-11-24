@@ -13,7 +13,7 @@ The help message:
     Usage: hfst-grep [OPTIONS...] PATTERN [FILE...]
     Search for PATTERN in each FILE or standard input.
     Pattern is, by default, a Xerox regular expression (XRE).
-    Example: hfst-grep &#39;h e l l o %  w o r l d&#39; menu.h menu.c
+    Example: hfst-grep 'h e l l o %  w o r l d' menu.h menu.c
     
     Common options:
       -h, --help             Print help message
@@ -48,12 +48,12 @@ The help message:
           --label=LABEL         print LABEL as filename for standard input
       -o, --only-matching       show only the part of a line matching PATTERN
           --binary-files=TYPE   assume that binary files are TYPE;
-                                TYPE is `binary&#39;, `text&#39;, or `without-match&#39;
+                                TYPE is `binary', `text', or `without-match'
       -a, --text                equivalent to --binary-files=text
       -d, --directories=ACTION  how to handle directories;
-                                ACTION is `read&#39;, `recurse&#39;, or `skip&#39;
+                                ACTION is `read', `recurse', or `skip'
       -D, --devices=ACTION      how to handle devices, FIFOs and sockets;
-                                ACTION is `read&#39; or `skip&#39;
+                                ACTION is `read' or `skip'
       -R, -r, --recursive       equivalent to --directories=recurse
           --include=FILE_PATTERN  search only files that match FILE_PATTERN
           --exclude=FILE_PATTERN  skip files and directories matching FILE_PATTERN
@@ -71,7 +71,7 @@ The help message:
       -C, --context=NUM         print NUM lines of output context
           --color[=WHEN],
           --colour[=WHEN]       use markers to highlight the matching strings;
-                                WHEN is `always&#39;, `never&#39;, or `auto&#39;
+                                WHEN is `always', `never', or `auto'
       -U, --binary              do not strip CR characters at EOL (MSDOS)
       -u, --unix-byte-offsets   report offsets as if CRs were not there (MSDOS)
     

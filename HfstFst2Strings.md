@@ -67,14 +67,14 @@ The help message:
 
 | *option* | *explanation* | *note* |
 | -------- | ------------- | ------ |
-| -n, --max-strings=NSTR | Print at most =NSTR= shortest strings. | Defaults to infinity. Overriden by =NBEST=. |
-| -N, --nbest=NBEST | Print at most =NBEST= best strings. For weighted transducers, the best strings are defined as the strings with the lowest weight. For unweighted transducers, the best strings are the shortest ones. | Defaults to infinity. Overrides =NSTR= and =NCYC=. This option is intended for weighted transducers, it is not guaranteed that it will work correctly for all unweighted transducers. |
-| -r, --random=NRAND | Print at most =NRAND= random strings. | This option tries to get an even distribution from all strings, i.e. the result should have both short and long strings containing different symbols. | 
-| -c, --cycles=NCYC | Follow cycles at most =NCYC= times. | Defaults to infinity. Overriden by =NBEST=. Intended to limit the number of strings in the result for cyclic transducers. For acyclic transducers, the option is ignored. |  
+| -n, --max-strings=NSTR | Print at most `NSTR` shortest strings. | Defaults to infinity. Overriden by `NBEST`. |
+| -N, --nbest=NBEST | Print at most `NBEST` best strings. For weighted transducers, the best strings are defined as the strings with the lowest weight. For unweighted transducers, the best strings are the shortest ones. | Defaults to infinity. Overrides `NSTR` and `NCYC`. This option is intended for weighted transducers, it is not guaranteed that it will work correctly for all unweighted transducers. |
+| -r, --random=NRAND | Print at most `NRAND` random strings. | This option tries to get an even distribution from all strings, i.e. the result should have both short and long strings containing different symbols. | 
+| -c, --cycles=NCYC | Follow cycles at most `NCYC` times. | Defaults to infinity. Overriden by `NBEST`. Intended to limit the number of strings in the result for cyclic transducers. For acyclic transducers, the option is ignored. |  
 | -w, --print-weights | Display the weight for each string. |
-| -S, --print-separator | Print separator =--= after each transducer is processed. | See a use example [[#HfstFst2StringsOptionPrintSeparator][below]]. |
-| -e, --epsilon-format=EPS | Print epsilon as =EPS=. | The default is the empty string. |
-| -X, --xfst=VARIABLE | Toggle xfst compatibility option =VARIABLE=. | Variables supported are ={ obey-flags, print-flags, print-pairs, print-space, quote-special }=. See [[#HfstFst2StringsXfst][compatibility options]]. |
+| -S, --print-separator | Print separator `--` after each transducer is processed. | See a use example [[below|#HfstFst2StringsOptionPrintSeparator]]. |
+| -e, --epsilon-format=EPS | Print epsilon as `EPS`. | The default is the empty string. |
+| -X, --xfst=VARIABLE | Toggle xfst compatibility option `VARIABLE`. | Variables supported are `{ obey-flags, print-flags, print-pairs, print-space, quote-special }`. See [[compatibility options|HfstFst2StringsXfst]]. |
 
 #HfstFst2StringsOptionPrintSeparator
 

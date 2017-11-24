@@ -10,10 +10,6 @@ HFST guessify is part of the HFST package.
 
 No external dependencies
 
-## Installation
-
-The binary is installed as part of the HFST package, i.e. from the source distribution command =make install= is sufficient.
-
 ## Usage
 
 <nowiki>
@@ -42,7 +38,7 @@ The binary is installed as part of the HFST package, i.e. from the source distri
     where POS is the part-of-speech tag, [GUESS_CATEGORY=CLASS]
     is an inflectional category marker and X, Y and Z are inflectional
     markers. The form of the inflectional category marker is fixed.
-    CLASS can be any string, which doesn&#39;t contain ']'.
+    CLASS can be any string, which doesn't contain ']'.
     
     Using the option -d will reduce the size of the guesser file by
     approximately half, but may substantially increase the load time of
@@ -56,11 +52,11 @@ The binary is installed as part of the HFST package, i.e. from the source distri
     
 </nowiki>
 
-The class marker =X= in =[GUESS_CATEGROY=X]= can be any sequence of utf-8 characters.
+The class marker `X` in `[GUESS_CATEGROY=X]` can be any sequence of utf-8 characters.
 
-Option =p= specifies a penalty for skipping symbols during guessing.
+Option `p` specifies a penalty for skipping symbols during guessing.
 
-Option =G= prevents the compilation of a model form generator. The resulting guesser is smaller and it takes less time to compile it, but a generator has to be compiled, when generating word forms. Use =G= if you don&#39;t need to generate model forms.
+Option `G` prevents the compilation of a model form generator. The resulting guesser is smaller and it takes less time to compile it, but a generator has to be compiled, when generating word forms. Use `G` if you don't need to generate model forms.
 
 ## Examples
 
@@ -82,7 +78,7 @@ First of all the morphological analyzer has to be transformed into tropical open
 
 </nowiki>
 
-In order to transform Omorfi into a guesser, the declension class markers, e.g. =[KTN=9]=, need to be transformed into the form =[GUESS_CATEGORY=9]=. We accomplish this by using HfstSubstitute. We first create a substitution file for HfstSubstitute, using HfstSummarize:
+In order to transform Omorfi into a guesser, the declension class markers, e.g. `[KTN=9]`, need to be transformed into the form `[GUESS_CATEGORY=9]`. We accomplish this by using [[hfst-substitute|HfstSubstitute]]. We first create a substitution file for hfst-substitute, using [[hfst-summarize|HfstSummarize]]:
 
  <nowiki>
 
@@ -105,7 +101,7 @@ We then substitute the declension class markers:
 
 </nowiki>
 
-For the word 'kissa', HfstLookUp now gives
+For the word 'kissa', [[hfst-lookup|HfstLookUp]] now gives
 
  <nowiki>
 
@@ -115,7 +111,7 @@ For the word 'kissa', HfstLookUp now gives
 
 Before converting the analyzer into a guesser, we need to filter out compound words, because it is computationally too demanding to compile the entire analyzer into a guesser.
 
-All analyses stemming from the productive compounding mechanism in Omorfi contain =[GUESS=COMPOUND]= tags between the parts of the compound. We filter out all paths, which contain such tags. We first use HfstRegexp2Fst to compile a filter transducer and then compose Omorfi with that transducer:
+All analyses stemming from the productive compounding mechanism in Omorfi contain `[GUESS=COMPOUND]` tags between the parts of the compound. We filter out all paths, which contain such tags. We first use [[hfst-regexp2fst|HfstRegexp2Fst]] to compile a filter transducer and then compose Omorfi with that transducer:
 
  <nowiki>
 

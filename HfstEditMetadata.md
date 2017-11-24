@@ -62,4 +62,4 @@ print something like
 
 ## See also
 
-HfstName
+[[hfst-name|HfstName]]

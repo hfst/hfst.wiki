@@ -17,3 +17,24 @@ After making lexc and twolc compilation hfst-xfst or foma will work as drop-in r
 
 Make-nounLex: HFST version of making nouns
 Make-nounLex.orig.txt: original noun compilation script
+
+    <nowiki>
+
+    #!/bin/sh
+    hfst-lexc -o nounLexcErz.hfst NounErz/nounLexcErz.lexc
+    hfst-compose-intersect -l nounLexcErz.hfst nounRulesErz.hfst -o nounLexcErz.lexc.hfst
+    
+</nowiki>
+
+    <nowiki>
+    #!/bin/sh
+    ~koskenni/bin/lexc <<§§
+    utf8-mode
+    compile-source NounErz/nounLexcErz.lexc
+    read-rules nounRulesErz.fst
+    compose-result
+    save-result nounLexcErz.lexc.fst
+    quit
+    §§
+    
+</nowiki>

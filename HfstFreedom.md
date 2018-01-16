@@ -1,3 +1,5 @@
+TODO: READ THROUGH AND FIX MEDIAWIKI FORMAT
+
 HFST: Freedom 
 The Freedom of HFST means that it can be used for research and teaching in addition to a number of other useful purposes - especially also for commercial purposes - and this requires the following:
 

@@ -38,7 +38,8 @@ When a HFST source tree is considered stable and usable enough to inflict it upo
 
 Firstly ensuring that everything is in place and seemingly workable:
 
-    <nowiki>
+<nowiki>
+    
     $ svn co https://svn.hfst.sourceforge.net/svnroot/hfst/trunk/hfst??? \
     hfst???-releasetest
     [...]
@@ -55,13 +56,14 @@ Firstly ensuring that everything is in place and seemingly workable:
     $ make check
     $ sudo make install
     
-    </nowiki>
+</nowiki>
 
 Assuming everything is in place, update NEWS and ChangeLog with info about the purpose of this release. The NEWS file shall contain human-readable summary of the major changes since last release (if there are no major changes, do not bother yourself with releasing ;-). The ChangeLog is nearly machine-readable file of all changes in all of the files in the source tree. Use scripts like svn2cl to generate the skeleton and sed to change nicknames into realnames and such. Commit these to trunk.
 
 Merge changes to stable tree. This will usually work just nicely since stable releases will not have changes that cause conflicts. If there are changes to API or backwards incompatible changes you should not be making stable release in the first place.
 
-    <nowiki>
+<nowiki>
+    
     $ svn co https://hfst.svn.sourceforge.net/svnroot/hfst/releases/stable-x.y \
     old-stable
     $ cd old-stable
@@ -70,18 +72,19 @@ Merge changes to stable tree. This will usually work just nicely since stable re
     [assuming it didn't, revert and do a step-by-step svn merge -c]
     $ svn commit
     
-    </nowiki>
+</nowiki>
 
 Copy the distribution tarball to sourceforge's file release system and tag the version trees:
 
-    <nowiki>
+<nowiki>
+    
     $ make dist
     $ scp hfst???.tar.gz \
     username,hfst@frs.sourceforge.net:/home/frs/project/h/hf/hfst/hfst/
     $ svn cp https://svn.hfst.sourceforge.net/svnroot/hfst/trunk/hfst??? \
     https://svn.hfst.sourceforge.net/svnroot/hfst/tags/release???
     
-    </nowiki>
+</nowiki>
 
 Release is done. Now you can play games with sourceforge's web-based admin tools to tweak the details.
 
@@ -96,6 +99,7 @@ All command line tools follow same argument processing logic, implemented in get
 The typical command line tool works like this:
 
 <nowiki>
+    
     hfst_set_program_name(char*, char*, char*)
     getopt loop (more or less standard, use inc/)
     verify option sanity (enough input files, files readable, writable)
@@ -111,7 +115,7 @@ The typical command line tool works like this:
     When debug is on, additionally each intermediate result may be saved with debug_save_transducer(HfstTransducer, char*). debug_printf(char*, ...) is also available.
     For other cases, use if (not silent and verbose) fprintf(message_out, ...),
     
-    </nowiki>
+</nowiki>
 
 ## References 
 

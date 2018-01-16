@@ -1,3 +1,5 @@
+TODO: READ THROUGH AND FIX MEDIAWIKI FORMAT
+
 HFST: Joint Copyright Assignment 
 Open Source Project Joint Copyright Assignment by Contributor to Helsingin yliopiston yleisen kielitieteen laitos, hereafter the COMPILERS
 

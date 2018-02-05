@@ -100,7 +100,7 @@ See instructions [here](https://packaging.python.org).
 Python bindings can be released more often than there are new releases of HFST, just update the fourth digit of the release (`version` in file `python/pypi/setup.py` and `__version__` in `python/hfst/__init__.py`).
 When there is again a new release of HFST available, update also the other numbers and set the fourth number to zero.
 
-Also update =README.rst= if needed. (It seems that pypi doesn't allow readme file to be altered between releases, so be careful with typos and such...)
+Also update `README.rst`, if needed. PyPI does not allow README file to be edited without making a new release (see discussion [here](https://github.com/pypa/warehouse/issues/2170)), so be careful with typos and such...
 
 ### Source distribution
 

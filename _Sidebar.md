@@ -26,7 +26,7 @@
 
 ## Links
 
-[HFST python interface](https://github.com/hfst/test-hfstpy/wiki/Home)
+[HFST python interface](https://github.com/hfst/python/wiki/Home)
 
 [HFST ospell](https://github.com/hfst/hfst-ospell/wiki/Home)
 

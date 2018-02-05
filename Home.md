@@ -32,5 +32,4 @@ The Helsinki Finite-State Transducer toolkit is intended for processing natural 
 
   * [HFST-related papers](https://hfst.github.io/papers/index.html): Papers and publications related to HFST
 
-  * [HFST examples](https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstExamples): Examples of morphologies compiled with HFST
 

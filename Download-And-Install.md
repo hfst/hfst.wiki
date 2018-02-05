@@ -9,7 +9,7 @@
 
 For information on newest releases, see [release notes](https://github.com/hfst/hfst/releases) on our Github pages.
 
-Note that hfst-ospell is a separate tool and can be installed as told [here](https://github.com/hfst/hfst-ospell/wiki/Download-And-Install). Python interface can be installed as told on separate [wiki pages](https://github.com/hfst/test-hfstpy/wiki).
+Note that hfst-ospell is a separate tool and can be installed as told [here](https://github.com/hfst/hfst-ospell/wiki/Download-And-Install). Python interface can be installed as told on separate [wiki pages](https://github.com/hfst/python/wiki).
 
 ## Installing HFST to Mac OS X
 
@@ -66,7 +66,7 @@ Packages can be installed with dpkg:
 
 ## Installing HFST from source
 
-The easiest way to get source files of HFST libraries and tools is to download them as tarballs from the [Github download page](https://github.com/hfst/hfst/releases). If you want to get up-to-date version of HFST, you can use our [Github repository](https://github.com/hfst) instead by [cloning](https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository) it. For more information on compilation and installation, see HFST [README](https://github.com/hfst/hfst#helsinki-finite-state-technology-library-and-application-suite).
+The easiest way to get source files of HFST libraries and tools is to download them as tarballs from the [releases page](https://github.com/hfst/hfst/releases). If you want to get up-to-date version of HFST, you can use our [repository](https://github.com/hfst) instead by [cloning](https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository) it. For more information on compilation and installation, see HFST [README](https://github.com/hfst/hfst#helsinki-finite-state-technology-library-and-application-suite).
 
 
 ## Morphologies, hyphenators and spellers

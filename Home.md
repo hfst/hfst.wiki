@@ -1,6 +1,3 @@
-These wiki pages are under construction. For the time being, you can use our wiki pages at
-https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstHome. The pages will be gradually moved under github.
-
 # Helsinki Finite-State Technology
 
 The Helsinki Finite-State Transducer toolkit is intended for processing natural language morphologies. The toolkit is demonstrated by wide-coverage implementations of a number of languages of varying morphological complexity. HFST can be used via [[command line tools|Command-Line-Tools]] or a [python API](https://github.com/hfst/test-hfstpy/wiki/Home) (documented in a separate wiki). We also offer ready-compiled morphological, hyphenation and spelling [transducers and scripts](https://sourceforge.net/projects/hfst/files/resources/) (currently still hosted on Sourceforge). Also see our [web demo](http://www.ling.helsinki.fi/cgi-bin/omor/omordemo.bash).

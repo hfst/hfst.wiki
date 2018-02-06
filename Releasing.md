@@ -321,14 +321,6 @@ On Mac machine, go to `python/pypi` directory and copy HFST C++ source files (ma
     
 </nowiki>
 
-Manually compile foma back-end files:
-
-<nowiki>
-    
-    for file in back-ends/foma/*.c; do clang -fPIC -std=c99 -arch i386 -arch x86_64 -mmacosx-version-min=10.7 -DHAVE_FOMA -c $file ; done
-    
-</nowiki>
-
 Then create the wheel (make sure you have installed fresh versions of `pip`, `setuptools` and `wheel` for the version of python you are using) and upload it
 
 <nowiki>

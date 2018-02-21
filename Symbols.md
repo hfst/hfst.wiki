@@ -51,13 +51,13 @@ The syntax of regular expressions (tools [[hfst-regexp2fst|HfstRegexp2Fst]], [[h
 
  <nowiki>
     
-    '0:foo'   # epsilon to "foo"
-    'foo:0'   # "foo" to epsilon
-    '?:foo'   # any symbol (including "foo") to "foo"
-    'foo:?'   # "foo" to any symbol (including "foo")
-    '?:?'     # any symbol to any symbol
-    '?'       # any symbol to the same symbol
-    '?:? - ?' # any symbol to any other symbol
+    0:foo    # epsilon to "foo"
+    foo:0    # "foo" to epsilon
+    ?:foo    # any symbol (including "foo") to "foo"
+    foo:?    # "foo" to any symbol (including "foo")
+    ?:?      # any symbol to any symbol
+    ?        # any symbol to the same symbol
+    ?:? - ?  # any symbol to any other symbol
     
 </nowiki>
 
@@ -65,9 +65,9 @@ Note that unknowns and identities are expanded with the symbols that the express
 
  <nowiki>
     
-    '?'           # equal to [?]
-    '? foo'       # equal to [[?|foo] foo]
-    '? foo bar:?' # equal to [[?|foo|bar] foo [bar:?|bar:bar|bar:foo]]
+    ?            # same as [?]
+    ? foo        # same as [[?|foo] foo]
+    ? foo bar:?  # same as [[?|foo|bar] foo [bar:?|bar:bar|bar:foo]]
     
 </nowiki>
 
@@ -75,9 +75,9 @@ However, remember that unknowns and identities are not expanded with epsilons an
 
  <nowiki>
     
-    '?'                # equal to [?]
-    '? "@U.FOO.ON@"'   # equal to [? "@U.FOO.ON@"]
-    '?:foo 0:bar'      # equal to [[?:foo|foo:foo|bar:foo] 0:bar]
+    ?               # same as [?]
+    ? "@U.FOO.ON@"  # same as [? "@U.FOO.ON@"]
+    ?:foo 0:bar     # same as [[?:foo|foo:foo|bar:foo] 0:bar]
     
 </nowiki>
 

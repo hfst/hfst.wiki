@@ -6,12 +6,13 @@ matches a symbol of an input string, it is consumed and an output symbol equal t
 of the transition is produced.
 
 There are some special symbols, including the _epsilon_, _unknown_ and _identity_.
-Epsilon on input side consumes no symbol, epsilon on output side produces no symbol.
-The unknown on input side matches any symbol, the unknown on output side produces any symbol.
-If unknown is on both sides of a transition, it matches any symbol and produces any symbol other than the one that was matched on the input side.
-The identity matches any symbol and produces the same symbol. It must always occur on both sides of a transition.
 There is also a class of special symbols, called _flag_ _diacritics_. They are of form
-`@[PNDRCU][.][A-Z]+([.][A-Z]+)?@`
+`@[PNDRCU][.][A-Z]+([.][A-Z]+)?@`.
+
+The epsilon consumes or produces _no_ _symbol_. The unknown and the identity consume or produce _any_ _symbol_, excluding the epsilon and flag diacritics.
+
+An epsilon on input side consumes no symbol, an epsilon on output side produces no symbol.
+An unknown on input side matches any symbol, an unknown on output side produces any symbol. If an unknown is on both sides of a transition, it matches any symbol and produces any symbol _other_ _than_ the one that was matched on the input side. An identity matches any symbol and produces _the_ _same_ symbol. It must always occur on both sides of a transition.
 
 Various tools differ in the way they handle special symbols, both in semantics and outward appearance.
 
@@ -67,6 +68,16 @@ Note that unknowns and identities are expanded with the symbols that the express
     '?'           # equal to [?]
     '? foo'       # equal to [[?|foo] foo]
     '? foo bar:?' # equal to [[?|foo|bar] foo [bar:?|bar:bar|bar:foo]]
+    
+</nowiki>
+
+However, remember that unknowns and identities are not expanded with epsilons and flag diacritics:
+
+ <nowiki>
+    
+    '?'                # equal to [?]
+    '? "@U.FOO.ON@"'   # equal to [? "@U.FOO.ON@"]
+    '?:foo 0:bar'      # equal to [[?:foo|foo:foo|bar:foo] 0:bar]
     
 </nowiki>
 
@@ -155,6 +166,6 @@ In regular expressions:
 
 In lookup, the input is tokenized using longest matching but using only symbols that occur on the input side of the transducer.
 
-Example 1: we are looking up the string _foo_ in transducer `[foo:bar] | [?:B ?:A ?:R]`. The string is first tokenized as one symbol 'foo' because such a multicharacter symbol is used on the input side of the transducer. The lookup itself will then match the expression `[foo:bar]` and produce the output _bar_. (If the input had been tokenized as 'f', 'o', 'o', the result would have been _BAR_. However, multicharacter symbols take a higher precedence - that is why they are used in the first place.) On the other hand, the input _foofoofoo_ will produce the output _BAR_ because it will be tokenized as 'foo','foo','foo' and match the expression `[?:B ?:A ?:R]`. The same goes for the input _barbarbar_ producing the output _BAR_ - note that unknowns and identies *always* match all symbols (with the exception of unknowns, identities, epsilons and flag diacritics) that the transducer becomes aware of, both on input and output side.
+**Example 1:** we are looking up the string _foo_ in transducer `[foo:bar] | [?:B ?:A ?:R]`. The string is first tokenized as one symbol 'foo' because such a multicharacter symbol is used on the input side of the transducer. The lookup itself will then match the expression `[foo:bar]` and produce the output _bar_. (If the input had been tokenized as 'f', 'o', 'o', the result would have been _BAR_. However, multicharacter symbols take a higher precedence - that is why they are used in the first place.) On the other hand, the input _foofoofoo_ will produce the output _BAR_ because it will be tokenized as 'foo','foo','foo' and match the expression `[?:B ?:A ?:R]`. The same goes for the input _barbarbar_ producing the output _BAR_ - note that unknowns and identies *always* match all symbols (with the exception of unknowns, identities, epsilons and flag diacritics) that the transducer becomes aware of, both on input and output side.
 
-Example 2: we are looking up the string _foo_ in transducer `[f:0 o:0 o:foo]`. The string is first tokenized as 'f','o','o' because they are the only symbols that occur on the *input* side of the transducer. The lookup itself will then match the whole expression and produce the output _foo_. (If the input had been tokenized as one symbol 'foo', it would not have matched the expression - the formalism used by Xerox's xfst and hfst-xfst both agree that this is not what is wanted in such cases).
+**Example 2:** we are looking up the string _foo_ in transducer `[f:0 o:0 o:foo]`. The string is first tokenized as 'f','o','o' because they are the only symbols that occur on the *input* side of the transducer. The lookup itself will then match the whole expression and produce the output _foo_. (If the input had been tokenized as one symbol 'foo', it would not have matched the expression - the formalism used by Xerox's xfst and hfst-xfst both agree that this is not what is wanted in such cases).

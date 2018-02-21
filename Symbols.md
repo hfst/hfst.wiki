@@ -51,9 +51,9 @@ The syntax of regular expressions (tools [[hfst-regexp2fst|HfstRegexp2Fst]], [[h
  <nowiki>
     
     '0:foo'   # epsilon to "foo"
-    '0:foo'   # "foo" to epsilon
-    '?:foo'   # any symbol to "foo"
-    '?:foo'   # "foo" to any symbol
+    'foo:0'   # "foo" to epsilon
+    '?:foo'   # any symbol (including "foo") to "foo"
+    'foo:?'   # "foo" to any symbol (including "foo")
     '?:?'     # any symbol to any symbol
     '?'       # any symbol to the same symbol
     '?:? - ?' # any symbol to any other symbol
@@ -140,3 +140,21 @@ In [[hfst-strings2fst|HfstStrings2Fst]], epsilons, unknowns and identities must 
 In [[hfst-sfstpl2fst|HfstSfstPl2Fst]], unknowns and identities cannot be used as they are not part of the SFST formalism. Also, the symbol for epsilon is `<>` and agreement variables must be used instead of flag diacritics.
 
 In [[hfst-substitute|HfstSubstitute]], all special symbols are supported. For epsilon, unknown and identity, the internal representations (`@_EPSILON_SYMBOL_@` etc.) are recognized. The tool just performs a simple symbol substitution without considering any semantics.
+
+## Tokenization
+
+In regular expressions:
+
+<nowiki>
+    
+    f o o  # three consecutive transitions with symbols 'f', 'o' and 'o' 
+    {foo}  # the same as above
+    foo    # one transition with symbol 'foo'
+    
+</nowiki>
+
+In lookup, the input is tokenized using longest matching but using only symbols that occur on the input side of the transducer.
+
+Example 1: we are looking up the string _foo_ in transducer `[foo:bar] | [?:B ?:A ?:R]`. The string is first tokenized as one symbol 'foo' because such a multicharacter symbol is used on the input side of the transducer. The lookup itself will then match the expression `[foo:bar]` and produce the output _bar_. (If the input had been tokenized as 'f', 'o', 'o', the result would have been _BAR_. However, multicharacter symbols take a higher precedence - that is why they are used in the first place.) On the other hand, the input _foofoofoo_ will produce the output _BAR_ because it will be tokenized as 'foo','foo','foo' and match the expression `[?:B ?:A ?:R]`. The same goes for the input _barbarbar_ producing the output _BAR_ - note that unknowns and identies *always* match all symbols (with the exception of unknowns, identities, epsilons and flag diacritics) that the transducer becomes aware of, both on input and output side.
+
+Example 2: we are looking up the string _foo_ in transducer `[f:0 o:0 o:foo]`. The string is first tokenized as 'f','o','o' because they are the only symbols that occur on the *input* side of the transducer. The lookup itself will then match the whole expression and produce the output _foo_. (If the input had been tokenized as one symbol 'foo', it would not have matched the expression - the formalism used by Xerox's xfst and hfst-xfst both agree that this is not what is wanted in such cases).

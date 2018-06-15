@@ -187,14 +187,33 @@ Check that it works
 #### Prerequisites
 
   * [docker](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04) 
-  * [manylinux docker images](https://github.com/pypa/manylinux)
-  * [auditwheel](https://pypi.org/project/auditwheel/) (included in manylinux docker images)
+  * [docker image for manylinux1_x86_64](https://github.com/pypa/manylinux)
+  * [auditwheel](https://pypi.org/project/auditwheel/) (included in manylinux1_x86_64)
 
 After installing docker, change the default directory `/var/lib/docker` to a directory that contains more space (for the time being, it is `/tmp/docker`) for installing manylinux images. See instructions [here](https://linuxconfig.org/how-to-move-docker-s-default-var-lib-docker-to-another-directory-on-ubuntu-debian-linux). It seems that readline is the only dependency that needs to be disabled from the wheel so that it conforms to [PEP513](https://www.python.org/dev/peps/pep-0513/). Auditwheel renames the whl packages and checks that PEP513 is obeyed.
 
 #### Generating the distribution
 
-...
+Go to `python/pypi` directory and copy HFST C++ source files (make sure that you have a fresh version of flex/yacc-generated cc files) with `./copy-files.sh`. As the docker image does not have swig, go to parent directory `python` and generate and copy the wrappers with
+
+<nowiki>
+    
+    (touch libhfst.i)
+    python3 setup.py build_ext --inplace
+    cp libhfst_wrap.cpp pypi/
+    cp libhfst.py pypi/
+    
+</nowiki>
+
+Start docker image in another terminal with `sudo docker run -it quay.io/pypa/manylinux1_x86_64`. Make a directory `pypi` in the container. Check the id of the container in the original terminal with `sudo docker ps`. Then copy the files to the container by running in directory `python/pypi` the command `sudo docker cp . CONTAINER_ID:/pypi/`. Then in the directory `pypi` of docker container, run
+
+<nowiki>
+    
+    /opt/python/cp36-cp36m/bin/python setup.py bdist_wheel
+    
+</nowiki>
+
+TODO: fix readline and getline in XfstCompiler.cpp...
 
 ### Windows
 

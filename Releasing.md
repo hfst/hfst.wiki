@@ -209,11 +209,13 @@ Start docker image in another terminal with `sudo docker run -it quay.io/pypa/ma
 
 <nowiki>
     
-    /opt/python/cp36-cp36m/bin/python setup.py bdist_wheel
+    /opt/python/cp35-cp35m/bin/python setup.py bdist_wheel --no-readline-or-getline
     
 </nowiki>
 
 TODO: fix readline and getline in XfstCompiler.cpp...
+
+Then `auditwheel repair *-linux_x86_64.whl` and `auditwheel show *-manylinux1_x86_64.whl` to make sure PEP513 is followed.
 
 ### Windows
 

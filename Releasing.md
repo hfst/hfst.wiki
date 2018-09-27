@@ -4,13 +4,13 @@
 At [Github releases](https://github.com/hfst/hfst/releases), offer
 
   * source package: `hfst-x.y.z.tar.gz`
-  * minimal lgpl-licensed source package: `libhfst-x.y.z.tar.gz`
+  * minimal lgpl-licensed source package: `libhfst-x.y.z.tar.gz` (?)
 
 At [Python Packaging index](https://pypi.python.org/pypi/hfst/), offer
 
  * source package
- * 32-bit bindings for python versions 2.7, 3.5 and 3.6 for Windows
- * 32/64-bit bindings (universal binaries) for python versions 2.7, 3.4, 3.5 and 3.6 for Mac OS X
+ * 32-bit bindings for python versions 2.7(?), 3.5 and 3.6 for Windows
+ * 32/64-bit bindings (universal binaries) for python versions 2.7(?), 3.4, 3.5 and 3.6 for Mac OS X
 
 At [Github download directory](https://hfst.github.io/downloads/index.html), offer
 

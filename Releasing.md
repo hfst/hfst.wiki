@@ -35,7 +35,11 @@ Firstly ensuring that everything is in place and seemingly workable, execute on 
 
 <nowiki>
     
-    make && make check
+    # make clean
+    # autoreconf -i
+    # ./configure --enable-all-tools --with-readline --enable-fsmbook-tests
+    make
+    make check
     make dist
     
 </nowiki>

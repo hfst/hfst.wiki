@@ -40,6 +40,8 @@ Firstly ensuring that everything is in place and seemingly workable, execute on 
     # ./configure --enable-all-tools --with-readline --enable-fsmbook-tests
     make
     make check
+    # make dist will fail unless file NEWS has changed, so first add
+    # "Noteworthy changes in X.Y.Z: todo" or something like that to NEWS
     make dist
     
 </nowiki>

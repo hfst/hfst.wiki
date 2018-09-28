@@ -9,7 +9,7 @@
     * [[Mac OSX release|Releasing#Mac-OSX-release]]
     * [[Python bindings|Releasing#Python-bindings]]
     * [[Check changes in the ABI|Releasing#Check-changes-in-the-ABI]]
-    * [[LGPL release with libhfst, python and openfst back-end|Releasing#LGPL-release-with-libhfst,-python-and-openfst- back-end]]
+    * [[LGPL release with libhfst, python and openfst back-end|Releasing#LGPL-release-with-libhfst-python-and-openfst- back-end]]
     * [[Morphologies|Releasing#Morphologies]]
 
 ---

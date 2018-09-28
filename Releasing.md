@@ -32,8 +32,16 @@ At [Github releases](https://github.com/hfst/hfst/releases), offer
 At [Python Packaging index](https://pypi.python.org/pypi/hfst/), offer
 
  * source package
- * 32-bit bindings for python versions 2.7(?), 3.5 and 3.6 for Windows
- * 32/64-bit bindings (universal binaries) for python versions 2.7(?), 3.4, 3.5 and 3.6 for Mac OS X
+ * 64 bit manylinux bindings for python versions 3.5 and 3.6 for Linux
+ * 32 bit bindings for python versions 2.7(?), 3.5 and 3.6 for Windows
+ * 32/64 bit bindings (universal binaries) for python versions 2.7(?), 3.4, 3.5 and 3.6 for Mac OS X
+
+Note:
+
+  * TODO: Decide which python versions to support. Maybe just 3.5 and 3.6?
+  * TODO: Do we need 32 bit manylinux bindings?
+  * 64 bit python isn't recommended for Windows, so we offer just 32 bit bindings.
+  * Universal binaries are easy to generate, so we offer both 32 and 64 bit bindings for OS X.
 
 At [Github download directory](https://hfst.github.io/downloads/index.html), offer
 

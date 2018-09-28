@@ -1,6 +1,19 @@
 
 # Making a new release of HFST
 
+  * [[Making a new release of HFST|Releasing#Making-a-new-release-of-HFST]]
+    * [[HFST Git repository|Releasing#HFST-Git-repository]]
+    * [[Git release and source tarball|Releasing#Git-release-and-source-tarball]]
+    * [[Debian packages|Releasing#Debian-packages]]
+    * [[Windows release|Releasing#Windows-release]]
+    * [[Mac OSX release|Releasing#Mac-OSX-release]]
+    * [[Python bindings|Releasing#Python-bindings]]
+    * [[Check changes in the ABI|Releasing#Check-changes-in-the-ABI]]
+    * [[LGPL release with libhfst, python and openfst back-end|Releasing#LGPL-release-with-libhfst,-python-and-openfst- back-end]]
+    * [[Morphologies|Releasing#Morphologies]]
+
+---
+
 At [Github releases](https://github.com/hfst/hfst/releases), offer
 
   * source package: `hfst-x.y.z.tar.gz`
@@ -409,7 +422,6 @@ Dump the symbols from earlier and newer revision for comparison:
 </nowiki>
 
 Repeat for earlier revision (=/usr/local/lib/libhfst.so.MM.0.0), diff, find relevant removals and replacements.
-
 
 ## LGPL release with libhfst, python and openfst back-end
 

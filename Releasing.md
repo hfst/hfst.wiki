@@ -8,6 +8,17 @@
     * [[Windows release|Releasing#windows-release]]
     * [[Mac OSX release|Releasing#mac-osx-release]]
     * [[Python bindings|Releasing#python-bindings]]
+      * [[Source distribution|Releasing#source-distribution]]
+      * [[Linux|Releasing#linux]]
+        * [[Prerequisites for Linux|Releasing#prerequisites-for-linux]]
+        * [[Generating the distribution for Linux|Releasing#generating-the-distribution-for-linux]]
+      * [[Windows|Releasing#windows]]
+        * [[Prerequisites for Windows|Releasing#prerequisites-for-windows]]
+        * [[Generating the distribution for Windows|Releasing#generating-the-distribution-for-windows]]
+        * [[Bugfixes|Releasing#bugfixes]]
+      * [[Mac OSX|Releasing#mac-osx]]
+      * [[Update documentation|Releasing#update-documentation]]
+      * [[Python API documentation|Releasing#python-api-documentation]]
     * [[Check changes in the ABI|Releasing#check-changes-in-the-abi]]
     * [[LGPL release with libhfst, python and openfst back-end|Releasing#lgpl-release-with-libhfst-python-and-openfst-back-end]]
     * [[Morphologies|Releasing#morphologies]]
@@ -203,7 +214,7 @@ Check that it works
 
 ### Linux
 
-#### Prerequisites
+#### Prerequisites for Linux
 
   * [docker](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04) 
   * [docker image for manylinux1_x86_64](https://github.com/pypa/manylinux)
@@ -211,7 +222,7 @@ Check that it works
 
 After installing docker, change the default directory `/var/lib/docker` to a directory that contains more space (for the time being, it is `/tmp/docker`) for installing manylinux images. See instructions [here](https://linuxconfig.org/how-to-move-docker-s-default-var-lib-docker-to-another-directory-on-ubuntu-debian-linux). It seems that readline is the only dependency that needs to be disabled from the wheel so that it conforms to [PEP513](https://www.python.org/dev/peps/pep-0513/). Auditwheel renames the whl packages and checks that PEP513 is obeyed.
 
-#### Generating the distribution
+#### Generating the distribution for Linux
 
 Go to `python/pypi` directory and copy HFST C++ source files (make sure that you have a fresh version of flex/yacc-generated cc files) with `./copy-files.sh`. As the docker image does not have swig, go to parent directory `python` and generate and copy the wrappers with
 
@@ -236,7 +247,7 @@ Then `auditwheel repair *-linux_x86_64.whl` and `auditwheel show *-manylinux1_x8
 
 ### Windows
 
-#### Prerequisites
+#### Prerequisites for Windows
 
   * [Git Bash shell](https://git-scm.com/download/win).
   * [Flex and Bison for windows](https://sourceforge.net/projects/winflexbison/).
@@ -267,7 +278,7 @@ Python 2.7: First install [Microsoft Visual C++ 2008 SP1 Redistributable Package
 
 Twine (via `/c/PythonNN/python.exe -m pip install twine`, installed by default to `/c/PythonNN/Scripts/twine.exe`). See instructions about creating a `.pypirc` file above.
 
-#### Generating the distribution
+#### Generating the distribution for Windows
 
 Run `Git` `Bash` shell and pull the latest version. Make sure you have frech cc and hh files generated from flex/yacc files by running
 `./compile-parsers-win.sh` in folder `libhfst/src/parsers`. Add directory where you have `win_flex.exe` and `win_bison.exe` to
@@ -501,4 +512,3 @@ Copy a fresh dist package in directory `scripts` and then run in the `scripts` d
     		   done
     
 </nowiki>
-		   

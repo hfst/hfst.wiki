@@ -272,12 +272,12 @@ You have to upgrade pip, setuptools and wheel:
 
 <nowiki>
     
-    C:\PythonNN\python.exe -m pip install [pip|setuptools|wheel] --upgrade
+    "C:\Program Files (x86)\Python35-32\python.exe" -m pip install [pip|setuptools|wheel] --upgrade
     
 </nowiki>
 
 C++ compilers and toolkits can also be fetched from (python official pages)[https://wiki.python.org/moin/WindowsCompilers).
-For python 3.5: install 'Microsoft Visual C++ Build Tools 2015' (update: 2017), check 'Win 8.1 SDK' and 'Win 10 SDK'.
+For python 3.5: install 'Microsoft Visual C++ Build Tools 2015' (-> 2017), check 'Win 8.1 SDK' and 'Win 10 SDK'.
 (VC15++: header files `OAIdl.h:473` and `propidlbase.h:319` contain variables named `bool`, they must be changed to `bool_`.)
 
 Python 2.7: First install [Microsoft Visual C++ 2008 SP1 Redistributable Package (x64)](https://www.microsoft.com/en-us/download/details.aspx?id=2092) and then
@@ -296,7 +296,7 @@ Go to directory `python/pypi` and copy everything needed for a pypi distribution
 Run command prompt:
 
  * for python3.4 wheel, open `Windows SDK 7.1 Command Prompt`
- * for python3.5 and higher, use `VS2015 x64 Native Tools Command Prompt`
+ * for python3.5 and higher, use `VS2015 x64 Native Tools Command Prompt` (-> VS2017)
  * for python2.7, use `Visual C++ 2008 64-bit Command Prompt`
 
 Add swig to path
@@ -307,11 +307,11 @@ Add swig to path
     
 </nowiki>
 
-and run pypi setup file
+and run pypi setup file (git bash files are accessible in directory )
 
 <nowiki>
     
-    C:\PythonNN\python.exe setup.py build_ext --inplace [--generate-wrapper]
+    "C:\Program Files (x86)\Python35-32\python.exe" setup.py build_ext --inplace --generate-wrapper
     
 </nowiki>
 

@@ -289,7 +289,7 @@ Twine (via `/c/PythonNN/python.exe -m pip install twine`, installed by default t
 
 Run `Git` `Bash` shell and pull the latest version. Make sure you have frech cc and hh files generated from flex/yacc files by running
 `./compile-parsers-win.sh` in folder `libhfst/src/parsers`. Add directory where you have `win_flex.exe` and `win_bison.exe` to
-`PATH` before running the script.
+`PATH` before running the script (`export PATH="$PATH:/c/Program Files (x86)/win_flex_bison-latest"`).
 
 Go to directory `python/pypi` and copy everything needed for a pypi distribution with `copy-files-win.sh`.
 

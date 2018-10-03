@@ -496,6 +496,12 @@ Copy a fresh dist package in directory `scripts` and then run in the `scripts` d
 
 <nowiki>
     
+    ansible-playbook -i test site.yml -e "target_host=taito" --tags "hfst,hfst-ospell,hfst-morphologies,check-hfst" --user=USERNAME --ask-pass
+    
+</nowiki>
+
+<nowiki>
+    
     #!/bin/sh
     
     # This script downloads and installs HFST morphologies and acompanying scripts

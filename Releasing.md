@@ -500,6 +500,8 @@ Copy a fresh dist package in directory `scripts` and then run in the `scripts` d
     
 </nowiki>
 
+[Kielipankki git repo](https://github.com/CSCfi/Kielipankki-palvelut/tree/master/commandline)
+
 <nowiki>
     
     #!/bin/sh

@@ -104,8 +104,8 @@ The `ChangeLog` is nearly machine-readable file of all changes in all of the fil
 
 <nowiki>
     
-    git tag -a v3.12.0 -m "Release 3.12.0"
-    git push origin v.3.12.0
+    git tag -a v3.15.0 -m "Release 3.15.0"
+    git push origin v3.15.0
     
 </nowiki>
 

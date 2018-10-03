@@ -184,6 +184,42 @@ Test that it works
     
     [distutils]
     index-servers =
+        pypi
+        testpypi
+    
+    [pypi]
+        username: USERNAME
+
+    [testpypi]
+        repository: https://test.pypi.org/legacy/
+        username: USERNAME
+    
+</nowiki>
+
+Then release a source distribution
+
+<nowiki>
+    
+    twine upload -r [ pypi | testpypi ] dist/hfst-x.y.z.wb0.tar.gz
+    
+</nowiki>
+
+Check that it works
+
+<nowiki>
+    
+    [sudo [-H]] python3.4 -m pip install [-i https://test.pypi.org/legacy/] [--upgrade] hfst
+    
+</nowiki>
+
+**OLD INFORMATION BEGINS**
+
+(Create the following file named `.pypirc` under `$HOME` or %USERPROFILE% on windows. This needs to be done only once.)
+
+<nowiki>
+    
+    [distutils]
+    index-servers =
       pypi
         pypitest
     
@@ -218,6 +254,8 @@ Check that it works
     [sudo [-H]] python3.4 -m pip install [-i https://testpypi.python.org/pypi] [--upgrade] hfst
     
 </nowiki>
+
+**OLD INFORMATION ENDS**
 
 ### Linux
 

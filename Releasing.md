@@ -373,11 +373,11 @@ If they pass, create the distribution in Visual C++ command prompt and install i
     
 </nowiki>
 
-If it works in your python interpreter, upload it to pypi (on command prompt, git bash shell doesn't work properly):
+If it works in your python interpreter, upload it to pypi (in Visual C++ command prompt, git bash shell doesn't work properly):
 
 <nowiki>
     
-    /c/Python36/Scripts/twine.exe upload [-r testpypi] hfst-3.15.0b0-cp[34|35|36]-cp[34|35|36]m-[win_amd64|win32].whl
+    "C:\Program Files (x86)\Python36-32\Scripts\twine.exe" upload hfst-3.15.0.0b0-cp36-cp36m-win32.whl
     
 </nowiki>
 
@@ -385,7 +385,8 @@ Test that everything works by installing the newly uploaded wheel again:
 
 <nowiki>
     
-    C:\Python[34|35|36]\python.exe -m pip install [-i https://testpypi.python.org/pypi] [--upgrade] hfst
+    "C:\Program Files (x86)\Python36-32\python.exe" -m pip uninstall hfst
+    "C:\Program Files (x86)\Python36-32\python.exe" -m pip install --upgrade hfst
     
 </nowiki>
 

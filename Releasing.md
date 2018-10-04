@@ -312,7 +312,7 @@ You have to upgrade pip, setuptools and wheel:
 
 <nowiki>
     
-    "C:\Program Files (x86)\Python35-32\python.exe" -m pip install [pip|setuptools|wheel] --upgrade
+    "C:\Program Files (x86)\Python36-32\python.exe" -m pip install [pip|setuptools|wheel] --upgrade
     
 </nowiki>
 
@@ -333,7 +333,7 @@ Run `Git` `Bash` shell and pull the latest version. Make sure you have frech cc 
 
 Go to directory `python/pypi` and copy everything needed for a pypi distribution with `copy-files-win.sh`.
 
-Run command prompt:
+Run Visual C++ command prompt:
 
  * for python3.4 wheel, open `Windows SDK 7.1 Command Prompt`
  * for python3.5 and higher, use `VS2015 x64 Native Tools Command Prompt` (-> VS2017)
@@ -343,44 +343,45 @@ Add swig to path
 
 <nowiki>
     
-    PATH=%PATH%;C:\PATH\TO\swigwin-3.0.5\
+    PATH=%PATH%;C:\Program Files (x86)\swigwin-3.0.12
     
 </nowiki>
 
-and run pypi setup file (git bash files are accessible in directory )
+and run pypi setup file (to generate the bindings and check that everything compiles well)
 
 <nowiki>
     
-    "C:\Program Files (x86)\Python35-32\python.exe" setup.py build_ext --inplace --generate-wrapper
+    "C:\Program Files (x86)\Python36-32\python.exe" setup.py build_ext --inplace --generate-wrapper
     
 </nowiki>
 
-Then perform the tests in `Git` `Bash` shell (todo: spaces in pathnames e.g. "Program Files"):
+Then perform the tests in `Git` `Bash` shell in directory `hfst/python/pypi/test`:
 
 <nowiki>
     
-    cd test
-    ./test.sh --python PYTHON --pythonpath PATH
+    export PATH="$PATH:/c/Program Files (x86)/Python36-32"
+    ./test.sh --python python.exe
     
 </nowiki>
 
-If they pass, create the distribution in command prompt:
+If they pass, create the distribution in Visual C++ command prompt and install it:
 
 <nowiki>
     
-    C:\PythonNN\python.exe setup.py bdist_wheel
+    "C:\Program Files (x86)\Python36-32\python.exe" setup.py bdist_wheel
+    "C:\Program Files (x86)\Python36-32\python.exe" -m pip install [--upgrade] dist\hfst-3.15.0.0b0-cp36-cp36m-win32.whl
     
 </nowiki>
 
-Upload it to pypi (on command prompt, git bash shell doesn't work properly):
+If it works in your python interpreter, upload it to pypi (on command prompt, git bash shell doesn't work properly):
 
 <nowiki>
     
-    /c/PythonNN/Scripts/twine.exe upload [-r testpypi] hfst-3.12.0b0-cp[34|35|36]-cp[34|35|36]m-[win_amd64|win32].whl
+    /c/Python36/Scripts/twine.exe upload [-r testpypi] hfst-3.15.0b0-cp[34|35|36]-cp[34|35|36]m-[win_amd64|win32].whl
     
 </nowiki>
 
-Test that everything works by installing the newly uploaded wheel on Windows:
+Test that everything works by installing the newly uploaded wheel again:
 
 <nowiki>
     
@@ -388,8 +389,8 @@ Test that everything works by installing the newly uploaded wheel on Windows:
     
 </nowiki>
 
-Include `MSVCP140.DLL` and `VCRUNTIME140.DLL` from
-`C:\Program Files (x86)\Microsoft Visual Studio\2017\BuildTools\VC\Redist\MSVC\14.10.25017\onecore\x86\Microsoft.VC150.CRT`.
+(TODO?: Include `MSVCP140.DLL` and `VCRUNTIME140.DLL` from
+`C:\Program Files (x86)\Microsoft Visual Studio\2017\BuildTools\VC\Redist\MSVC\14.10.25017\onecore\x86\Microsoft.VC150.CRT`.)
 
 #### Bugfixes
 

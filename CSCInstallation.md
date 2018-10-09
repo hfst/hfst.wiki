@@ -4,13 +4,22 @@
 
 The standard way to install HFST-related tools on taito-shell is via an ansible script.
 
-Setup [passwordless ssh login](https://linuxize.com/post/how-to-setup-passwordless-ssh-login/) (only first part), if you havent already done that. Use server `86.50.166.11` (taito-moonshot.csc.fi). You can ignore the warning.
+Setup [passwordless ssh login](https://linuxize.com/post/how-to-setup-passwordless-ssh-login/) (only first part), if you havent already done that. Use server `86.50.166.11` (taito-moonshot.csc.fi). You can ignore the warning. The command
+
+<nowiki>
+    
+    (alias unlock='eval `keychain --eval id_rsa`')
+    unlock
+    
+</nowiki>
+
+can be useful so you don't have to give password several times during ansible execution.
 
 Clone [Kielipankki git repo](https://github.com/CSCfi/Kielipankki-palvelut/tree/master/commandline). Go to directory `commandline` and run
 
 <nowiki>
     
-    ansible-playbook -i test site.yml --tags "hfst,hfst-ospell,hfst-morphologies,check-hfst"
+    ansible-playbook -i test site.yml --tags "hfst,hfst-ospell,hfst-morphologies,check-hfst" [--user=USERNAME]
     
 </nowiki>
 

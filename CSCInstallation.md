@@ -1,6 +1,21 @@
 # How to install HFST to CSC's servers
 
-***The standard way to install HFST-related tools on taito-shell is via an [ansible script](https://github.com/CSCfi/Kielipankki-palvelut/tree/master/commandline).***
+## Via ansible script
+
+The standard way to install HFST-related tools on taito-shell is via an ansible script.
+
+Setup [passwordless ssh login](https://linuxize.com/post/how-to-setup-passwordless-ssh-login/) (only first part), if you havent already done that. Use server `86.50.166.11` (taito-moonshot.csc.fi). You can ignore the warning.
+
+Clone [Kielipankki git repo](https://github.com/CSCfi/Kielipankki-palvelut/tree/master/commandline). Go to directory `commandline` and run
+
+<nowiki>
+    
+    ansible-playbook -i test site.yml --tags "hfst,hfst-ospell,hfst-morphologies,check-hfst"
+    
+</nowiki>
+
+
+## Installing from scratch
 
 This guide describes installation of HFST on CSC server (at present taito-shell.csc.fi) from scratch. You might want to read this guide if you compile HFST yourself and want to make sure you have a working environment.
 (There is also an LGPL version of HFST available that does not contain foma or sfst back-ends or command line tools. It can be installed with the same instructions given on this page, including some modifications that are given in parentheses.)

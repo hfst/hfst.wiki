@@ -496,9 +496,12 @@ Copy a fresh dist package in directory `scripts` and then run in the `scripts` d
 
 ## Morphologies
 
+
+Setup [passwordless ssh login](https://linuxize.com/post/how-to-setup-passwordless-ssh-login/) (only first part). Use server `taito-moonshot.csc.fi`.
+
 <nowiki>
     
-    ansible-playbook -i test site.yml -e "target_host=taito" --tags "hfst,hfst-ospell,hfst-morphologies,check-hfst" --user=USERNAME --ask-pass
+    ansible-playbook -i test site.yml --tags "hfst,hfst-ospell,hfst-morphologies,check-hfst"
     
 </nowiki>
 

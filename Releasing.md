@@ -334,13 +334,15 @@ Run `Git` `Bash` shell and pull the latest version. Make sure you have frech cc 
 
 Go to directory `python/pypi` and copy everything needed for a pypi distribution with `copy-files-win.sh`.
 
-Run Visual C++ command prompt:
+Run also Visual C++ command prompt:
 
  * for python3.4 wheel, open `Windows SDK 7.1 Command Prompt`
- * for python3.5 and higher, use `VS2015 x64 Native Tools Command Prompt` (-> VS2017)
+ * for python3.5 and higher, use `x86 Native Tools Command Prompt for VS 2017`
  * for python2.7, use `Visual C++ 2008 64-bit Command Prompt`
 
-Add swig to path
+In VC command prompt, make a directory for compiling the bindings, e.g. `C:/Users/USERNAME/pypi`. In Git Bash Shell in the pypi directory, copy the files with `cp -R * /c/Users/USERNAME/pypi/`.
+
+In VC Command Prompt, add swig to path
 
 <nowiki>
     

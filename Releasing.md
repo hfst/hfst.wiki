@@ -363,7 +363,7 @@ Then perform the tests in `Git` `Bash` shell in directory `hfst/python/pypi/test
 <nowiki>
     
     export PATH="$PATH:/c/Program Files (x86)/Python36-32"
-    ./test.sh --python python.exe
+    ./test.sh --python python.exe --pythonpath /c/Users/USERNAME/pypi/
     
 </nowiki>
 

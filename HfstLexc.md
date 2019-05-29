@@ -118,6 +118,19 @@ The following example recognizes any number of consecutive cats with a weight eq
 Using weights has an effect only if `FORMAT` is weighted, i.e. `{ openfst-tropical, openfst-log, optimized-lookup-weighted }`.
 For more information on using weights in regular expressions, see [[here|Weights]].
 
+#### Shortcomings and caveats with weights
+
+For more information, see [[here|Weights#shortcomings-and-caveats]].
+Notice especially that [[minimization is not possible|Weights#determinization-and-minimization]] for all weighted automata. E.g. the following simple example requires the option `--encode-weights` or the minimization algorithm will run until all memory is used:
+
+ <nowiki>
+
+    LEXICON Root
+    <[a::1]+>        #        ;
+    <[a::2]+>        #        ;
+    
+</nowiki>
+
 ### Known bugs
 
    * Using &lt; &#64;&quot;filename&quot; &gt; construction to read automata of other format than -f switches value may not work

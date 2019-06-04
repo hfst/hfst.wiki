@@ -80,7 +80,9 @@ HFST adheres to the current Xerox formalism, so omitting the question mark is no
 
 ## Examples
 
-Here is an example of an interactive session with hfst-xfst. We first set variable print-weight ON, so that weights will be shown. We can achieve the same with option --print-weight. We can even specify the precision at which the weights are shown.
+Here is an example of an interactive session with hfst-xfst. In interactive mode, the program runs with a read-eval-print loop (REPL). That means that each command given is executed and the output is printed, and a new prompt is displayed
+
+We first set variable print-weight ON, so that weights will be shown. We can achieve the same with option --print-weight. We can even specify the precision at which the weights are shown.
 
  <nowiki>
 

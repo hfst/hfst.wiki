@@ -65,7 +65,7 @@ The formalism used is the same as described in the book [Finite State Morphology
 
 ### Operator precedence
 
-There have been some [changes](http://web.stanford.edu/~laurik/fsmbook/errata/precedence.html) in operator precedence in different releases of Xerox's finite-state tools. Note that the current version of Xerox tools (released in 2011) does not support expressions such as `\a:b` any more, as does not HFST either. (The crossproduct operator outranks the term complement, so brackets are needed for correct interpretation: `[\a]:b`.)
+There have been some [changes](http://web.stanford.edu/~laurik/fsmbook/errata/precedence.html) in operator precedence in different releases of Xerox's finite-state tools. Note that the current version of Xerox tools (released in 2011) does not support expressions such as `\a:b` any more, and HFST does not support it either. (The crossproduct operator outranks the term complement, so brackets are needed for correct interpretation: `[\a]:b`.)
 
 Earlier Xerox supported expressions where the question mark has been omitted on either side of the colon.
 However, they redefined the colon as a high-precedence cross-product operator, so the tools work differently at the moment:

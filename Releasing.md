@@ -291,6 +291,8 @@ Start docker image in another terminal with `sudo docker run -it quay.io/pypa/ma
 
 Then `auditwheel repair *-linux_x86_64.whl` and `auditwheel show *-manylinux1_x86_64.whl` to make sure PEP513 is followed.
 
+Then `twine check *-manylinux1_x86_64.whl`.
+
 After the wheel is available in (test)pypi, test it with `pip install hfst` in [CSC notebooks](https://notebooks.csc.fi).
 
 ### Windows

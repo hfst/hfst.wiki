@@ -76,7 +76,7 @@ will compile a native OpenFst transducer (fstcompile is a native OpenFst tool), 
     
 </nowiki>
 
-For more information on HFST transducer formats and conversions, see our
+For more information on HFST transducer formats and conversions, see
 [here](https://github.com/hfst/hfst/wiki/TransducerFormats).
 
 

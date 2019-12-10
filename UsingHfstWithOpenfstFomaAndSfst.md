@@ -1,7 +1,6 @@
 # Using HFST with SFST, OpenFst and foma
 
-A binary HfstTransducer consists of an HFST header (more on HFST headers on our
-[Kitwiki pages](https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstTransducerHeader)
+A binary HfstTransducer consists of an HFST header (more on HFST headers [here(https://github.com/hfst/hfst/wiki/TransducerHeader)
 and the transducer of the backend implementation.
 If you want to write backend transducers as such, you can specify it with
 the `--use-backend-format` argument of hfst-fst2fst constructor.
@@ -78,7 +77,7 @@ will compile a native OpenFst transducer (fstcompile is a native OpenFst tool), 
 </nowiki>
 
 For more information on HFST transducer formats and conversions, see our
-[Kitwiki pages](https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstTransducerFormats).
+[here](https://github.com/hfst/hfst/wiki/TransducerFormats).
 
 
 ---

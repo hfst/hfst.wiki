@@ -12,6 +12,8 @@
     $   contains once or more
     ( ) optionality
 
+    [ ] grouping (restrict scope of e.g. |)
+
     +   Kleene plus
     *   Kleene star
 

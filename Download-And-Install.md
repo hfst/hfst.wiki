@@ -27,42 +27,25 @@ Extract either file hfst-latest.7z or hfst-latest.zip and go to folder hfst/bin/
 
 The latest stable Debian packages for HFST library, command line tools as well as python interface are distributed as part of Apertium on their [web pages](http://apertium.projectjj.com/apt/nightly/pool/main/h/hfst/). If your system doesn't support Debian, you probably need to compile from [[source|Download-And-Install#installing-hfst-from-source]].
 
-There are three kinds of packages (examples given for version 3.12.2):
+Use the script [install-nightly.sh](https://apertium.projectjj.com/apt/install-nightly.sh) to set up the repositories as sources so that apt-get knows about them:
 
-| *name* | *description* | *dependencies on other hfst packages* |
-| ------ | ------------- | ------------------------------------- |
-| hfst | hfst command line tools and their man pages | libhfst48 |
-| libhfst48-dev | header files of hfst library | libhfst48 |
-| libhfst48 | the hfst library | none |
+    wget https://apertium.projectjj.com/apt/install-nightly.sh
+    chmod ug+x install-nightly.sh
+    sudo ./install-nightly.sh
 
-The package naming convention is `{PACKAGE}_{RELEASE}~{REVISION}-{DEBIAN_VERSION}_{ARCHITECTURE}.deb`
+Then install hfst:
 
+    sudo apt-get install hfst
 
-For example, the package `hfst_3.12.2~r3256-0ubuntu1~trusty1_amd64.deb`
-is an hfst package, 3.12.2 which corresponds to revision 3256 (revision numbers are based on git repository being accessed via svn), for Debian version 0ubuntu1~trusty1 for a 64-bit operating system.
+Check if the installation succeedeed:
 
-The command `lsb_release -a` helps you to find the right package. It will e.g. print something like
+    hfst-info
 
-    `No LSB modules are available.`
-    `Distributor ID: Ubuntu`
-    `Description:    Ubuntu 16.04.2 LTS`
-    `Release:        16.04`
-    `Codename:       xenial`
+If you get `hfst-info: error while loading shared libraries: libreadline.so.6: cannot open shared object file: No such file or directory`, try to fix it with:
 
-In the example case, the line Codename shows that the right package is of form `*~xenial*.deb`.
+    cd /lib/x86_64-linux-gnu
+    sudo ln -s libreadline.so.7.0 libreadline.so.6
 
-The command `file /usr/bin/file` is one way to check whether your system is 64-bit or 32-bit. It will print something like:
-
-`/usr/bin/file: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked ...`
-
-In the above case, a package ending in amd64 is the right choice.
-
-Packages can be installed with dpkg:
-
-
-    `dpkg --install libhfst48_***.deb`
-    `dpkg --install libhfst48-dev_***.deb`
-    `dpkg --install hfst_***.deb`
 
 ## Installing HFST from source
 

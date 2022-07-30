@@ -62,11 +62,11 @@ A twol-grammar consists of five parts: `Alphabet`, `Diacritics`, `Sets`, `Defini
     
     Rules
     
-    'N:m before input-character p'
+    "N:m before input-character p"
     ! A common morpho-phonetic phenomenon
     N:m <=> _ p: ;
     
-    'Degradation of p to m after input-character N'
+    "Degradation of p to m after input-character N"
     p:m <=> N: _ ;
     
 </nowiki>

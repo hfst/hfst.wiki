@@ -395,7 +395,7 @@ As an easy short-hand for defining (a possibly large) set of similar two-level r
 
 <nowiki>
     
-    'Gradation of k to ''
+    "Gradation of k to '"
     K:' <=> Vowel Vx _ Vx ClosedOffset ; where Vx in Vowel ;
     
 </nowiki>
@@ -408,7 +408,7 @@ It is possible to match occurrences of variables from different sets, as well. C
 
 <nowiki>
     
-    'Geminate gradation'
+    "Geminate gradation"
     Cx:0 <=> :Cy _ ClosedCoda ; where Cx in ( K P T )
                                       Cy in ( k p t )
                                 matched;
@@ -463,7 +463,7 @@ In a description of the phonology of the Kyrgyz language, the preceding surface 
 
 <nowiki>
     
-    'Vowel harmony for archiphoneme {A}'
+    "Vowel harmony for archiphoneme {A}"
     {A}:Vy  <=> [ :LastVowel :Cns* [ :Cns - й: ] ] \[ :0 | %>: ] _ [ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ] ;
                                                   [ %{A%}:LastVowel ] _ [ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ] ;
     
@@ -475,13 +475,13 @@ In a description of the phonology of the Kyrgyz language, the preceding surface 
 
 The right context `[ ( %>: ) [ \[ %>: | %{U%}: ] | .#. ] | %>: %>: ]` states the restriction, that the rule applies only when `{A}` is not followed by (an optional) `>:` and `{U}:`. The right context is quite tricky, because we have to take into account the possibility that `{A}` is followed by two morpheme boundaries (which could happen in some marginal cases) and that `{A}:` may be the last pair in a word. This context is so tricky, that it can easily be formulated incorrectly. In cases where the prohibited right context is more complicated, it will be very difficult to find the correct way to prevent it. Hence hfst-twolc allows for using negative contexts to restrict the application of twol-level rules. 
 
-Using negative contexts, the rule `'Vowel harmony for archiphoneme {A}'` can be formulated by referring directly to the prohibited right context `[ ( %>: ) %{U%}: ]`
+Using negative contexts, the rule `"Vowel harmony for archiphoneme {A}"` can be formulated by referring directly to the prohibited right context `[ ( %>: ) %{U%}: ]`
 
 <nowiki>
     
-    'Vowel harmony for archiphoneme {A}'
-    {A}:Vy  <=> [ :LastVowel :Cns* [ :Cns - й: ] ] \[ :0 | %>: ] _ ;
-                [ %{A%}:LastVowel ] _  ;
+    "Vowel harmony for archiphoneme {A}"
+    %{A%}:Vy  <=> [ :LastVowel :Cns* [ :Cns - й: ] ] \[ :0 | %>: ] _ ;
+                  [ %{A%}:LastVowel ] _  ;
     
             except 
                 _ ( %>: ) %{U%}: ;
@@ -498,7 +498,7 @@ Often negative rule contexts and conflict reolution will produce the same result
 
 <nowiki>
     
-    'Example of rule syntax. x:y in LEFT _ RIGHT except when the context is L1 _ R1 or L2 _ R2'
+    "Example of rule syntax. x:y in LEFT _ RIGHT except when the context is L1 _ R1 or L2 _ R2"
     x:y <=> LEFT _ RIGHT ;
             
         except
@@ -543,7 +543,7 @@ The following grammar describes the choice of the prefix signifying 1st person p
     ! We declare that '<PRES> <PRES> <PRES>' can only be realized as
     ! 'i n d', 'i n', 'i m' or 'n i'.
     
-    '1st person present prefixes.'
+    "1st person present prefixes."
     <[ PREFIX ]> <== _ ;
     
     ! The following rules restrict
@@ -556,13 +556,13 @@ The following grammar describes the choice of the prefix signifying 1st person p
     ! The default variant of the 1st person present marker is
     ! '<PRES>:n <PRES>:i <PRES>:0'.
     
-    '1st person person present prefix before an alveolar consonant or g is in.'
+    "1st person person present prefix before an alveolar consonant or g is in."
     <[ IN ]> <==> _  AlveolarAndG ;
     
-    '1st person person present prefix before b in im.'
+    "1st person person present prefix before b in im."
     <[ IM ]> <==> _ b: ;
     
-    '1st person person present prefix before a vowel is ind.'
+    "1st person person present prefix before a vowel is ind."
     <[ IND ]> <==> _ Vowel ;
     
 </nowiki>
@@ -590,7 +590,8 @@ Their semantics is the same as for ordinary twolc rules.
 
 Regular expression center rules can be used to describe non-concatenative phenomena such as derivation of words from consonant stems in Arabic by adding vowels between the consonants. The following grammar derives two noun and two verb forms from roots consisting of three consonants. The grammar implements the example in Table 1. in Attia et al. 2011:
 
-| *Root*     |    *drs*    |||| 
+| *Root*     |    *drs*   |                |              |              |
+|------------|------------|----------------|--------------|--------------|
 | *Patterns* | !R1aR2aR3a | !R1aR2R2aR3a   | !R1aaR2iR3   | muR1aR2R2iR3 |
 | *POS*      | V          | V              | N            | N            |
 | *Stem*     | darasa     | darrasa        | daaris       | mudarris     |
@@ -638,39 +639,23 @@ Regular expression center rules can be used to describe non-concatenative phenom
     !! For future improvement of hfst-twolc: Need to implement variables in 
     !! regular expression center rules.
     
-    'VERB 1 rule'
-    
-    !! drs -> darasa
-    
+    "VERB 1 rule (drs -> darasa)"    
     <[ cns %<V%>:a %<V%>:0 cns %<C%>:0 %<V%>:a cns %<V%>:a ]> <==> _ %<VERB1%>:0 ;
     
     
-    'NOUN 1 rule'
-    
-    !! drs -> daaris
-    
+    "NOUN 1 rule (drs -> daaris)"
     <[ cns %<V%>:a %<V%>:a cns %<C%>:0 %<V%>:i cns %<V%>:0 ]> <==> _ %<NOUN1%>:0 ;
     
     
-    'VERB 2 rule'
-    
-    !! drs -> darrasa
-    
+    "VERB 2 rule (drs -> darrasa)"
     <[ cns %<V%>:a %<V%>:0 cns %<C%>:cns %<V%>:a cns %<V%>:a ]> <==> _ %<VERB2%>:0 ;
     
     
-    'NOUN 2 rule'
-    
-    !! mu + drs -> mudarris
-    
+    "NOUN 2 rule (mu + drs -> mudarris)"
     <[ cns %<V%>:a %<V%>:0 cns %<C%>:cns %<V%>:i cns %<V%>:0 ]> <==> %<MU%>:0 _ %<NOUN2%>:0 ;
     
     
-    'Consonant doubling'
-    
-    !! %<C%> either vanishes or is realized as the same symbol as the 
-    !! preceding consonant.
-    
+    "Consonant doubling (<C> vanishes or reduplicates preceding consonant)"
     %<C%>:CNS => CNS _ ; where CNS in cns ;
     
 </nowiki>
@@ -789,7 +774,7 @@ Let a grammar contain the following rule
 
 <nowiki>
     
-    'Geminate gradation'
+    "Geminate gradation"
     Cx:0 <=> :Cy _ ClosedCoda ; where Cx in ( K P T )
                                       Cy in ( k p )
                                 matched;
@@ -825,10 +810,10 @@ Right-arrow conflicts occur between right-arrow rules (or left-right-arrow rules
 
 <nowiki>
     
-    'Rule 1'
+    "Rule 1"
     a:b => c _ ;
     
-    'Rule 2'
+    "Rule 2"
     a:b => d _ ;
     
 </nowiki>
@@ -859,10 +844,10 @@ Left-arrow conflicts occur between left-arrow rules, that deal with the same cen
 
 <nowiki>
     
-    'Rule 3'
+    "Rule 3"
     a:b <= c _ ;
     
-    'Rule 4'
+    "Rule 4"
     a <= X _ ;
     
 </nowiki>
@@ -934,8 +919,8 @@ These rules together prohibit the occurrence of the pair `a:b` anywhere, since `
     <=>       /<=          [      ]
     (         )            *      +
     $         $.           ~      <
-    >         -            '      \
-    =         0           ^       #
+    >         -            "      \
+    =         0            ^      #
     %
     
 </nowiki>

@@ -197,7 +197,7 @@ Test that it works
     
 </nowiki>
 
-Then release a source distribution
+Then release a source distribution (you may have to disable keyring with 'keyring --disable' to get rid of error messages and warnings from twine)
 
 <nowiki>
     
@@ -263,10 +263,10 @@ Check that it works
 #### Prerequisites for Linux
 
   * [docker](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04) 
-  * [docker image for manylinux1_x86_64](https://github.com/pypa/manylinux)
-  * [auditwheel](https://pypi.org/project/auditwheel/) (included in manylinux1_x86_64)
+  * [docker image for manylinux1_x86_64](https://github.com/pypa/manylinux) (or manylinux2010_x86_64 for Python v3.10)
+  * [auditwheel](https://pypi.org/project/auditwheel/) (included in the docker images)
 
-After installing docker, change the default directory `/var/lib/docker` to a directory that contains more space (for the time being, it is `/tmp/docker`) for installing manylinux images. See instructions [here](https://linuxconfig.org/how-to-move-docker-s-default-var-lib-docker-to-another-directory-on-ubuntu-debian-linux). It seems that readline is the only dependency that needs to be disabled from the wheel so that it conforms to [PEP513](https://www.python.org/dev/peps/pep-0513/). Auditwheel renames the whl packages and checks that PEP513 is obeyed.
+After installing docker, change the default directory `/var/lib/docker` to a directory that contains more space (for the time being, it is `/tmp/docker`) for installing manylinux images. See instructions [here](https://linuxconfig.org/how-to-move-docker-s-default-var-lib-docker-to-another-directory-on-ubuntu-debian-linux) (NOTE: option '-g' is replaced by '--data-root'). It seems that readline is the only dependency that needs to be disabled from the wheel so that it conforms to [PEP513](https://www.python.org/dev/peps/pep-0513/). Auditwheel renames the whl packages and checks that PEP513 is obeyed.
 
 #### Generating the distribution for Linux
 
@@ -289,9 +289,9 @@ Start docker image in another terminal with `sudo docker run -it quay.io/pypa/ma
     
 </nowiki>
 
-Then `auditwheel repair *-linux_x86_64.whl` and `auditwheel show *-manylinux1_x86_64.whl` to make sure PEP513 is followed.
+Then, in the Docker container, `auditwheel repair *-linux_x86_64.whl` and `auditwheel show *-manylinux1_x86_64.whl` to make sure PEP513 is followed.
 
-Then `twine check *-manylinux1_x86_64.whl`.
+Then, in normal mode, `twine check *-manylinux1_x86_64.whl`.
 
 After the wheel is available in (test)pypi, test it with `pip install hfst` in [CSC notebooks](https://notebooks.csc.fi).
 

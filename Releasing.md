@@ -197,7 +197,7 @@ Test that it works
     
 </nowiki>
 
-Then release a source distribution (you may have to disable keyring with 'keyring --disable' to get rid of error messages and warnings from twine)
+Then release a source distribution (you may have to disable keyring with `keyring --disable` to get rid of error messages and warnings from twine)
 
 <nowiki>
     
@@ -266,7 +266,7 @@ Check that it works
   * [docker image for manylinux1_x86_64](https://github.com/pypa/manylinux) (or manylinux2010_x86_64 for Python v3.10)
   * [auditwheel](https://pypi.org/project/auditwheel/) (included in the docker images)
 
-After installing docker, change the default directory `/var/lib/docker` to a directory that contains more space (for the time being, it is `/tmp/docker`) for installing manylinux images. See instructions [here](https://linuxconfig.org/how-to-move-docker-s-default-var-lib-docker-to-another-directory-on-ubuntu-debian-linux) (NOTE: option '-g' is replaced by '--data-root'). It seems that readline is the only dependency that needs to be disabled from the wheel so that it conforms to [PEP513](https://www.python.org/dev/peps/pep-0513/). Auditwheel renames the whl packages and checks that PEP513 is obeyed.
+After installing docker, change the default directory `/var/lib/docker` to a directory that contains more space (for the time being, it is `/tmp/docker`) in configuration file `/lib/systemd/system/docker.service` for installing manylinux images. See instructions [here](https://linuxconfig.org/how-to-move-docker-s-default-var-lib-docker-to-another-directory-on-ubuntu-debian-linux) (NOTE: option `-g` is replaced by `--data-root`). It seems that readline is the only dependency that needs to be disabled from the wheel so that it conforms to [PEP513](https://www.python.org/dev/peps/pep-0513/). Auditwheel renames the whl packages and checks that PEP513 is obeyed.
 
 #### Generating the distribution for Linux
 

@@ -34,7 +34,8 @@ The help message:
       -x, --xerox-composition=VALUE Whether flag diacritics are treated as ordinary
                                     symbols in composition (default is true).
       -X, --xfst=VARIABLE     toggle xfst compatibility option VARIABLE.
-      -W, --Werror            treat warnings as errors
+      -Werror                 treat warnings as errors
+      -Wall                   turn on all warnings
     
     If INFILE or OUTFILE are omitted or -, standard streams will be used
     The possible values for FORMAT are { sfst, openfst-tropical, openfst-log,
@@ -77,11 +78,13 @@ If you want to automate FST building in your Makefiles, the following suffix rul
 
 ### Error messages and warnings
 
-Many of the messages are modelled after xerox's lexc utility.
+Many of the messages are modelled after xerox's `lexc` utility.
 
 Do note that, if you do not specify --verbose nor --quiet, warnings and
 errors will still be printed, but little else. If absolutely no output needs to
 be printed, --quiet may be used to suppress non-fatal warnings.
+
+The error messages can be fine-tuned in the same way as with `gcc`, e.g. `-Wall` turns on all warning messages and `-Werror` makes all warnings critical. Non-critical warnings are all named and can be switched on or off separately, e.g. `-Wmissing-alphabets` will warn about all undeclared alphabets and `-Wall -Wno-missing-alphabets` will turn on all warnings except the ones about missing alphabets. For most users `-Wall -Werror` is recommended as it will generally result in cleaner codebase.
 
 ### Examples
 
